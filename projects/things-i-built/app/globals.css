@@ -149,6 +149,27 @@ body {
   line-height: 1.6;
 }
 
+/* Hide the raw Mermaid source until the diagram is drawn. */
+.prose-content pre:has(> code.language-mermaid):not(.mermaid-failed) {
+  position: relative;
+  min-height: 11rem;
+}
+
+.prose-content pre:has(> code.language-mermaid):not(.mermaid-failed) > code {
+  visibility: hidden;
+}
+
+.prose-content pre:has(> code.language-mermaid):not(.mermaid-failed)::after {
+  content: "Loading diagram…";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .prose-content pre.mermaid-rendered {
   padding: 0.5rem;
   background: transparent;

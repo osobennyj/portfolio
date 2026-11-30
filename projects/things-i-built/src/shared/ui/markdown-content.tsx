@@ -17,6 +17,7 @@ export function MarkdownContent({ html, className }: { html: string; className?:
     if (blocks.length === 0) return;
 
     let cancelled = false;
+    for (const pre of blocks) pre.dataset.mermaid ??= pre.textContent ?? "";
     void import("mermaid").then(async ({ default: mermaid }) => {
       mermaid.initialize({
         startOnLoad: false,
@@ -28,12 +29,20 @@ export function MarkdownContent({ html, className }: { html: string; className?:
         if (cancelled) return;
         const source = pre.dataset.mermaid ?? pre.textContent ?? "";
         pre.dataset.mermaid = source;
-        const { svg } = await mermaid.render(`diagram-${index}-${Date.now()}`, source);
-        if (cancelled) return;
-        pre.setAttribute("role", "img");
-        pre.setAttribute("aria-label", "Architecture diagram");
-        pre.innerHTML = svg;
+        try {
+          const { svg } = await mermaid.render(`diagram-${index}-${Date.now()}`, source);
+          if (cancelled) return;
+          pre.setAttribute("role", "img");
+          pre.setAttribute("aria-label", "Architecture diagram");
+          pre.classList.add("mermaid-rendered");
+          pre.innerHTML = svg;
+        } catch {
+          // Keep the readable source if the diagram cannot be drawn.
+          pre.classList.add("mermaid-failed");
+        }
       }
+    }).catch(() => {
+      for (const pre of blocks) pre.classList.add("mermaid-failed");
     });
     return () => {
       cancelled = true;
