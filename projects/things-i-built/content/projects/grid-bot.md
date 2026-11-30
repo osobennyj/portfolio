@@ -1,7 +1,7 @@
 ---
 title: Perpetual Grid Bot
-tagline: "Simulates a grid strategy on a synthetic BTC perpetual and shows fills, fees, funding and liquidation risk."
-description: "Grid trading simulator on synthetic BTC prices: fills, cycle PnL, fees, funding, stops and a worst-case estimate. No API keys, no real orders."
+tagline: "Simulates a grid strategy on a synthetic $XYZ perpetual and shows fills, fees, funding and liquidation risk."
+description: "Grid trading simulator on synthetic $XYZ prices: fills, cycle PnL, fees, funding, stops and a worst-case estimate. No API keys, no real orders."
 solves: "Placing and re-placing limit orders on every grid level by hand is slow, repetitive work."
 decision: "Automate the whole process: the bot places every order and re-places it after each fill, so I only set the range."
 status: demo

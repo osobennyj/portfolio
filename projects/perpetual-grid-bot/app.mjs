@@ -193,7 +193,7 @@ function renderStats(index) {
   const { cfg } = view;
   const cards = [
     ["Price", fmt(s.price)],
-    ["Position, BTC", fmt(s.pos, 4)],
+    ["Position, $XYZ", fmt(s.pos, 4)],
     ["Average entry", s.pos === 0 ? "—" : fmt(s.entry)],
     ["Realized PnL", fmt(s.realized), cls(s.realized)],
     ["Unrealized PnL", fmt(s.unrealized), cls(s.unrealized)],
@@ -216,7 +216,7 @@ function renderLog(index) {
   for (let i = 1; i <= index; i += 1) {
     for (const e of frames[i].events) {
       const t = `#${i}`;
-      if (e.type === "fill") items.push(`${t} ${e.side === "buy" ? "buy" : "sell"} ${fmt(e.qty, 4)} BTC at ${fmt(e.price)}`);
+      if (e.type === "fill") items.push(`${t} ${e.side === "buy" ? "buy" : "sell"} ${fmt(e.qty, 4)} $XYZ at ${fmt(e.price)}`);
       if (e.type === "funding") items.push(`${t} funding ${fmt(e.amount, 4)} USDT`);
       if (e.type === "stop") items.push(`${t} stop: position closed at ${fmt(e.price)}`);
       if (e.type === "liquidated") items.push(`${t} liquidated at ${fmt(e.price)}`);

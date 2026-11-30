@@ -1,6 +1,6 @@
 # Perpetual Grid Bot (simulator)
 
-An arithmetic grid strategy on a simulated BTC perpetual. It shows how the grid fills, how PnL builds up across cycles, how funding and fees eat into it, and where stops and liquidation sit.
+An arithmetic grid strategy on a simulated $XYZ perpetual. It shows how the grid fills, how PnL builds up across cycles, how funding and fees eat into it, and where stops and liquidation sit.
 
 **No API keys, no exchange connection, no live orders.** Prices are synthetic and generated from a seed.
 
