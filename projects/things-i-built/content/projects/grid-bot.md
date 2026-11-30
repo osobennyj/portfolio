@@ -51,11 +51,3 @@ flowchart LR
   E --> R[Liquidation and worst case]
   F & A & R --> U[Canvas chart and replay]
 ```
-
-## Tests
-
-10 tests (node:test) cover cycle accounting, funding sign, stop and liquidation triggers, worst-case loss, seed determinism and a reconciliation check on a random path.
-
-## Stack
-
-The demo is plain JavaScript in the browser. My own grid bot scripts are written in Python.

@@ -49,11 +49,3 @@ flowchart LR
   N --> R[Rank by net USD]
   R --> UI[Dashboard]
 ```
-
-## Tests
-
-50 unit tests (Vitest) cover APR conversion, spread ranking, the calculator and the parsing of each exchange response. Responses are recorded as fixtures, so CI does not call the live APIs. A Playwright smoke test and GitHub Actions run on every push.
-
-## Stack
-
-The dashboard is TypeScript and Next.js. My own funding arbitrage scripts are written in Python.
