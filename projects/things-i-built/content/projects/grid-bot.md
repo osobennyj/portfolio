@@ -2,8 +2,8 @@
 title: Perpetual Grid Bot
 tagline: "Simulates a grid strategy on a synthetic BTC perpetual and shows fills, fees, funding and liquidation risk."
 description: "Grid trading simulator on synthetic BTC prices: fills, cycle PnL, fees, funding, stops and a worst-case estimate. No API keys, no real orders."
-solves: "Grid charts show where orders sit, but not what fees, funding and a one-way move do to the account."
-decision: "Show the worst-case loss for a one-way move out of the range next to the PnL."
+solves: "Placing and re-placing limit orders on every grid level by hand is slow, repetitive work."
+decision: "Automate the whole process: the bot places every order and re-places it after each fill, so I only set the range."
 status: demo
 tags: [Trading, DeFi]
 stack: [Python]
@@ -22,7 +22,7 @@ date: 2026-11-26
 
 ## Problem
 
-A grid strategy looks simple on paper. Its result depends on details that a price chart does not show: how fees and funding accumulate, how far price can travel before the position is in danger, and what a stop actually closes.
+A grid strategy looks simple on paper, but running it by hand means choosing every price level, leaving a limit order on each one and re-placing it after every fill. That is slow, repetitive work, and it is easy to miss a fill. I wanted a bot that does this and leaves me only the setup.
 
 ## What it does
 

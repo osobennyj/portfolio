@@ -2,8 +2,8 @@
 title: Funding Rate Radar
 tagline: "Funding rates for the same perpetual differ by exchange. This ranks the spreads by net profit after fees."
 description: "Compares perpetual funding rates across Binance, Bybit, OKX and Hyperliquid and ranks spreads by net profit after fees. Live public data, no API keys."
-solves: "Comparing funding by hand across four exchanges with different symbols, intervals and fees."
-decision: "Rank by net USD after taker fees at a chosen size, not by raw APR, which favors illiquid markets."
+solves: "Checking funding spreads across four exchanges by hand takes too long, and existing screeners do not answer my exact question."
+decision: "Unlike general screeners that sort by raw APR, it ranks spreads by net USD after fees at my position size, which is what decides my trade."
 status: live
 tags: [Trading, DeFi]
 stack: [TypeScript, Next.js]
@@ -21,7 +21,7 @@ date: 2026-11-25
 
 ## Problem
 
-Funding-rate arbitrage means going long a perpetual on the exchange that pays less and short on the one that pays more. Each exchange uses different symbols, funding intervals (1h, 4h, 8h) and fees, so comparing them by hand is slow and error-prone. A spread that looks large often disappears after fees or sits on a market with little liquidity.
+Funding-rate arbitrage means going long a perpetual on the exchange that pays less and short on the one that pays more. Each exchange uses different symbols, funding intervals (1h, 4h, 8h) and fees, so comparing them by hand is slow and error-prone. A spread that looks large often disappears after fees or sits on a market with little liquidity. Funding screeners already exist, but I wanted one built around the exact numbers I check before a trade.
 
 ## What it does
 

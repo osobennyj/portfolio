@@ -2,8 +2,8 @@
 title: Discipline Calendar
 tagline: "A trading journal that colors each day green or red by one question: did every trade follow the plan?"
 description: "Trading journal that colors each day by whether every trade followed the plan, with skipped-trade tracking, mood and notes. Demo on sample data."
-solves: "Most journals track profit and loss, not whether the trader followed their own rules."
-decision: "The day color depends only on discipline. Profit and loss never changes it."
+solves: "Most trading journals track profit and loss, but not the mistakes I make or the trades I take and skip."
+decision: "A calendar that colors each day by one question, did I follow my plan, and logs the mistake, my mood and every skipped setup."
 status: demo
 tags: [Trading]
 stack: [TypeScript, Next.js, Supabase]
@@ -22,7 +22,7 @@ date: 2026-11-26
 
 ## Problem
 
-Most trading journals track profit and loss. A losing trade that followed the plan is fine. A winning trade that broke the plan is a warning sign. I wanted a journal that records that difference.
+Most trading journals track profit and loss. They do not track the trader: which mistakes I repeat, which trades I take and which I skip, and what state I was in. A losing trade that followed the plan is fine. A winning trade that broke the plan is a warning sign. I wanted a calendar that records that difference.
 
 ## What it does
 
