@@ -7,7 +7,7 @@ import { ButtonLink, Container } from "@/shared/ui";
 const credentials = [
   { value: "Arkham", label: "CIS community manager since 2023" },
   { value: "$70k+/yr", label: "est. savings from P&G process projects" },
-  { value: "3 demos", label: "source code on GitHub" },
+  { value: "3 demos", label: "sample data, no sign-in" },
 ] as const;
 
 /** Terminal listing order (first site layout, no status column). */
@@ -56,9 +56,9 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
             Open to research and analyst roles
           </p>
           <h1 id="hero-title" className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            <span className="block">Crypto analyst.</span>I build tools to check{" "}
+            <span className="block">Analyst who builds.</span>I turn research questions into{" "}
             <span className="bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-              my own research.
+              tools I can rerun.
             </span>
           </h1>
           <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">

@@ -6,7 +6,7 @@ export const siteConfig = {
   title: "Bohdan Maistrenko: crypto research analyst",
   role: "Crypto research analyst",
   description:
-    "Crypto research analyst. Three trading research tools built with AI coding assistants. Community manager at Arkham, former process engineer at P&G.",
+    "Research analyst who builds tools. Three trading research tools built with AI coding assistants. Community manager at Arkham, former process engineer at P&G.",
   url: siteUrl,
   locale: "en_US",
   cvPath: "/cv.pdf",
