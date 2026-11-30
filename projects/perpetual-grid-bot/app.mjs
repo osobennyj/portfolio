@@ -208,6 +208,15 @@ function renderStats(index) {
   $("stats").innerHTML = cards
     .map(([label, value, c]) => `<div class="stat"><span>${label}</span><b class="${c ?? ""}">${value}</b></div>`)
     .join("");
+  const net = s.equity - cfg.capital;
+  const down = view.worst?.down;
+  $("summary").innerHTML = [
+    ["Net result, USDT", `${net > 0 ? "+" : ""}${fmt(net)} (${fmt((net / cfg.capital) * 100, 1)}%)`, cls(net)],
+    ["Orders filled", String(s.fillCount), ""],
+    ["Worst case if price leaves the range down", `about ${fmt(down)} USDT`, "neg"],
+  ]
+    .map(([label, value, c]) => `<div><span>${label}</span><b class="${c}">${value}</b></div>`)
+    .join("");
   $("stepLabel").textContent = `step ${index} of ${frames.length - 1}`;
 }
 
@@ -258,8 +267,9 @@ $("config").addEventListener("submit", (event) => {
     const scrub = $("scrub");
     scrub.max = String(frames.length - 1);
     scrub.value = String(frames.length - 1);
+    view.worst = sim.worstCaseLoss();
     $("worst").textContent = (() => {
-      const w = sim.worstCaseLoss();
+      const w = view.worst;
       return `If price leaves the range downward and never returns, the unrealized loss is about ${fmt(w.down)} USDT. Upward, about ${fmt(w.up)} USDT. Fees and funding are not included.`;
     })();
     render(frames.length - 1);

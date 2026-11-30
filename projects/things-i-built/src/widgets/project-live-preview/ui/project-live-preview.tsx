@@ -43,7 +43,7 @@ export function ProjectLivePreview({ project, className }: ProjectLivePreviewPro
           ) : null}
         </div>
       </div>
-      <h3 className="sr-only">Product screenshot</h3>
+      <h3 className="sr-only">Illustration of the demo</h3>
       <ProjectCover
         slug={project.slug}
         title={project.title}

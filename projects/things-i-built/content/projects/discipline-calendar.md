@@ -13,7 +13,7 @@ links:
   github: https://github.com/osobennyj/portfolio/tree/master/projects/discipline-calendar
 cover:
   src: /projects/discipline-calendar/cover-v3.png
-  alt: Calendar of green and red trading days with a selected day
+  alt: Illustration of a calendar of green and red trading days with a selected day
 accent: sky
 featured: true
 order: 3

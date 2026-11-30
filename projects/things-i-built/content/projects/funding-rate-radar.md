@@ -13,7 +13,7 @@ links:
   github: https://github.com/osobennyj/portfolio/tree/master/projects/funding-rate-radar
 cover:
   src: /projects/funding-rate-radar/cover-v3.png
-  alt: Funding Rate Radar dashboard showing cross-exchange funding spreads and opportunities table
+  alt: Illustration of the Funding Rate Radar dashboard showing cross-exchange funding spreads and opportunities table
 accent: teal
 order: 1
 date: 2026-11-25

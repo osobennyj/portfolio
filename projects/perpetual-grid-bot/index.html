@@ -119,6 +119,11 @@
     .stat { background: var(--card); border: 1px solid var(--border); border-radius: .85rem; padding: .7rem .85rem; }
     .stat span { display: block; color: var(--muted); font-size: .75rem; }
     .stat b { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .hint { display: block; margin-top: .25rem; color: var(--subtle); font-size: .72rem; font-weight: 400; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .65rem; margin-bottom: .85rem; }
+    .summary div { background: var(--input-bg); border: 1px solid var(--border); border-radius: .75rem; padding: .6rem .8rem; }
+    .summary span { display: block; color: var(--muted); font-size: .72rem; }
+    .summary b { font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .pos { color: var(--buy); } .neg { color: var(--sell); } .warn { color: var(--warn); }
 
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
@@ -145,6 +150,10 @@
         A grid places buy and sell orders at fixed price steps and books a small gain each time the price swings through
         them. This simulator replays a synthetic $XYZ price path and shows fills, fees, funding and liquidation risk.
       </p>
+      <p class="lead">
+        It mirrors what my own grid bot does: place an order on every level, replace it after each fill, and leave me
+        only the setup. The live bot is not part of this site.
+      </p>
       <p class="notice">
         Simulated prices and fixed demo fees. No API keys, no exchange connection, no real orders. Not investment advice.
       </p>
@@ -160,9 +169,11 @@
           <div class="row">
             <label>Seed
               <input id="seed" type="number" value="7" min="1" step="any" />
+              <small class="hint">Same number, same price path.</small>
             </label>
             <label>Volatility per step
               <input id="vol" type="number" value="0.004" step="any" min="0" />
+              <small class="hint">0.004 = about 0.4% move per step.</small>
             </label>
           </div>
           <label>Start price, USDT
@@ -202,6 +213,7 @@
           </div>
           <label>Funding rate per interval
             <input id="fundingRate" type="number" value="0.0001" step="any" />
+            <small class="hint">0.0001 = 0.01%, charged every 8 steps.</small>
           </label>
           <div class="row">
             <label>Stop below
@@ -227,6 +239,7 @@
               <span><i style="background:#71717a"></i>Grid level</span>
             </div>
           </div>
+          <div class="summary" id="summary" aria-live="polite"></div>
           <div id="error" class="error" role="alert"></div>
           <canvas id="chart" aria-label="Price chart with grid levels and filled orders"></canvas>
           <div class="replay">
