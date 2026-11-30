@@ -3,8 +3,8 @@ export const siteConfig = {
   tagline: "Ticker in → sourced research memo out",
   description:
     "An LLM-assisted agent that gathers CoinGecko, DefiLlama, vesting, holder and news data, then produces a structured token due-diligence report with hallucination checks.",
-  repoUrl: "https://github.com/osobennyj/warehouse-of-sites/tree/master/projects/ai-token-due-diligence",
-  githubPagesPath: "/warehouse-of-sites/projects/ai-token-due-diligence",
+  repoUrl: "https://github.com/osobennyj/portfolio/tree/master/projects/ai-token-due-diligence",
+  githubPagesPath: "/portfolio/projects/ai-token-due-diligence",
   sampleTokens: ["arbitrum", "ethena", "aave", "uniswap", "pendle"] as const,
 };
 

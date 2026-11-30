@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'node:path';
 
-const base = process.env.VITE_BASE ?? '/warehouse-of-sites/defi-strategist/';
+const base = process.env.VITE_BASE ?? '/portfolio/defi-strategist/';
 
 export default defineConfig({
   base,

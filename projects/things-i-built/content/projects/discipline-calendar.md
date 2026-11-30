@@ -9,8 +9,8 @@ tags: [Trading]
 stack: [TypeScript, Next.js, Supabase]
 role: Product, design, AI-assisted implementation
 links:
-  live: https://osobennyj.github.io/warehouse-of-sites/demos/discipline-calendar/
-  github: https://github.com/osobennyj/warehouse-of-sites/tree/master/projects/discipline-calendar
+  live: https://osobennyj.github.io/portfolio/demos/discipline-calendar/
+  github: https://github.com/osobennyj/portfolio/tree/master/projects/discipline-calendar
 cover:
   src: /projects/discipline-calendar/cover-v3.png
   alt: Calendar of green and red trading days with a selected day

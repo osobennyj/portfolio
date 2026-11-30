@@ -11,12 +11,12 @@ If **you** create a public repo `osobennyj/thingsibuilt` and enable Pages from `
 
 `https://osobennyj.github.io/thingsibuilt/`
 
-That replaces `warehouse-of-sites` in the path only. You would:
+That replaces `portfolio` in the path only. You would:
 
 1. Create `osobennyj/thingsibuilt` (empty or mirror this repo).
-2. Change `BASE_URL_PATH` in `.github/scripts/assemble-pages.sh` and matching `NEXT_PUBLIC_BASE_PATH` / portfolio home URLs from `/warehouse-of-sites` to `/thingsibuilt`.
-3. Deploy; optionally leave a redirect in `warehouse-of-sites` at the old path.
+2. Change `BASE_URL_PATH` in `.github/scripts/assemble-pages.sh` and matching `NEXT_PUBLIC_BASE_PATH` / portfolio home URLs from `/portfolio` to `/thingsibuilt`.
+3. Deploy; optionally leave a redirect in `portfolio` at the old path.
 
 ## Current live URL
 
-`https://osobennyj.github.io/warehouse-of-sites/`
+`https://osobennyj.github.io/portfolio/`

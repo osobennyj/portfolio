@@ -33,7 +33,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/osobennyj/warehouse-of-sites.git",
+    "url": "https://github.com/osobennyj/portfolio.git",
     "directory": "projects/defi-strategist-mcp/packages/mcp-server"
   },
   "keywords": [

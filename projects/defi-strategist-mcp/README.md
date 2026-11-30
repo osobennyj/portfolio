@@ -6,8 +6,8 @@
 
 ## Live demo
 
-- **Playground (GitHub Pages):** https://osobennyj.github.io/warehouse-of-sites/defi-strategist/
-- **Source:** https://github.com/osobennyj/warehouse-of-sites/tree/master/projects/defi-strategist-mcp
+- **Playground (GitHub Pages):** https://osobennyj.github.io/portfolio/defi-strategist/
+- **Source:** https://github.com/osobennyj/portfolio/tree/master/projects/defi-strategist-mcp
 
 ## Install (MCP clients)
 

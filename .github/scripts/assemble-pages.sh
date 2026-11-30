@@ -4,7 +4,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SITE_OUT="$ROOT/projects/things-i-built/out"
-BASE_URL_PATH="/warehouse-of-sites"
+BASE_URL_PATH="/portfolio"
 
 copy_next_app() {
   local project_dir="$1"

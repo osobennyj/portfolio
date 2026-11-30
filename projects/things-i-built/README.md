@@ -4,9 +4,9 @@ Portfolio of **Bohdan Maistrenko** — on-chain research and AI-native builder. 
 
 ## Live demo
 
-After Pages is enabled on `osobennyj/warehouse-of-sites`:
+After Pages is enabled on `osobennyj/portfolio`:
 
-**https://osobennyj.github.io/warehouse-of-sites/**
+**https://osobennyj.github.io/portfolio/**
 
 ## Stack
 
@@ -57,8 +57,8 @@ To hide a project, delete its file or set `featured: false`.
 Example for this monorepo deploy:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/warehouse-of-sites \
-NEXT_PUBLIC_SITE_URL=https://osobennyj.github.io/warehouse-of-sites \
+NEXT_PUBLIC_BASE_PATH=/portfolio \
+NEXT_PUBLIC_SITE_URL=https://osobennyj.github.io/portfolio \
 pnpm build
 ```
 

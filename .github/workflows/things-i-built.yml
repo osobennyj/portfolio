@@ -41,8 +41,8 @@ defaults:
     working-directory: projects/things-i-built
 
 env:
-  NEXT_PUBLIC_BASE_PATH: /warehouse-of-sites
-  NEXT_PUBLIC_SITE_URL: https://osobennyj.github.io/warehouse-of-sites
+  NEXT_PUBLIC_BASE_PATH: /portfolio
+  NEXT_PUBLIC_SITE_URL: https://osobennyj.github.io/portfolio
 
 jobs:
   quality:
@@ -68,8 +68,8 @@ jobs:
       - name: Build (production base path smoke)
         run: pnpm build
         env:
-          NEXT_PUBLIC_BASE_PATH: /warehouse-of-sites
-          NEXT_PUBLIC_SITE_URL: https://osobennyj.github.io/warehouse-of-sites
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+          NEXT_PUBLIC_SITE_URL: https://osobennyj.github.io/portfolio
       - name: Build for E2E
         run: pnpm build
         env:
@@ -102,8 +102,8 @@ jobs:
       - name: Build static site
         run: pnpm build
         env:
-          NEXT_PUBLIC_BASE_PATH: /warehouse-of-sites
-          NEXT_PUBLIC_SITE_URL: https://osobennyj.github.io/warehouse-of-sites
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+          NEXT_PUBLIC_SITE_URL: https://osobennyj.github.io/portfolio
       - name: Build and merge hosted MVPs
         working-directory: ${{ github.workspace }}
         run: bash .github/scripts/assemble-pages.sh

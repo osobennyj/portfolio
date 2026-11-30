@@ -6,8 +6,8 @@
 
 ## Live demo
 
-- **GitHub Pages (static):** https://osobennyj.github.io/warehouse-of-sites/projects/ai-token-due-diligence/
-- **Source:** https://github.com/osobennyj/warehouse-of-sites/tree/master/projects/ai-token-due-diligence
+- **GitHub Pages (static):** https://osobennyj.github.io/portfolio/projects/ai-token-due-diligence/
+- **Source:** https://github.com/osobennyj/portfolio/tree/master/projects/ai-token-due-diligence
 
 The public demo uses **pre-generated reports** (mock LLM, no API key). Deploy with env vars for live Anthropic/OpenAI runs.
 

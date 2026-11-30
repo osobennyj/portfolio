@@ -4,8 +4,8 @@
 
 ![Investigation graph screenshot](./media/wallet-cluster-investigator-readme.png)
 
-- **Live demo (GitHub Pages):** https://osobennyj.github.io/warehouse-of-sites/
-- **Source:** `projects/wallet-cluster-investigator` in [osobennyj/warehouse-of-sites](https://github.com/osobennyj/warehouse-of-sites)
+- **Live demo (GitHub Pages):** https://osobennyj.github.io/portfolio/
+- **Source:** `projects/wallet-cluster-investigator` in [osobennyj/portfolio](https://github.com/osobennyj/portfolio)
 
 > Attribution is **probabilistic**. Public on-chain data only — not an accusation.
 
@@ -63,7 +63,7 @@ pnpm install
 pnpm dev
 ```
 
-Env vars: none required (optional `VITE_BASE_PATH` for GitHub Pages base, default `/warehouse-of-sites/` in CI).
+Env vars: none required (optional `VITE_BASE_PATH` for GitHub Pages base, default `/portfolio/` in CI).
 
 ## Tests
 

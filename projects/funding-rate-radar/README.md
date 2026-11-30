@@ -4,7 +4,7 @@
 
 ![Dashboard screenshot](./docs/screenshot.png)
 
-**Live demo:** https://osobennyj.github.io/warehouse-of-sites/ *(GitHub Pages — enable Pages on `warehouse-of-sites` if the link 404s)*
+**Live demo:** https://osobennyj.github.io/portfolio/ *(GitHub Pages — enable Pages on `portfolio` if the link 404s)*
 
 ## Features
 
@@ -48,7 +48,7 @@ pnpm dev
 
 | Variable | Purpose |
 |----------|---------|
-| `NEXT_PUBLIC_BASE_PATH` | Set to `/warehouse-of-sites` for monorepo GitHub Pages |
+| `NEXT_PUBLIC_BASE_PATH` | Set to `/portfolio` for monorepo GitHub Pages |
 | `NEXT_PUBLIC_*_API_URL` | Override exchange endpoints (defaults are public REST URLs) |
 
 ## Tests & quality
@@ -62,7 +62,7 @@ pnpm run fixtures:record  # refresh adapter JSON fixtures (optional)
 
 ## Deploy (GitHub Pages)
 
-Workflow: `.github/workflows/funding-rate-radar-pages.yml` (monorepo root). Builds `projects/funding-rate-radar` with `NEXT_PUBLIC_BASE_PATH=/warehouse-of-sites` and uploads `out/` to Pages.
+Workflow: `.github/workflows/funding-rate-radar-pages.yml` (monorepo root). Builds `projects/funding-rate-radar` with `NEXT_PUBLIC_BASE_PATH=/portfolio` and uploads `out/` to Pages.
 
 Standalone repo: leave `NEXT_PUBLIC_BASE_PATH` empty and publish `out/` to any static host.
 

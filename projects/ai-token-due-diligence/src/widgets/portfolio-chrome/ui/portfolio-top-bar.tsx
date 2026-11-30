@@ -1,7 +1,7 @@
 import { withBasePath } from "@/shared/config/site";
 
 const portfolioHome =
-  process.env.NEXT_PUBLIC_PORTFOLIO_HOME ?? "https://osobennyj.github.io/warehouse-of-sites/";
+  process.env.NEXT_PUBLIC_PORTFOLIO_HOME ?? "https://osobennyj.github.io/portfolio/";
 
 export function PortfolioTopBar() {
   return (

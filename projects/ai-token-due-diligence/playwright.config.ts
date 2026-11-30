@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const basePath =
-  process.env.NEXT_PUBLIC_BASE_PATH ?? "/warehouse-of-sites/projects/ai-token-due-diligence";
+  process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio/projects/ai-token-due-diligence";
 const baseURL =
   process.env.PLAYWRIGHT_BASE_URL ??
   `http://127.0.0.1:${process.env.PORT ?? "3000"}${basePath.replace(/\/?$/, "/")}`;

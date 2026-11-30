@@ -7,7 +7,7 @@ const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptsDir, "..");
 const outDir = path.join(projectRoot, "out");
 const basePath = (
-  process.env.NEXT_PUBLIC_BASE_PATH ?? "/warehouse-of-sites/projects/ai-token-due-diligence"
+  process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio/projects/ai-token-due-diligence"
 ).replace(/^\//, "");
 const serveRoot = path.join(projectRoot, ".static-serve");
 

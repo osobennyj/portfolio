@@ -9,8 +9,8 @@ tags: [Trading, DeFi]
 stack: [Python]
 role: Product, architecture, AI-assisted implementation
 links:
-  live: https://osobennyj.github.io/warehouse-of-sites/demos/grid-bot/
-  github: https://github.com/osobennyj/warehouse-of-sites/tree/master/projects/perpetual-grid-bot
+  live: https://osobennyj.github.io/portfolio/demos/grid-bot/
+  github: https://github.com/osobennyj/portfolio/tree/master/projects/perpetual-grid-bot
 accent: amber
 cover:
   src: /projects/grid-bot/cover-v3.png

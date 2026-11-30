@@ -9,17 +9,17 @@ const publicDir = path.resolve(root, "../public/projects");
 const demos = [
   {
     slug: "funding-rate-radar",
-    url: "https://osobennyj.github.io/warehouse-of-sites/demos/funding-rate-radar/",
+    url: "https://osobennyj.github.io/portfolio/demos/funding-rate-radar/",
     waitFor: "text=Funding Rate Radar",
   },
   {
     slug: "wallet-cluster-investigator",
-    url: "https://osobennyj.github.io/warehouse-of-sites/demos/wallet-cluster-investigator/",
+    url: "https://osobennyj.github.io/portfolio/demos/wallet-cluster-investigator/",
     waitFor: "text=Things I Built",
   },
   {
     slug: "ai-token-due-diligence",
-    url: "https://osobennyj.github.io/warehouse-of-sites/demos/ai-token-due-diligence/",
+    url: "https://osobennyj.github.io/portfolio/demos/ai-token-due-diligence/",
     waitFor: "text=Things I Built",
   },
 ];

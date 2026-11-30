@@ -1,5 +1,5 @@
 const portfolioHome =
-  import.meta.env.VITE_PORTFOLIO_HOME ?? "https://osobennyj.github.io/warehouse-of-sites/";
+  import.meta.env.VITE_PORTFOLIO_HOME ?? "https://osobennyj.github.io/portfolio/";
 
 export function PortfolioTopBar() {
   return (
