@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ProjectLinks, ProjectStatusBadge } from "@/entities/project";
+import { ProjectGallery, ProjectLinks, ProjectStatusBadge } from "@/entities/project";
 import { ProjectLivePreview } from "@/widgets/project-live-preview";
 import { getProjectCaseStudy, getProjects } from "@/entities/project/server";
-import { formatMonthYear, withBasePath } from "@/shared/lib";
+import { formatMonthYear } from "@/shared/lib";
 import { buildPageMetadata } from "@/shared/seo";
 import { ButtonLink, Container, MarkdownContent } from "@/shared/ui";
 
@@ -89,30 +89,7 @@ export async function ProjectDetailsPage({ params }: ProjectPageProps) {
         </section>
 
         {project.gallery && project.gallery.length > 0 ? (
-          <section aria-labelledby="gallery-title" className="mt-12">
-            <h2 id="gallery-title" className="text-xl font-semibold tracking-tight">
-              {project.galleryTitle ?? "Screens"}
-            </h2>
-            <div className="mt-5 grid gap-6 md:grid-cols-2">
-              {project.gallery.map((item) => (
-                <figure key={item.src} className="m-0">
-                  <div className="border-border bg-card aspect-[8/5] overflow-hidden rounded-2xl border">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
-                    <img
-                      src={withBasePath(item.src)}
-                      alt={item.alt}
-                      width={1280}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover object-top"
-                    />
-                  </div>
-                  <figcaption className="text-muted mt-3 text-sm leading-relaxed">{item.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
+          <ProjectGallery title={project.galleryTitle ?? "Screens"} items={project.gallery} />
         ) : null}
 
         <footer className="border-border mt-16 border-t pt-10">
