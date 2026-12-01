@@ -1,6 +1,6 @@
 """Illustrations of the two grid bot dashboards (SVG -> PNG), drawn in the style of the real pages with RANDOM numbers.
 Needs rsvg-convert. Usage: python3 scripts/make-dashboards.py
-Output: public/projects/grid-bot/dashboard-live-v2.png and dashboard-public-v2.png (1280x800 each)."""
+Output: public/projects/grid-bot/dashboard-live-v1.png and dashboard-public-v1.png (1280x800 each)."""
 import random, subprocess, pathlib
 
 W, H = 1280, 800
@@ -29,7 +29,7 @@ def metric(x, y, label, value, color=INK, sub=None):
 
 def live():
     rnd = random.Random(21)
-    out = [chrome("Grid bot panel")]
+    out = [chrome("http://127.0.0.1:8765")]
     out.append(t(32, 92, 'Grid 1 · long · XYZ-PERP', 26, INK, 650))
     # state
     out.append(card(32, 112, 680, 84))
@@ -75,7 +75,7 @@ def live():
 
 def public():
     rnd = random.Random(8)
-    out = [chrome("gridbot-stats.vercel.app")]
+    out = [chrome("github.io/gridbot-stats")]
     out.append(t(190, 106, "Grid bot results", 30, INK, 650))
     out.append(t(190, 134, "Automated grid trading on a perpetual future. Statistics only.", 16, MUTE))
     out.append(f'<rect x="190" y="152" width="900" height="50" rx="10" fill="{CARD}" stroke="{LINE}"/><rect x="190" y="152" width="4" height="50" fill="{WARN}"/>')
@@ -102,7 +102,7 @@ def public():
     out.append(t(640, 786, "Data as of 2026-12-01 08:00 UTC (shown 24 hours late).", 14, MUTE, 400, "middle"))
     return "\n".join(out)
 
-for name, body in (("dashboard-live-v2", live()), ("dashboard-public-v2", public())):
+for name, body in (("dashboard-live-v1", live()), ("dashboard-public-v1", public())):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{body}</svg>'
     OUT.mkdir(parents=True, exist_ok=True)
     s = OUT / (name + ".svg"); s.write_text(svg, encoding="utf-8")
