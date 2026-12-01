@@ -137,7 +137,22 @@ def discipline_calendar():
     out.append(f'<rect x="230" y="{H-58}" width="18" height="18" rx="5" fill="#4a1620" stroke="{RED}"/><text x="258" y="{H-43}" fill="#fafafa" fill-opacity=".7" font-family="DejaVu Sans, sans-serif" font-size="22">Off plan</text>')
     return frame("DISCIPLINE CALENDAR", "#38bdf8", "#2dd4bf", TEAL, "\n".join(out))
 
-for slug, svg in (("grid-bot", grid_bot()), ("funding-rate-radar", funding_radar()), ("discipline-calendar", discipline_calendar())):
+def telegram_alerts():
+    # Violet cover: a column of alert bubbles, one of them a warning. Abstract text lines only, no real messages.
+    out = []
+    specs = [(64, 150, 640, "#c4b5fd", 2), (140, 290, 700, "#c4b5fd", 3), (64, 460, 600, "#fbbf24", 2), (140, 580, 560, "#c4b5fd", 1)]
+    for x, y, w, color, lines in specs:
+        h = 44 + lines * 30
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#111113" fill-opacity=".92" stroke="{color}" stroke-opacity=".5" stroke-width="2"/>')
+        out.append(f'<rect x="{x+28}" y="{y+22}" width="150" height="12" rx="6" fill="{color}" fill-opacity=".9"/>')
+        for i in range(lines):
+            lw = w - 90 - (i * 70)
+            out.append(f'<rect x="{x+28}" y="{y+52+i*30}" width="{lw}" height="10" rx="5" fill="#fafafa" fill-opacity=".22"/>')
+    out.append(f'<circle cx="{W-150}" cy="210" r="46" fill="#a78bfa" fill-opacity=".18" stroke="#c4b5fd" stroke-opacity=".6" stroke-width="3"/>')
+    out.append(f'<path d="M{W-150-16} 222 h32 l-5 -8 v-18 a11 11 0 0 0 -22 0 v18 z M{W-150-6} 230 a6 6 0 0 0 12 0" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    return frame("TELEGRAM ALERTS", "#a78bfa", "#8b5cf6", "#c4b5fd", "\n".join(out))
+
+for slug, svg in (("grid-bot", grid_bot()), ("funding-rate-radar", funding_radar()), ("discipline-calendar", discipline_calendar()), ("telegram-alerts", telegram_alerts())):
     d = OUT / slug; d.mkdir(parents=True, exist_ok=True)
     s = d / "cover.svg"; s.write_text(svg, encoding="utf-8")
     subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), str(s), "-o", str(d / "cover-v3.png")], check=True)

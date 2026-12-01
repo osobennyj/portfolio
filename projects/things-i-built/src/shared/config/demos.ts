@@ -1,6 +1,6 @@
 import { siteConfig } from "./site";
 
-const DEMO_SLUGS = ["funding-rate-radar", "grid-bot", "discipline-calendar"] as const;
+const DEMO_SLUGS = ["funding-rate-radar", "grid-bot", "discipline-calendar", "telegram-alerts"] as const;
 
 export type DemoSlug = (typeof DEMO_SLUGS)[number];
 

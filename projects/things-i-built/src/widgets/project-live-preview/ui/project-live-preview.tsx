@@ -8,6 +8,7 @@ import { ButtonLink } from "@/shared/ui";
 const HONESTY: Partial<Record<string, string>> = {
   "funding-rate-radar": "Live data from public exchange APIs. No keys, no orders.",
   "discipline-calendar": "Sample data, stored only in your browser. No account, no server.",
+  "telegram-alerts": "Sample messages with made-up numbers. Not connected to Telegram or any exchange.",
   "grid-bot": "Simulated prices and fixed demo fees. No exchange connection, no orders.",
 };
 

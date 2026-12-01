@@ -75,6 +75,13 @@ copy_vite_app "$ROOT/projects/defi-strategist-mcp/apps/playground/dist" "defi-st
 )
 
 (
+  dest="$SITE_OUT/demos/telegram-alerts"
+  rm -rf "$dest"
+  mkdir -p "$dest"
+  cp -a "$ROOT/projects/telegram-alerts/index.html" "$dest/"
+)
+
+(
   cd "$ROOT/projects/discipline-calendar"
   npm install --no-audit --no-fund
   NEXT_PUBLIC_DEMO_MODE=true \
@@ -85,7 +92,7 @@ copy_vite_app "$ROOT/projects/defi-strategist-mcp/apps/playground/dist" "defi-st
 copy_next_app "$ROOT/projects/discipline-calendar" "discipline-calendar"
 
 echo "Done. Demo entrypoints:"
-for slug in funding-rate-radar ai-token-due-diligence wallet-cluster-investigator defi-strategist-mcp grid-bot discipline-calendar; do
+for slug in funding-rate-radar ai-token-due-diligence wallet-cluster-investigator defi-strategist-mcp grid-bot discipline-calendar telegram-alerts; do
   test -f "$SITE_OUT/demos/$slug/index.html"
   echo "  $BASE_URL_PATH/demos/$slug/"
 done

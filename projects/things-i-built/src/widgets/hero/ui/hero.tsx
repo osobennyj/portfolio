@@ -7,11 +7,11 @@ import { ButtonLink, Container } from "@/shared/ui";
 const credentials = [
   { value: "Arkham", label: "CIS community manager since 2023" },
   { value: "$70k+/yr", label: "est. savings from P&G process projects" },
-  { value: "3 demos", label: "sample data, no sign-in" },
+  { value: "4 demos", label: "sample data, no sign-in" },
 ] as const;
 
 /** Terminal listing order (first site layout, no status column). */
-const TERMINAL_SLUGS = ["funding-rate-radar", "grid-bot", "discipline-calendar"] as const;
+const TERMINAL_SLUGS = ["funding-rate-radar", "grid-bot", "discipline-calendar", "telegram-alerts"] as const;
 
 function BuildLog({ projects }: { projects: readonly Project[] }) {
   const known = new Set(projects.map((p) => p.slug));

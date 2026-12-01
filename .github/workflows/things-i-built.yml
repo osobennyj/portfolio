@@ -12,6 +12,7 @@ on:
       - "projects/defi-strategist-mcp/**"
       - "projects/perpetual-grid-bot/**"
       - "projects/discipline-calendar/**"
+      - "projects/telegram-alerts/**"
       - ".github/workflows/things-i-built.yml"
       - ".github/scripts/assemble-pages.sh"
   pull_request:
@@ -23,6 +24,7 @@ on:
       - "projects/defi-strategist-mcp/**"
       - "projects/perpetual-grid-bot/**"
       - "projects/discipline-calendar/**"
+      - "projects/telegram-alerts/**"
       - ".github/workflows/things-i-built.yml"
       - ".github/scripts/assemble-pages.sh"
 
