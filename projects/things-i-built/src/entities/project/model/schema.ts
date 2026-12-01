@@ -27,6 +27,11 @@ export const projectFrontmatterSchema = z
       .object({ src: publicAssetPath, alt: z.string().min(5) })
       .strict()
       .optional(),
+    gallery: z
+      .array(z.object({ src: publicAssetPath, alt: z.string().min(5), caption: z.string().min(5) }).strict())
+      .max(4)
+      .optional(),
+    galleryTitle: z.string().min(3).max(40).optional(),
     accent: z.enum(PROJECT_ACCENTS).default("teal"),
     featured: z.boolean().default(true),
     order: z.number().int().default(100),
