@@ -79,41 +79,52 @@
     h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; }
     .lead { margin: 0; max-width: 44rem; color: var(--muted); }
     .notice { margin: 0; max-width: 44rem; border: 1px solid rgb(var(--accent-rgb) / .35); background: rgb(var(--accent-rgb) / .08); color: var(--notice-fg); border-radius: .75rem; padding: 10px 12px; font-size: .85rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; }
-    main.layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; padding-bottom: 2rem; align-items: start; }
-    @media (max-width: 900px) { main.layout { grid-template-columns: 1fr; } }
-    .controls { padding: 1.1rem; }
-    h2 { margin: 0 0 .6rem; color: var(--accent); font: 600 .7rem ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .16em; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.1rem; }
-    button { font: inherit; cursor: pointer; }
-    .tab { border: 1px solid var(--input-border); background: var(--input-bg); color: var(--muted); border-radius: .6rem; padding: .55rem .5rem; font-size: .85rem; }
-    .tab[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .18); }
-    .samples { display: grid; gap: .5rem; margin: 0 0 1.1rem; padding: 0; list-style: none; }
-    .sample { width: 100%; text-align: left; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--fg); border-radius: .6rem; padding: .5rem .65rem; font-size: .88rem; }
-    .sample small { display: block; color: var(--subtle); font-size: .74rem; }
-    .sample:hover { border-color: var(--accent); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-    .run { height: 2.6rem; border: 0; border-radius: 9999px; background: #fff; color: #18181b; font-weight: 600; }
-    .run:hover { background: #e4e4e7; }
-    .ghost { height: 2.6rem; border: 1px solid var(--input-border); border-radius: 9999px; background: transparent; color: var(--fg); }
-    :root[data-theme="light"] .run { background: #18181b; color: #fafafa; }
-    :root[data-theme="light"] .run:hover { background: #3f3f46; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .phone { overflow: hidden; }
-    .phone-head { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border-bottom: 1px solid var(--border); }
-    .avatar { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgb(var(--accent-rgb) / .2); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
-    .phone-head b { display: block; font-size: .95rem; }
-    .phone-head span { color: var(--subtle); font-size: .78rem; }
-    #chat { list-style: none; margin: 0; padding: 1rem; min-height: 22rem; max-height: 30rem; overflow: auto; display: flex; flex-direction: column; gap: .6rem; background: var(--input-bg); }
-    .msg { max-width: 34rem; background: var(--card); border: 1px solid var(--border); border-radius: .3rem 1rem 1rem 1rem; padding: .6rem .8rem; font-size: .9rem; white-space: pre-line; }
-    .msg time { display: block; margin-top: .3rem; color: var(--subtle); font-size: .72rem; }
-    .msg .kind { display: block; margin-bottom: .2rem; color: var(--accent); font: 600 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
-    .msg.warn .kind { color: var(--warn); }
-    .empty { color: var(--subtle); text-align: center; margin: auto; font-size: .88rem; }
-    .rules { padding: 1.1rem 1.25rem; margin-bottom: 4rem; }
-    .rules ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .9rem; display: grid; gap: .4rem; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Telegram look. Dark and light palettes follow the real app. */
+    :root {
+      --tg-chat: #0e1621; --tg-head: #17212b; --tg-bubble: #182533; --tg-text: #f5f5f5; --tg-time: #8da0b0;
+      --tg-blue: #6ab3f3; --tg-pill: rgb(14 22 33 / .78); --tg-pill-text: #aab8c5; --tg-warn: #f2a93b; --tg-rule: #2b3a4a;
+      --tg-up: #5fcf80; --tg-down: #f27c7c;
+    }
+    :root[data-theme="light"] {
+      --tg-chat: #c9d8e4; --tg-head: #ffffff; --tg-bubble: #ffffff; --tg-text: #111b21; --tg-time: #5d6d79;
+      --tg-blue: #1d78c1; --tg-pill: rgb(55 80 100 / .7); --tg-pill-text: #ffffff; --tg-warn: #b45309; --tg-rule: #dde4ea;
+      --tg-up: #15803d; --tg-down: #c62828;
+    }
+    .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); justify-content: center; gap: 2.5rem; padding: .5rem 0 2.5rem; }
+    @media (max-width: 860px) { .phones { grid-template-columns: minmax(0, 26rem); } }
+    figure.phone { margin: 0; display: grid; gap: .9rem; align-content: start; }
+    figure.phone figcaption { display: grid; gap: .2rem; }
+    figure.phone h2 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+    figure.phone figcaption p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .screen { border: 1px solid var(--border); border-radius: 1.75rem; overflow: hidden; background: var(--tg-chat); box-shadow: 0 24px 60px -30px rgb(0 0 0 / .65); font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; color: var(--tg-text); }
+    .tg-head { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; background: var(--tg-head); border-bottom: 1px solid var(--tg-rule); }
+    .tg-back { width: .6rem; height: .6rem; border-left: 2px solid var(--tg-blue); border-bottom: 2px solid var(--tg-blue); transform: rotate(45deg); margin: 0 .3rem 0 .2rem; }
+    .tg-avatar { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .tg-name { display: block; font-weight: 600; font-size: .98rem; line-height: 1.2; }
+    .tg-sub { display: block; color: var(--tg-time); font-size: .78rem; }
+    .chat { list-style: none; margin: 0; padding: 1rem .8rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; }
+    .day { align-self: center; margin: .5rem 0 .2rem; padding: .15rem .7rem; border-radius: 9999px; background: var(--tg-pill); color: var(--tg-pill-text); font-size: .76rem; }
+    .day:first-child { margin-top: 0; }
+    .bubble { position: relative; max-width: 94%; align-self: flex-start; background: var(--tg-bubble); border-radius: .3rem 1rem 1rem 1rem; padding: .5rem .75rem .35rem; font-size: .9rem; line-height: 1.4; }
+    .bubble.warn { border-left: 3px solid var(--tg-warn); }
+    .bubble .title { display: block; font-weight: 600; color: var(--tg-blue); margin-bottom: .15rem; }
+    .bubble.warn .title { color: var(--tg-warn); }
+    .bubble p { margin: 0; }
+    .bubble time { display: block; text-align: right; margin-top: .15rem; color: var(--tg-time); font-size: .7rem; }
+    .data { margin: .35rem 0 0; display: grid; grid-template-columns: 1fr auto; gap: .15rem .9rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; }
+    .data dt { color: var(--tg-time); }
+    .data dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    .data .up { color: var(--tg-up); } .data .down { color: var(--tg-down); }
+    .data .sep { border-top: 1px solid var(--tg-rule); margin-top: .2rem; padding-top: .3rem; }
+    .list { margin: .35rem 0 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+    .list li b { font-weight: 600; }
+    .list li span { display: block; color: var(--tg-time); font-size: .8rem; }
+    .rules { padding: 1.25rem 1.5rem; margin-bottom: 4rem; background: var(--card); border: 1px solid var(--border); border-radius: 1rem; }
+    .rules h2 { margin: 0 0 .7rem; font-size: 1.05rem; font-weight: 600; }
+    .rules ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .9rem; display: grid; gap: .4rem; max-width: 52rem; }
     .rules strong { color: var(--fg); font-weight: 600; }
-    @media (prefers-reduced-motion: no-preference) { .msg { animation: pop .25s ease-out; } @keyframes pop { from { opacity: 0; transform: translateY(6px); } } }
   </style>
 </head>
 <body>
@@ -129,39 +140,103 @@
       <p class="eyebrow">Demo</p>
       <h1>Telegram Alerts</h1>
       <p class="lead">
-        A bot that runs for days is only useful if it tells me when something needs me, and stays quiet otherwise. These are the
-        messages my grid bot sends, and an illustrative example for my job-listing parser. Pick a bot and send a sample.
+        What my bots send to Telegram: a few quiet days of a grid bot, with its daily reports and the one warning that
+        mattered, and a daily report from a job-listing parser.
       </p>
       <p class="notice">
-        Sample messages with made-up numbers. Nothing here is connected to Telegram, an exchange or a real chat. Not investment advice.
+        Sample chats with made-up numbers. Nothing here is connected to Telegram, an exchange or a real chat. Not investment advice.
       </p>
     </section>
 
-    <main class="layout">
-      <section class="card controls" aria-label="Choose a bot">
-        <h2>Bot</h2>
-        <div class="tabs" role="group" aria-label="Bot">
-          <button class="tab" type="button" id="tab-grid" aria-pressed="true" data-bot="grid">Grid bot</button>
-          <button class="tab" type="button" id="tab-jobs" aria-pressed="false" data-bot="jobs">Job parser</button>
+    <div class="phones">
+      <figure class="phone" aria-labelledby="grid-title">
+        <figcaption>
+          <h2 id="grid-title">Grid bot</h2>
+          <p>Message formats from my grid bot. The numbers are made up and the reports are shortened.</p>
+        </figcaption>
+        <div class="screen">
+          <div class="tg-head" aria-hidden="true">
+            <span class="tg-back"></span>
+            <span class="tg-avatar" style="background:#2f8f83">G</span>
+            <span><span class="tg-name">Grid bot</span><span class="tg-sub">bot</span></span>
+          </div>
+          <ol class="chat">
+            <li class="day">Monday</li>
+            <li class="bubble"><span class="title">Grid activated</span><p>Grid 1: the activation price 100.00 was touched.</p><time>09:12</time></li>
+            <li class="day">Tuesday</li>
+            <li class="bubble"><span class="title">Daily report</span>
+              <p>Report for grid 1 (sample)</p>
+              <dl class="data">
+                <dt>cycles today</dt><dd>6</dd>
+                <dt>realised</dt><dd class="up">+1.84 USDT</dd>
+                <dt>unrealised</dt><dd class="down">-0.22 USDT</dd>
+                <dt class="sep">net since start</dt><dd class="up sep">+1.62 USDT</dd>
+                <dt>volume / fees</dt><dd>312.50 / 0.31</dd>
+              </dl>
+              <time>08:00</time></li>
+            <li class="bubble warn"><span class="title">Warning</span><p>Grid 1: no good read from the exchange for 300 seconds. Resting orders stay where they are.</p><time>14:37</time></li>
+            <li class="day">Wednesday</li>
+            <li class="bubble"><span class="title">Daily report</span>
+              <p>Report for grid 1 (sample)</p>
+              <dl class="data">
+                <dt>cycles today</dt><dd>9</dd>
+                <dt>realised</dt><dd class="up">+2.71 USDT</dd>
+                <dt>unrealised</dt><dd class="up">+0.18 USDT</dd>
+                <dt class="sep">net since start</dt><dd class="up sep">+4.73 USDT</dd>
+                <dt>volume / fees</dt><dd>520.30 / 0.52</dd>
+              </dl>
+              <time>08:00</time></li>
+          </ol>
         </div>
-        <h2>Send a sample</h2>
-        <ul class="samples" id="samples"></ul>
-        <div class="row">
-          <button class="run" id="play" type="button">Play a day</button>
-          <button class="ghost" id="clear" type="button">Clear</button>
-        </div>
-      </section>
+      </figure>
 
-      <section class="card phone" aria-label="Chat preview">
-        <div class="phone-head">
-          <div class="avatar" id="avatar" aria-hidden="true">G</div>
-          <div><b id="botName">Grid bot</b><span id="botNote">sample chat, not connected</span></div>
+      <figure class="phone" aria-labelledby="jobs-title">
+        <figcaption>
+          <h2 id="jobs-title">Job parser</h2>
+          <p>An illustrative daily report. The format and the numbers are made up and not copied from the real parser.</p>
+        </figcaption>
+        <div class="screen">
+          <div class="tg-head" aria-hidden="true">
+            <span class="tg-back"></span>
+            <span class="tg-avatar" style="background:#6d5bd0">J</span>
+            <span><span class="tg-name">Job parser</span><span class="tg-sub">bot</span></span>
+          </div>
+          <ol class="chat">
+            <li class="day">Tuesday</li>
+            <li class="bubble"><span class="title">Daily report</span>
+              <dl class="data">
+                <dt>listings found</dt><dd>37</dd>
+                <dt>fit my filters</dt><dd class="up">6</dd>
+                <dt>already seen</dt><dd>11</dd>
+                <dt>sources</dt><dd>5 checked, 0 failed</dd>
+              </dl>
+              <ul class="list">
+                <li><b>Research Analyst</b><span>Example Labs, remote</span></li>
+                <li><b>Community Lead, CIS</b><span>Sample Protocol, remote</span></li>
+                <li><b>On-chain Data Analyst</b><span>Demo Exchange, hybrid</span></li>
+              </ul>
+              <p style="margin-top:.4rem;color:var(--tg-time);font-size:.8rem">3 more fit my filters.</p>
+              <time>09:00</time></li>
+            <li class="day">Wednesday</li>
+            <li class="bubble"><span class="title">Daily report</span>
+              <dl class="data">
+                <dt>listings found</dt><dd>29</dd>
+                <dt>fit my filters</dt><dd class="up">4</dd>
+                <dt>already seen</dt><dd>9</dd>
+                <dt>sources</dt><dd>5 checked, 1 failed</dd>
+              </dl>
+              <ul class="list">
+                <li><b>Web3 Research Associate</b><span>Sample Labs, remote</span></li>
+                <li><b>Growth Analyst</b><span>Example DAO, remote</span></li>
+              </ul>
+              <p style="margin-top:.4rem;color:var(--tg-time);font-size:.8rem">2 more fit my filters.</p>
+              <time>09:00</time></li>
+          </ol>
         </div>
-        <div role="log" aria-live="polite" aria-label="Messages"><ol id="chat"></ol></div>
-      </section>
-    </main>
+      </figure>
+    </div>
 
-    <section class="card rules" aria-labelledby="rules-title">
+    <section class="rules" aria-labelledby="rules-title">
       <h2 id="rules-title">Rules the grid bot's sender follows</h2>
       <ul>
         <li><strong>Send-only.</strong> The bot only posts messages. It never reads what anyone writes to it, so a message sent to the bot cannot make it do anything.</li>
@@ -172,66 +247,5 @@
       </ul>
     </section>
   </div>
-
-  <script>
-    var BOTS = {
-      grid: {
-        name: "Grid bot", letter: "G", note: "sample chat, not connected",
-        samples: [
-          { id: "activated", title: "Grid activated", sub: "price touched the start level", warn: false, text: "Grid 1: the activation price 100.00 was touched." },
-          { id: "report", title: "Daily report", sub: "once a day at a set hour", warn: false, text: "Report for grid 1 (sample, shortened)\nthis period: 6 cycles, realised 1.84 USDT, volume 312.50 USDT\nsince the start: 41 cycles" },
-          { id: "unreachable", title: "Exchange unreachable", sub: "orders stay where they are", warn: true, text: "Grid 1: no good read from the exchange for 300 seconds. Resting orders stay where they are." },
-          { id: "liquidation_near", title: "Liquidation getting close", sub: "after a stop, position still open", warn: true, text: "Grid 1: the price is 4.20% from the liquidation price 82.40 with a position of 0.35 open." },
-          { id: "stop_triggered", title: "Stop triggered", sub: "grid is cancelled", warn: true, text: "Grid 1: stop_loss triggered (plain). Cancelling every grid order. Position 0.35, total -12.40 USDT at the market 84.90/85.10." }
-        ]
-      },
-      jobs: {
-        name: "Job parser (illustrative)", letter: "J", note: "illustrative format, not copied from the real parser",
-        samples: [
-          { id: "new_listing", title: "New listing", sub: "a job found by the parser", warn: false, text: "New listing: Research Analyst, remote\nCompany: Example Labs (sample)\nhttps://example.com/jobs/123" }
-        ]
-      }
-    };
-    var bot = "grid", chat = document.getElementById("chat"), list = document.getElementById("samples"), timer = null;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function clock(i) { var m = 8 * 60 + i * 37; return ("0" + Math.floor(m / 60) % 24).slice(-2) + ":" + ("0" + m % 60).slice(-2); }
-    function empty() { chat.innerHTML = '<li class="empty">No messages yet. Send a sample.</li>'; }
-    function add(s) {
-      var first = chat.querySelector(".empty"); if (first) chat.innerHTML = "";
-      var li = document.createElement("li"); li.className = "msg" + (s.warn ? " warn" : "");
-      var k = document.createElement("span"); k.className = "kind"; k.textContent = (s.warn ? "Warning \u00b7 " : "") + s.id.replace(/_/g, " ");
-      var b = document.createElement("span"); b.textContent = s.text;
-      var t = document.createElement("time"); t.textContent = clock(chat.children.length);
-      li.appendChild(k); li.appendChild(b); li.appendChild(t); chat.appendChild(li); chat.scrollTop = chat.scrollHeight;
-    }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function render() {
-      stop(); var cfg = BOTS[bot]; list.innerHTML = "";
-      document.getElementById("botName").textContent = cfg.name; document.getElementById("avatar").textContent = cfg.letter; document.getElementById("botNote").textContent = cfg.note;
-      cfg.samples.forEach(function (s) {
-        var li = document.createElement("li"), btn = document.createElement("button");
-        btn.type = "button"; btn.className = "sample"; btn.innerHTML = "<span></span><small></small>";
-        btn.firstChild.textContent = s.title; btn.lastChild.textContent = s.sub;
-        btn.addEventListener("click", function () { stop(); add(s); });
-        li.appendChild(btn); list.appendChild(li);
-      });
-      empty();
-    }
-    document.querySelectorAll(".tab").forEach(function (t) {
-      t.addEventListener("click", function () {
-        bot = t.dataset.bot;
-        document.querySelectorAll(".tab").forEach(function (o) { o.setAttribute("aria-pressed", String(o === t)); });
-        render();
-      });
-    });
-    document.getElementById("clear").addEventListener("click", function () { stop(); empty(); });
-    document.getElementById("play").addEventListener("click", function () {
-      stop(); empty(); var items = BOTS[bot].samples.slice(), i = 0;
-      if (reduce) { items.forEach(add); return; }
-      add(items[i++]);
-      timer = setInterval(function () { if (i >= items.length) return stop(); add(items[i++]); }, 900);
-    });
-    render();
-  </script>
 </body>
 </html>

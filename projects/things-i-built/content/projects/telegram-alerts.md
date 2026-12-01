@@ -27,7 +27,7 @@ An automation that runs for days needs a way to reach me. Checking a dashboard e
 
 - **Grid bot alerts.** My own grid bot posts to one private Telegram chat: the grid was activated, a daily report at a set hour, the exchange cannot be reached, a stop was triggered, the price is close to the liquidation level while a position is still open, a hard stop finished. Most warnings say what happens next or what I need to do by hand.
 - **Job-listing parser.** A second bot parses job listings and sends them to Telegram. The demo shows an illustrative message format for it.
-- **The demo.** Pick a bot and send sample messages, or play a day. The grid bot messages follow the formats the real bot sends, with made-up numbers. The grid bot repository is private, so the demo shows sample messages instead of a live bot.
+- **The demo.** Two sample Telegram chats: a few days of the grid bot with its daily reports and one warning, and an illustrative daily report for the parser. The grid bot messages follow the formats the real bot sends, with made-up numbers and shortened reports. The grid bot repository is private, so the demo shows sample chats instead of a live bot.
 
 ## Decisions
 
