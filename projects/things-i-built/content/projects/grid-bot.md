@@ -14,10 +14,10 @@ links:
 accent: amber
 galleryTitle: Monitoring dashboards
 gallery:
-  - src: /projects/grid-bot/dashboard-live-v1.png
+  - src: /projects/grid-bot/dashboard-live-v2.png
     alt: Illustration of the live grid panel with the grid state, net result, stop and liquidation levels and the latest events
     caption: "Live panel for the running grid: state, result, distance to the stop and liquidation level, every grid level with its resting order, latest events. Illustration with random numbers."
-  - src: /projects/grid-bot/dashboard-public-v1.png
+  - src: /projects/grid-bot/dashboard-public-v2.png
     alt: Illustration of the public results page with two grids, their realised result in percent and a history chart
     caption: "Results page for the history: realised result in percent, completed cycles and a chart per grid, shown a day late. Illustration with random numbers."
 cover:
