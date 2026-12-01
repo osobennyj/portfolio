@@ -7,7 +7,7 @@ import { ButtonLink, Container } from "@/shared/ui";
 const credentials = [
   { value: "Arkham", label: "CIS community manager since 2023" },
   { value: "$70k+/yr", label: "est. savings from P&G process projects" },
-  { value: "4 demos", label: "sample data, no sign-in" },
+  { value: "4 tools", label: "sample data, no sign-in" },
 ] as const;
 
 /** Terminal listing order (first site layout, no status column). */
