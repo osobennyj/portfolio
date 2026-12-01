@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full bg-background pt-16 font-sans text-foreground">
         <PortfolioTopBar title="Funding Rate Radar" />
         <QueryProvider>
-          <div className="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-6xl px-4 pb-12 sm:px-6">{children}</div>
+          <main className="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-6xl px-4 pb-12 sm:px-6">{children}</main>
         </QueryProvider>
       </body>
     </html>

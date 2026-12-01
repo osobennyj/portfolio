@@ -273,7 +273,8 @@ $("config").addEventListener("submit", (event) => {
       return `If price leaves the range downward and never returns, the unrealized loss is about ${fmt(w.down)} USDT. Upward, about ${fmt(w.up)} USDT. Fees and funding are not included.`;
     })();
     render(frames.length - 1);
-    startPlayback();
+    // Respect "reduce motion": show the finished run and let the slider replay it.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) startPlayback();
   } catch (err) {
     $("error").textContent = err.message;
   }
