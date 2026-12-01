@@ -55,10 +55,10 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
             <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
             Open to research and analyst roles
           </p>
-          <h1 id="hero-title" className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            <span className="block">Analyst who builds.</span>I turn research questions into{" "}
+          <h1 id="hero-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
+            I like figuring out how things really work,{" "}
             <span className="bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-              tools I can rerun.
+              in factories, on-chain and in communities.
             </span>
           </h1>
           <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
