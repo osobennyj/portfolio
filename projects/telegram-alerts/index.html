@@ -121,6 +121,13 @@
     .list { margin: .35rem 0 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
     .list li b { font-weight: 600; }
     .list li span { display: block; color: var(--tg-time); font-size: .8rem; }
+    .digest { font-size: .86rem; line-height: 1.45; }
+    .digest .dh { display: block; margin-bottom: .45rem; }
+    .digest .sec { display: block; margin: .6rem 0 .25rem; }
+    .digest .job { margin: 0 0 .5rem; }
+    .digest .job span { color: var(--tg-time); font-size: .8rem; }
+    .digest .job a { color: var(--tg-blue); text-decoration: underline; }
+    .digest .foot { color: var(--tg-time); font-size: .8rem; margin-top: .3rem; }
     .rules { padding: 1.25rem 1.5rem; margin-bottom: 4rem; background: var(--card); border: 1px solid var(--border); border-radius: 1rem; }
     .rules h2 { margin: 0 0 .7rem; font-size: 1.05rem; font-weight: 600; }
     .rules ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .9rem; display: grid; gap: .4rem; max-width: 52rem; }
@@ -141,7 +148,7 @@
       <h1>Telegram Alerts</h1>
       <p class="lead">
         What my bots send to Telegram: a few quiet days of a grid bot, with its daily reports and the one warning that
-        mattered, and a daily report from a job-listing parser.
+        mattered, and the morning digest from a job-listing bot.
       </p>
       <p class="notice">
         Sample chats with made-up numbers. Nothing here is connected to Telegram, an exchange or a real chat. Not investment advice.
@@ -192,46 +199,40 @@
 
       <figure class="phone" aria-labelledby="jobs-title">
         <figcaption>
-          <h2 id="jobs-title">Job parser</h2>
-          <p>An illustrative daily report. The format and the numbers are made up and not copied from the real parser.</p>
+          <h2 id="jobs-title">Job scout</h2>
+          <p>The morning digest from my job-listing bot. Same layout as the real one; the companies, roles and numbers are made up.</p>
         </figcaption>
         <div class="screen">
           <div class="tg-head" aria-hidden="true">
             <span class="tg-back"></span>
             <span class="tg-avatar" style="background:#6d5bd0">J</span>
-            <span><span class="tg-name">Job parser</span><span class="tg-sub">bot</span></span>
+            <span><span class="tg-name">Job scout</span><span class="tg-sub">bot</span></span>
           </div>
           <ol class="chat">
             <li class="day">Tuesday</li>
-            <li class="bubble"><span class="title">Daily report</span>
-              <dl class="data">
-                <dt>listings found</dt><dd>37</dd>
-                <dt>fit my filters</dt><dd class="up">6</dd>
-                <dt>already seen</dt><dd>11</dd>
-                <dt>sources</dt><dd>5 checked, 0 failed</dd>
-              </dl>
-              <ul class="list">
-                <li><b>Research Analyst</b><span>Example Labs, remote</span></li>
-                <li><b>Community Lead, CIS</b><span>Sample Protocol, remote</span></li>
-                <li><b>On-chain Data Analyst</b><span>Demo Exchange, hybrid</span></li>
-              </ul>
-              <p style="margin-top:.4rem;color:var(--tg-time);font-size:.8rem">3 more fit my filters.</p>
-              <time>09:00</time></li>
+            <li class="bubble digest"><b class="dh">🗂 Vacancies on 02.12 · found 143 · 🔥 1 · 👍 2 · 🤔 2</b>
+              <b class="sec">🔥 Fits</b>
+              <p class="job"><b>1. Research Analyst</b> — Example Labs<br>
+                <span>Why: on-chain research and a community-facing role, close to my Arkham work.</span><br>
+                <span>Terms: ✅ region fits, remote EU · Languages: English is enough (text checked)</span><br>
+                <a>Open vacancy</a></p>
+              <b class="sec">👍 Good option</b>
+              <p class="job"><b>1. Community Partnerships Lead</b> — Sample Protocol<br>
+                <span>Why: runs CIS communities and KOL work; needs a partnerships mindset.</span><br>
+                <span>Terms: ✅ region fits · Languages: English is enough (text checked)</span><br>
+                <a>Open vacancy</a></p>
+              <p class="job"><b>2. Business Analyst</b> — Demo Logistics, not crypto<br>
+                <span>Why: process analysis and root-cause work, like my P&amp;G years.</span><br>
+                <span>Terms: 🟡 Estonia, relocation, check right to work · Languages: ⚠ not checked</span><br>
+                <a>Open vacancy</a></p>
+              <b class="sec">🤔 Worth a look</b>
+              <p class="job">• <b>Growth Analyst</b> — Test DAO · analytics plus community, remote EU · <a>link</a></p>
+              <p class="job">• <b>Data Analyst</b> — Sample Exchange · on-chain data, region not stated · <a>link</a></p>
+              <p class="foot">Filtered out 40 by region and language.</p>
+              <time>07:48</time></li>
             <li class="day">Wednesday</li>
-            <li class="bubble"><span class="title">Daily report</span>
-              <dl class="data">
-                <dt>listings found</dt><dd>29</dd>
-                <dt>fit my filters</dt><dd class="up">4</dd>
-                <dt>already seen</dt><dd>9</dd>
-                <dt>sources</dt><dd>5 checked, 1 failed</dd>
-              </dl>
-              <ul class="list">
-                <li><b>Web3 Research Associate</b><span>Sample Labs, remote</span></li>
-                <li><b>Growth Analyst</b><span>Example DAO, remote</span></li>
-                <li><b>Research Associate, DeFi</b><span>Test Foundation, remote</span></li>
-              </ul>
-              <p style="margin-top:.4rem;color:var(--tg-time);font-size:.8rem">1 more fits my filters.</p>
-              <time>09:00</time></li>
+            <li class="bubble digest">Nothing suitable today (of 12 new).
+              <time>07:48</time></li>
           </ol>
         </div>
       </figure>
