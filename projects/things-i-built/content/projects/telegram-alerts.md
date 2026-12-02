@@ -26,8 +26,8 @@ An automation that runs for days needs a way to reach me. Checking a dashboard e
 ## What it does
 
 - **Grid bot alerts.** My own grid bot posts to one private Telegram chat: the grid was activated, a daily report at a set hour, the exchange cannot be reached, a stop was triggered, the price is close to the liquidation level while a position is still open, a hard stop finished. Most warnings say what happens next or what I need to do by hand.
-- **Job scout.** A second bot runs every morning as a scheduled routine. It collects new listings from Telegram channels and company career pages, drops the ones that break my region and language rules, ranks the rest in three levels (fits, good option, worth a look) and sends one digest with a short reason, the terms and a link to the employer's own page. A saved list of seen listings stops repeats, and a failed source is named at the bottom of the digest.
-- **The demo.** Two sample Telegram chats: a few days of the grid bot with its daily reports and one warning, and a morning digest from the job scout. Both follow the formats the real bots send, with made-up numbers, companies and shortened reports.
+- **Job parser.** A second bot runs every morning as a scheduled routine. It collects new listings from Telegram channels and company career pages, drops the ones that break my region and language rules, ranks the rest in three levels (fits, good option, worth a look) and sends one digest with a short reason, the terms and a link to the employer's own page. A saved list of seen listings stops repeats, and a failed source is named at the bottom of the digest.
+- **The demo.** Two sample Telegram chats: a few days of the grid bot with its daily reports and one warning, and a morning digest from the job parser. Both follow the formats the real bots send, with made-up numbers, companies and shortened reports.
 
 ## Decisions
 
