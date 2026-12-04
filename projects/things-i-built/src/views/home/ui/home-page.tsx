@@ -12,8 +12,8 @@ export function HomePage() {
     <>
       <JsonLd data={personJsonLd()} />
       <Hero projects={projects} />
-      <FeaturedProjects projects={projects} />
       <ExperienceTimeline />
+      <FeaturedProjects projects={projects} />
       <ContactBlock />
     </>
   );
