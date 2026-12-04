@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clipper</title>
+  <meta name="description" content="How Clipper turns a YouTube link into square clips for X: the steps, what one clip looks like and the rules it follows. An illustration with an invented speaker, no real video." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        var light = t === "light" || (t === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --card: #111113;
+      --border: #27272a;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #fbbf24;
+      --accent-rgb: 251 191 36;
+      --buy: #4ade80;
+      --sell: #f87171;
+      --input-bg: #0c0c0e;
+      --input-border: #3f3f46;
+      --topbar-bg: #09090b;
+      --notice-fg: #fef3c7;
+      --subtle: #8e8e99;
+      --warn: #fbbf24;
+      --topbar-muted: #a1a1aa;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #52525b;
+      --accent: #b45309;
+      --accent-rgb: 180 83 9;
+      --buy: #15803d;
+      --sell: #dc2626;
+      --input-bg: #ffffff;
+      --input-border: #d4d4d8;
+      --topbar-bg: #fafafa;
+      --notice-fg: #78350f;
+      --subtle: #71717a;
+      --warn: #b45309;
+      --topbar-muted: #52525b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgb(var(--accent-rgb) / 0.16), transparent);
+      background-repeat: no-repeat;
+    }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .wrap { padding: 0 1.5rem; } }
+
+    /* Top bar: same size and position as on the other demos */
+    .topbar { border-bottom: 1px solid var(--border); background: var(--topbar-bg); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
+    a.home, a.home:visited {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 2.25rem;
+      padding: 0 .875rem; border-radius: 9999px; border: 1px solid #d4d4d8; background: #fff; color: #18181b;
+      font-size: .875rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgb(0 0 0 / .2);
+    }
+    a.home:hover { background: #f4f4f5; }
+    .topbar p { margin: 0; color: var(--topbar-muted); font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .intro { padding: 2.5rem 0 1.5rem; display: grid; gap: 10px; }
+    .eyebrow { margin: 0; font: 600 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; }
+    .lead { margin: 0; max-width: 44rem; color: var(--muted); }
+    .notice { margin: 0; max-width: 44rem; border: 1px solid rgb(var(--accent-rgb) / .35); background: rgb(var(--accent-rgb) / .08); color: var(--notice-fg); border-radius: .75rem; padding: 10px 12px; font-size: .85rem; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    h2.sec { margin: 0 0 .9rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+    section.block { margin: 0 0 2.5rem; }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); counter-reset: s; }
+    .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--border); border-radius: .9rem; padding: .9rem 1rem; display: grid; gap: .3rem; align-content: start; }
+    .steps li::before { content: counter(s); width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font: 600 .8rem ui-monospace, Menlo, monospace; background: rgb(var(--accent-rgb) / .16); color: var(--accent); }
+    .steps b { font-weight: 600; }
+    .steps p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .steps .where { font: .72rem ui-monospace, Menlo, monospace; color: var(--subtle); }
+    .clip { display: grid; grid-template-columns: repeat(2, minmax(0, 22rem)); gap: 1.5rem; justify-content: center; }
+    @media (max-width: 760px) { .clip { grid-template-columns: minmax(0, 22rem); } }
+    figure.frame { margin: 0; display: grid; gap: .6rem; }
+    figure.frame figcaption { color: var(--muted); font-size: .88rem; }
+    .sq { position: relative; aspect-ratio: 1 / 1; border-radius: 1rem; overflow: hidden; background: #0b0b0d; color: #fafafa; border: 1px solid #27272a; box-shadow: 0 24px 60px -30px rgb(0 0 0 / .65); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .sq.hook { display: grid; place-items: center; padding: 8%; text-align: center; background: linear-gradient(160deg, #1a1407, #0b0b0d 60%); }
+    .sq.hook strong { font-size: clamp(1.9rem, 7vw, 2.7rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 800; text-transform: uppercase; }
+    .sq.hook em { font-style: normal; color: #fbbf24; }
+    .sq.hook small { position: absolute; left: 0; right: 0; bottom: 6%; font: .72rem ui-monospace, Menlo, monospace; color: #a1a1aa; }
+    .sq.play { display: grid; grid-template-rows: auto 1fr auto; }
+    .sq .title { padding: 7% 8% 0; font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: -.01em; }
+    .sq .title em { font-style: normal; color: #fbbf24; }
+    .sq .vid { margin: 5% 0; background: linear-gradient(135deg, #3f3f46, #18181b); display: grid; place-items: center; color: #a1a1aa; font: .72rem ui-monospace, Menlo, monospace; }
+    .sq .subs { padding: 0 8% 7%; font-weight: 700; font-size: 1.1rem; text-align: center; }
+    .sq .subs em { font-style: normal; color: #fbbf24; }
+    .sq .bar { position: absolute; left: 0; bottom: 0; height: .3rem; width: 38%; background: #fbbf24; }
+    .posts { margin-top: 1.5rem; display: grid; gap: .6rem; max-width: 46rem; margin-inline: auto; }
+    .post { background: var(--card); border: 1px solid var(--border); border-radius: .9rem; padding: .75rem 1rem; font-size: .92rem; }
+    .post span { display: block; color: var(--subtle); font: .72rem ui-monospace, Menlo, monospace; margin-bottom: .2rem; }
+    .rules { padding: 1.25rem 1.5rem; margin-bottom: 4rem; background: var(--card); border: 1px solid var(--border); border-radius: 1rem; }
+    .rules h2 { margin: 0 0 .7rem; font-size: 1.05rem; font-weight: 600; }
+    .rules ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .9rem; display: grid; gap: .4rem; max-width: 52rem; }
+    .rules strong { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="home" href="https://osobennyj.github.io/portfolio/">Things I Built</a>
+      <p>Clipper</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Demo</p>
+      <h1>Clipper</h1>
+      <p class="lead">
+        A YouTube link goes in, square clips for X come out: the best moments of a long video, each with a headline,
+        subtitles and three drafts of the post.
+      </p>
+      <p class="notice">
+        An illustration with an invented speaker and quote. Nothing here is downloaded from YouTube, and no real video, channel or person is shown.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="steps-title">
+      <h2 class="sec" id="steps-title">From a link to a clip</h2>
+      <ol class="steps">
+        <li><b>Download</b><p>Only the audio and the video details at first, so nothing heavy is fetched yet.</p><span class="where">on my Mac</span></li>
+        <li><b>Transcribe</b><p>Speech to text with a time for every word. Comments and a short web brief on what is being talked about run alongside.</p><span class="where">on my Mac, plus Claude on my subscription</span></li>
+        <li><b>Find the moments</b><p>Claude reads the whole transcript and scores moments from 20 to 60 seconds on heat, hook, a finished thought, emotion, standing alone and reply bait. The top 5 stay.</p><span class="where">Claude</span></li>
+        <li><b>Fetch only those pieces</b><p>Just the chosen seconds of video are downloaded, in parallel.</p><span class="where">on my Mac</span></li>
+        <li><b>Check the subtitles</b><p>Each clip is heard three times. Where the versions differ, the one that two of three agree on wins. Names and tickers get a last check.</p><span class="where">on my Mac, one Claude call</span></li>
+        <li><b>Render</b><p>A 1080 by 1080 clip: a headline for the first 3 seconds, then clean video with word-by-word subtitles and a progress bar.</p><span class="where">on my Mac</span></li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="clip-title">
+      <h2 class="sec" id="clip-title">What one clip looks like</h2>
+      <div class="clip">
+        <figure class="frame">
+          <div class="sq hook" role="img" aria-label="Square frame with the headline NOBODY READS THE FINE PRINT on a dark background">
+            <strong>Nobody reads the <em>fine</em> print</strong>
+            <small>0:00 to 0:03</small>
+          </div>
+          <figcaption>The first 3 seconds: a 2 to 6 word headline that a scroller reads in half a second.</figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="sq play" role="img" aria-label="Square frame with the headline at the top, a video area and the subtitle most people never read it">
+            <div class="title">Nobody reads the <em>fine</em> print</div>
+            <div class="vid">video</div>
+            <div class="subs">most people <em>never</em> read it</div>
+            <div class="bar"></div>
+          </div>
+          <figcaption>Then the video itself, with the spoken word highlighted in the subtitles.</figcaption>
+        </figure>
+      </div>
+      <div class="posts">
+        <p class="post"><span>Post draft 1</span>Most people never read the fine print. One minute on why that is the expensive habit.</p>
+        <p class="post"><span>Post draft 2</span>The cheapest mistake to avoid is the one nobody checks. Watch to the end.</p>
+        <p class="post"><span>Post draft 3</span>"Nobody reads the fine print." The guest explains who pays for that.</p>
+      </div>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">Rules Clipper follows</h2>
+      <ul>
+        <li><strong>Only what was said.</strong> Headlines, quotes and posts must come from the transcript. Claude is told never to invent facts, numbers or quotes.</li>
+        <li><strong>One topic, one clip.</strong> The final five are different ideas, not five takes on the same one.</li>
+        <li><strong>A hook in the first seconds.</strong> A clip never starts on filler or in the middle of a sentence, and it ends on a finished thought.</li>
+        <li><strong>The subscription, not the API.</strong> Claude runs through Claude Code on my subscription with API keys removed from its environment. The paid API is only a fallback for picking moments, and every paid call is logged with its cost.</li>
+        <li><strong>Most work stays on my Mac.</strong> Speech recognition, the subtitle check and rendering run locally.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

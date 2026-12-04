@@ -9,6 +9,7 @@ const HONESTY: Partial<Record<string, string>> = {
   "funding-rate-radar": "Live data from public exchange APIs. No keys, no orders.",
   "discipline-calendar": "Sample data, stored only in your browser. No account, no server.",
   "telegram-alerts": "Sample messages with made-up numbers. Not connected to Telegram or any exchange.",
+  clipper: "An illustration with an invented speaker. No real video is shown or downloaded.",
   "grid-bot": "Simulated prices and fixed demo fees. No exchange connection, no orders.",
 };
 

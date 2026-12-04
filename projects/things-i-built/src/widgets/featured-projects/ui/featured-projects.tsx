@@ -8,7 +8,7 @@ export function FeaturedProjects({ projects }: { projects: readonly Project[] })
     <Section
       id="projects"
       eyebrow="Projects"
-      title="Four tools I built for my own work"
+      title="Five tools I built for my own work"
       description="Each card states the problem and what I decided myself. Demos on sample or simulated data are labeled."
       action={
         <ButtonLink href="/projects/" variant="secondary" size="sm">

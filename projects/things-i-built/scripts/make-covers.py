@@ -152,7 +152,23 @@ def telegram_alerts():
     out.append(f'<path d="M{W-150-16} 222 h32 l-5 -8 v-18 a11 11 0 0 0 -22 0 v18 z M{W-150-6} 230 a6 6 0 0 0 12 0" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
     return frame("TELEGRAM ALERTS", "#a78bfa", "#8b5cf6", "#c4b5fd", "\n".join(out))
 
-for slug, svg in (("grid-bot", grid_bot()), ("funding-rate-radar", funding_radar()), ("discipline-calendar", discipline_calendar()), ("telegram-alerts", telegram_alerts())):
+def clipper():
+    # Amber cover: a long timeline with five picked moments and a square clip frame. Abstract, no real video.
+    out = []
+    out.append(f'<rect x="64" y="200" width="640" height="46" rx="10" fill="#fafafa" fill-opacity=".10" stroke="#fafafa" stroke-opacity=".25" stroke-width="2"/>')
+    for x, w in ((110, 46), (230, 60), (360, 40), (470, 70), (590, 44)):
+        out.append(f'<rect x="{x}" y="200" width="{w}" height="46" rx="8" fill="#fbbf24" fill-opacity=".9"/>')
+        out.append(f'<path d="M{x+w/2} 262 v70" stroke="#fbbf24" stroke-opacity=".6" stroke-width="3" stroke-dasharray="6 6"/>')
+    for i, x in enumerate((64, 168, 272, 376, 480)):
+        out.append(f'<rect x="{x}" y="340" width="88" height="88" rx="14" fill="#111113" fill-opacity=".92" stroke="#fbbf24" stroke-opacity=".55" stroke-width="2"/>')
+        out.append(f'<rect x="{x+14}" y="{356}" width="60" height="9" rx="4" fill="#fbbf24"/><rect x="{x+14}" y="{376}" width="46" height="7" rx="3" fill="#fafafa" fill-opacity=".3"/>')
+    out.append(f'<rect x="820" y="130" width="380" height="380" rx="24" fill="#0b0b0d" stroke="#fbbf24" stroke-opacity=".6" stroke-width="3"/>')
+    out.append(f'<rect x="852" y="164" width="230" height="22" rx="8" fill="#fbbf24"/><rect x="852" y="198" width="160" height="14" rx="6" fill="#fafafa" fill-opacity=".5"/>')
+    out.append(f'<rect x="852" y="236" width="316" height="170" rx="12" fill="#fafafa" fill-opacity=".10"/><path d="M984 296 l40 20 l-40 20 z" fill="#fbbf24"/>')
+    out.append(f'<rect x="852" y="428" width="316" height="14" rx="7" fill="#fafafa" fill-opacity=".35"/><rect x="852" y="456" width="150" height="6" rx="3" fill="#fbbf24"/>')
+    return frame("CLIPPER", "#fbbf24", "#f59e0b", "#fbbf24", "\n".join(out))
+
+for slug, svg in (("grid-bot", grid_bot()), ("funding-rate-radar", funding_radar()), ("discipline-calendar", discipline_calendar()), ("telegram-alerts", telegram_alerts()), ("clipper", clipper())):
     d = OUT / slug; d.mkdir(parents=True, exist_ok=True)
     s = d / "cover.svg"; s.write_text(svg, encoding="utf-8")
     subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), str(s), "-o", str(d / "cover-v3.png")], check=True)
