@@ -7,7 +7,7 @@ import { ButtonLink, Container } from "@/shared/ui";
 const credentials = [
   { value: "Arkham", label: "CIS community manager since 2023" },
   { value: "$70k+/yr", label: "est. savings from P&G process projects" },
-  { value: "5 tools", label: "sample data, no sign-in" },
+  { value: "5 tools", label: "sample data, no sign‑in" },
 ] as const;
 
 /** Terminal listing order (first site layout, no status column). */
@@ -49,45 +49,49 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden className="bg-grid mask-fade pointer-events-none absolute inset-0 -z-10 opacity-50" />
-      <Container className="grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
-        <div>
-          <p className="border-border bg-card/60 text-muted mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
-            <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
-            Open to research and analyst roles
-          </p>
-          <h1 id="hero-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-            I like figuring out how things really work,{" "}
-            <span className="bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-              in factories, on-chain and in communities.
-            </span>
-          </h1>
-          <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
-            I&apos;m <strong className="text-fg font-medium">{siteConfig.name}</strong>. I manage the CIS community at
-            Arkham and was a process engineer at P&amp;G before that. I write the specs and review every change. AI
-            coding assistants write the code.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/#projects">
-              View projects <ArrowDown aria-hidden className="size-4" />
-            </ButtonLink>
-            <ButtonLink href={siteConfig.cvPath} asset download variant="secondary">
-              <Download aria-hidden className="size-4" /> Download CV
-            </ButtonLink>
-            <ButtonLink href="/#contact" variant="ghost">
-              <Mail aria-hidden className="size-4" /> Contact
-            </ButtonLink>
+      <Container>
+        <p className="border-border bg-card/60 text-muted mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
+          <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
+          Open to research and analyst roles
+        </p>
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div>
+            <h1 id="hero-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
+              I like figuring out how things really work,{" "}
+              <span className="bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+                in factories, on-chain and in communities.
+              </span>
+            </h1>
+            <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
+              I&apos;m <strong className="text-fg font-medium">{siteConfig.name}</strong>. I manage the CIS community at
+              Arkham and was a process engineer at P&amp;G before that. I write the specs and review every change. AI
+              coding assistants write the code.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href="/#projects">
+                View projects <ArrowDown aria-hidden className="size-4" />
+              </ButtonLink>
+              <ButtonLink href={siteConfig.cvPath} asset download variant="secondary">
+                <Download aria-hidden className="size-4" /> Download CV
+              </ButtonLink>
+              <ButtonLink href="/#contact" variant="ghost">
+                <Mail aria-hidden className="size-4" /> Contact
+              </ButtonLink>
+            </div>
           </div>
-          <dl className="border-border/70 mt-12 grid max-w-xl grid-cols-1 gap-6 border-t pt-6 sm:grid-cols-3">
-            {credentials.map((item) => (
-              <div key={item.label}>
-                <dt className="sr-only">{item.label}</dt>
-                <dd className="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">{item.value}</dd>
-                <dd className="text-muted mt-1 text-sm">{item.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="flex flex-col justify-between gap-8">
+            <BuildLog projects={projects} />
+            <dl className="border-border/70 grid grid-cols-3 gap-4 border-t pt-6">
+              {credentials.map((item) => (
+                <div key={item.label}>
+                  <dt className="sr-only">{item.label}</dt>
+                  <dd className="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">{item.value}</dd>
+                  <dd className="text-muted mt-1 text-sm">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <BuildLog projects={projects} />
       </Container>
     </section>
   );
