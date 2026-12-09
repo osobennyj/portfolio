@@ -17,7 +17,6 @@ export const experience: readonly ExperienceItem[] = [
       "Token valuation research, DeFi strategy analysis and trading tools built with AI coding assistants. The projects on this site are examples.",
     highlights: [
       "Automation with AI assistance within projects for work and trading",
-      "Token valuation and tokenomics: supply, vesting and unlock schedules, FDV and liquidity, and what they mean for a token's long-term value",
       "DeFi: Pendle PT/YT, looping, points farming, funding-rate arbitrage",
       "Runs blockchain nodes on VPS: setup, sync, maintenance",
       "Airdrop hunting (Arbitrum, Starknet, Celestia)",
