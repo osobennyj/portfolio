@@ -57,9 +57,9 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
         <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <div>
             <h1 id="hero-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-              I like figuring out how things really work,{" "}
+              Here are some facts about me{" "}
               <span className="bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-                in factories, on-chain and in communities.
+                and things I have built.
               </span>
             </h1>
             <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
