@@ -1,9 +1,9 @@
 ---
 title: Telegram Alerts
-tagline: "Bots that message me only when something needs me: grid bot alerts and a job-listing parser."
+tagline: "Telegram bots that message me only when something needs me."
 description: "Telegram alert bots for my automations: a send-only notifier for my grid bot and a job-listing parser. The demo shows sample messages, not a live bot."
-solves: "Automations that run for days fail silently, and checking them by hand all day defeats the point of automating."
-decision: "Send-only Telegram alerts and one daily report, through a sender that cannot crash the bot, flood the chat or leak the token."
+solves: "Automations fail silently, and checking them by hand defeats the point."
+decision: "Send-only alerts and one daily report, through a sender that cannot crash the bot or leak the token."
 status: demo
 tags: [Bots, Trading]
 stack: [Python, Telegram Bot API]

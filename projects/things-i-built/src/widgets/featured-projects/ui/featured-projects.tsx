@@ -9,7 +9,7 @@ export function FeaturedProjects({ projects }: { projects: readonly Project[] })
       id="projects"
       eyebrow="Projects"
       title="Five tools I built for my own work"
-      description="Each card states the problem and what I decided myself. Demos on sample or simulated data are labeled."
+      description="Each card states the problem and my solution."
       action={
         <ButtonLink href="/projects/" variant="secondary" size="sm">
           All projects <ArrowRight aria-hidden className="size-4" />

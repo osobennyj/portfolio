@@ -1,9 +1,9 @@
 ---
 title: Perpetual Grid Bot
-tagline: "Simulates a grid strategy on a synthetic $XYZ perpetual and shows fills, fees, funding and liquidation risk."
+tagline: "A grid strategy simulated on synthetic $XYZ prices: fills, fees, funding and liquidation risk."
 description: "Grid trading simulator on synthetic $XYZ prices: fills, cycle PnL, fees, funding, stops and a worst-case estimate. No API keys, no real orders."
-solves: "Placing and re-placing limit orders on every grid level by hand is slow, repetitive work."
-decision: "Automate the whole process: the bot places every order and re-places it after each fill, so I only set the range."
+solves: "Placing and re-placing grid orders by hand is slow."
+decision: "The bot places and re-places every order. I only set the range."
 status: demo
 tags: [Trading, DeFi]
 stack: [Python]
@@ -24,7 +24,7 @@ cover:
   src: /projects/grid-bot/cover-v3.png
   alt: Illustration of a grid bot price chart with buy and sell fills marked on the grid levels
 featured: true
-order: 2
+order: 1
 date: 2026-11-26
 ---
 

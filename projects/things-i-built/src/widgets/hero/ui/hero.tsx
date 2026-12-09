@@ -11,7 +11,7 @@ const credentials = [
 ] as const;
 
 /** Terminal listing order (first site layout, no status column). */
-const TERMINAL_SLUGS = ["funding-rate-radar", "grid-bot", "discipline-calendar", "telegram-alerts", "clipper"] as const;
+const TERMINAL_SLUGS = ["grid-bot", "discipline-calendar", "clipper", "telegram-alerts", "funding-rate-radar"] as const;
 
 function BuildLog({ projects }: { projects: readonly Project[] }) {
   const known = new Set(projects.map((p) => p.slug));

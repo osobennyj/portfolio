@@ -1,9 +1,9 @@
 ---
 title: Funding Rate Radar
-tagline: "Funding rates for the same perpetual differ by exchange. This ranks the spreads by net profit after fees."
+tagline: "Ranks funding spreads across four exchanges by net profit after fees."
 description: "Compares perpetual funding rates across Binance, Bybit, OKX and Hyperliquid and ranks spreads by net profit after fees. Live public data, no API keys."
-solves: "Checking funding spreads across four exchanges by hand takes too long, and existing screeners do not answer my exact question."
-decision: "Unlike general screeners that sort by raw APR, it ranks spreads by net USD after fees at my position size, which is what decides my trade."
+solves: "Comparing funding across four exchanges by hand takes too long."
+decision: "It ranks by net USD after fees at my position size, not by raw APR."
 status: live
 tags: [Trading, DeFi]
 stack: [TypeScript, Next.js]
@@ -15,7 +15,7 @@ cover:
   src: /projects/funding-rate-radar/cover-v3.png
   alt: Illustration of the Funding Rate Radar dashboard showing cross-exchange funding spreads and opportunities table
 accent: teal
-order: 1
+order: 5
 date: 2026-11-25
 ---
 

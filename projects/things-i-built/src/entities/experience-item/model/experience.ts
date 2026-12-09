@@ -19,7 +19,7 @@ export const experience: readonly ExperienceItem[] = [
       "Tokenomics: FDV, circulating supply, vesting & unlock pressure, liquidity",
       "DeFi: Pendle PT/YT, looping, points farming, funding-rate arbitrage",
       "Runs blockchain nodes on VPS: setup, sync, maintenance",
-      "Python trading scripts (grid bot, funding arbitrage); public trading-diary Telegram channel",
+      "Automation with AI assistance (grid bot, Funding Rate Radar, Discipline Calendar, Telegram Alerts, Clipper); public trading-diary Telegram channel",
     ],
   },
   {

@@ -1,9 +1,9 @@
 ---
 title: Clipper
-tagline: "Paste a YouTube link, get square clips for X: the best moments, subtitled, with a headline and three post drafts."
+tagline: "Paste a YouTube link, get square clips for X with subtitles and post drafts."
 description: "A command-line tool that turns a long YouTube video into ready 1:1 clips for X. The demo is an illustration with an invented speaker, not a real video."
-solves: "Posting clips from long videos means scrubbing for good moments, cutting, subtitling and writing copy by hand, for every single video."
-decision: "Claude picks the moments, every subtitle is checked three times against the audio, and Claude runs on my subscription, not on paid API tokens."
+solves: "Cutting, subtitling and writing copy for every video by hand is slow."
+decision: "Claude picks the moments and every subtitle is checked three times against the audio."
 status: demo
 tags: [AI, Bots]
 stack: [Python, yt-dlp, mlx-whisper, ffmpeg, Claude]
@@ -15,7 +15,7 @@ cover:
   alt: Illustration of a long video timeline with five highlighted moments and a square clip frame
 accent: amber
 featured: true
-order: 5
+order: 3
 date: 2026-12-04
 ---
 
