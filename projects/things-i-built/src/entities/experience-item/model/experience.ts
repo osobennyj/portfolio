@@ -16,10 +16,11 @@ export const experience: readonly ExperienceItem[] = [
     summary:
       "Token valuation research, DeFi strategy analysis and trading tools built with AI coding assistants. The projects on this site are examples.",
     highlights: [
+      "Automation with AI assistance (grid bot, Funding Rate Radar, Discipline Calendar, Telegram Alerts, Clipper)",
       "Tokenomics: FDV, circulating supply, vesting & unlock pressure, liquidity",
       "DeFi: Pendle PT/YT, looping, points farming, funding-rate arbitrage",
       "Runs blockchain nodes on VPS: setup, sync, maintenance",
-      "Automation with AI assistance (grid bot, Funding Rate Radar, Discipline Calendar, Telegram Alerts, Clipper); public trading-diary Telegram channel",
+      "Public trading-diary Telegram channel",
     ],
   },
   {
