@@ -23,7 +23,7 @@ export function ContactBlock() {
               id="contact-title"
               className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
             >
-              Hiring for research, analyst or Web3 community work? Write to me.
+              Happy to connect.
             </h2>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <ButtonLink href={`mailto:${email}`}>
