@@ -63,9 +63,8 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
               </span>
             </h1>
             <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
-              I&apos;m <strong className="text-fg font-medium">{siteConfig.name}</strong>. I manage the CIS community at
-              Arkham and was a process engineer at P&amp;G before that. I write the specs and review every change. AI
-              coding assistants write the code.
+              I&apos;m <strong className="text-fg font-medium">{siteConfig.name}</strong>. I am a community manager at
+              Arkham and used to be a process engineer at P&amp;G before that.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="/#projects">
