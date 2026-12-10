@@ -54,8 +54,16 @@ const getDay = (journal: TradingJournal, dateKey: string): DayRecord => {
 
 export default function HomePage() {
   const now = useMemo(() => new Date(), []);
-  const [monthDate, setMonthDate] = useState(new Date(now.getFullYear(), now.getMonth(), 1));
-  const [selectedDateKey, setSelectedDateKey] = useState(formatDateKey(now));
+  // The demo only has sample entries for days that have already passed. In the first days of a month the
+  // current month is nearly empty, so it opens on the last weekday of the month before.
+  const startDate = useMemo(() => {
+    if (!isDemoMode || now.getDate() > 4) return now;
+    const last = new Date(now.getFullYear(), now.getMonth(), 0);
+    while (last.getDay() === 0 || last.getDay() === 6) last.setDate(last.getDate() - 1);
+    return last;
+  }, [now]);
+  const [monthDate, setMonthDate] = useState(new Date(startDate.getFullYear(), startDate.getMonth(), 1));
+  const [selectedDateKey, setSelectedDateKey] = useState(formatDateKey(startDate));
   const [user, setUser] = useState<UserAccount | null>(null);
   const [journal, setJournal] = useState<TradingJournal>({});
   const [isBootLoading, setIsBootLoading] = useState(true);

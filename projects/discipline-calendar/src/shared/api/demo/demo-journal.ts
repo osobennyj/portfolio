@@ -16,7 +16,8 @@ import type {
  */
 
 const STORAGE_KEY = "dc_demo_journal_v1";
-const SEEDED_KEY = "dc_demo_seeded_v1";
+// v2 remembers seeded days, not whole months, so days that pass later in a month still get sample entries.
+const SEEDED_KEY = "dc_demo_seeded_v2";
 
 let store: TradingJournal | null = null;
 let seeded: Set<string> | null = null;
@@ -148,19 +149,19 @@ const seedDay = (dateKey: string): DayRecord | null => {
 
 const ensureSeeded = (monthDate: Date): void => {
   load();
-  const monthKey = `${monthDate.getFullYear()}-${monthDate.getMonth() + 1}`;
-  if (!store || !seeded || seeded.has(monthKey)) return;
+  if (!store || !seeded) return;
   const today = formatDateKey(new Date());
   const total = getDaysInMonth(monthDate);
   for (let day = 1; day <= total; day += 1) {
     const date = new Date(monthDate.getFullYear(), monthDate.getMonth(), day);
     const weekday = date.getDay();
     const key = formatDateKey(date);
-    if (weekday === 0 || weekday === 6 || key >= today || store[key]) continue;
+    if (weekday === 0 || weekday === 6 || key >= today || seeded.has(key)) continue;
+    seeded.add(key);
+    if (store[key]) continue;
     const record = seedDay(key);
     if (record) store[key] = record;
   }
-  seeded.add(monthKey);
   persist();
 };
 
