@@ -24,7 +24,7 @@ export function MarkdownContent({ html, className }: { html: string; className?:
       // Mermaid measures labels in a hidden box outside the page, where "inherit" resolves to the body font, but the
       // diagram is shown inside a <pre> with a monospace font. Wider letters then overflow the box and get cut off.
       // Giving Mermaid the exact font family used for display makes both sides agree.
-      const fontFamily = getComputedStyle(blocks[0]).fontFamily;
+      const fontFamily = getComputedStyle(blocks[0] ?? document.body).fontFamily;
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: "strict",
