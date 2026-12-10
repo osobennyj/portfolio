@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the theme class (set by the toggle or the system), not only the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg: #fafafa;
   --fg: #0a0a0b;
@@ -85,7 +88,6 @@ body {
 }
 
 .prose-content {
-  max-width: 65ch;
   font-size: 1.05rem;
   line-height: 1.75;
   color: var(--fg);
@@ -108,6 +110,15 @@ body {
   margin-bottom: 0.5rem;
   font-size: 1.2rem;
   font-weight: 600;
+}
+
+/* Body text stays at about 75 characters a line. Diagrams, code and tables use the full column. */
+.prose-content h2,
+.prose-content h3,
+.prose-content p,
+.prose-content ul,
+.prose-content ol {
+  max-width: 35rem;
 }
 
 .prose-content p,
@@ -133,8 +144,26 @@ body {
   padding-left: 1.25rem;
 }
 
+.prose-content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Dash markers, the same as in the experience timeline. */
+.prose-content ul > li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.prose-content ul > li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
 .prose-content li {
-  margin-top: 0.35rem;
+  margin-top: 0.75rem;
 }
 
 .prose-content pre {
@@ -174,6 +203,17 @@ body {
   padding: 0.5rem;
   background: transparent;
   border: none;
+  overflow-x: auto;
+}
+
+.prose-content pre.mermaid-rendered svg {
+  min-width: var(--diagram-min, 0);
+  height: auto;
+}
+
+.prose-content pre.mermaid-rendered:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .prose-content code {

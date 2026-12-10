@@ -19,11 +19,14 @@ export function MarkdownContent({ html, className }: { html: string; className?:
     let cancelled = false;
     for (const pre of blocks) pre.dataset.mermaid ??= pre.textContent ?? "";
     void import("mermaid").then(async ({ default: mermaid }) => {
+      // Mermaid measures label text when it draws. If the web font is not loaded yet the boxes come out too small and the labels are cut off.
+      await document.fonts.ready;
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: "strict",
         theme: resolvedTheme === "light" ? "neutral" : "dark",
         fontFamily: "inherit",
+        flowchart: { htmlLabels: true, wrappingWidth: 220, padding: 14, nodeSpacing: 36, rankSpacing: 48 },
       });
       for (const [index, pre] of blocks.entries()) {
         if (cancelled) return;
@@ -36,6 +39,10 @@ export function MarkdownContent({ html, className }: { html: string; className?:
           pre.setAttribute("aria-label", "Architecture diagram");
           pre.classList.add("mermaid-rendered");
           pre.innerHTML = svg;
+          // Keep the text readable: below this width the diagram scrolls sideways instead of shrinking.
+          const width = Number(pre.querySelector("svg")?.getAttribute("viewBox")?.split(" ")[2]);
+          if (width > 0) pre.style.setProperty("--diagram-min", `${Math.round(width * 0.8)}px`);
+          pre.tabIndex = 0;
         } catch {
           // Keep the readable source if the diagram cannot be drawn.
           pre.classList.add("mermaid-failed");

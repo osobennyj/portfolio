@@ -249,6 +249,12 @@ h3 {
   gap: 10px;
 }
 
+@media (max-width: 520px) {
+  .dashboard__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .dashboard-stat {
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1204,11 +1210,18 @@ button:disabled {
   max-width: 72rem;
   height: 4rem;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.portfolio-top-bar__inner p a,
+.portfolio-top-bar__inner p a:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .portfolio-top-bar__inner p {
@@ -1246,7 +1259,7 @@ a.portfolio-home-link:hover {
 
 @media (min-width: 640px) {
   .portfolio-top-bar__inner {
-    padding: 0 1.5rem;
+    padding: 0 2rem;
   }
 }
 

@@ -9,7 +9,7 @@
     (function () {
       try {
         var t = localStorage.getItem("theme");
-        var light = t === "light" || (t === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+        var light = t === "light" || ((t === null || t === "system") && matchMedia("(prefers-color-scheme: light)").matches);
         document.documentElement.dataset.theme = light ? "light" : "dark";
       } catch (e) {}
     })();
@@ -60,8 +60,8 @@
       background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgb(var(--accent-rgb) / 0.16), transparent);
       background-repeat: no-repeat;
     }
-    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
-    @media (min-width: 640px) { .wrap { padding: 0 1.5rem; } }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    @media (min-width: 640px) { .wrap { padding: 0 2rem; } }
 
     /* Top bar: same size and position as on the other demos */
     .topbar { border-bottom: 1px solid var(--border); background: var(--topbar-bg); }
@@ -72,6 +72,7 @@
       font-size: .875rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgb(0 0 0 / .2);
     }
     a.home:hover { background: #f4f4f5; }
+    .topbar p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .topbar p { margin: 0; color: var(--topbar-muted); font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .intro { padding: 2.5rem 0 1.5rem; display: grid; gap: 10px; }
@@ -118,7 +119,7 @@
   <header class="topbar">
     <div class="wrap">
       <a class="home" href="https://osobennyj.github.io/portfolio/">Things I Built</a>
-      <p>Clipper</p>
+      <p><a href="https://osobennyj.github.io/portfolio/projects/clipper/">Case study</a></p>
     </div>
   </header>
 

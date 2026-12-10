@@ -7,7 +7,9 @@ export function PortfolioTopBar({ title }: { title: string }) {
         <a href={portfolioHome} className="portfolio-home-link">
           Things I Built
         </a>
-        <p>{title}</p>
+        <p>
+          <a href={`${portfolioHome}projects/discipline-calendar/`}>Case study</a>
+        </p>
       </div>
     </header>
   );

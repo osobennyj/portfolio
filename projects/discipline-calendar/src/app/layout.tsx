@@ -12,7 +12,7 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");var l=t==="light"||(t==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){}})()`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");var l=t==="light"||((t===null||t==="system")&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){}})()`;
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (

@@ -25,7 +25,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${label} (opens in a new tab)`}
-                className="hover:bg-card hover:text-fg flex size-9 items-center justify-center rounded-full transition-colors"
+                className="hover:bg-card hover:text-fg flex size-11 items-center justify-center rounded-full transition-colors"
               >
                 <Icon />
               </a>

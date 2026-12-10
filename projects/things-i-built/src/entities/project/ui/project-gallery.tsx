@@ -17,11 +17,11 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
   }
 
   return (
-    <section aria-labelledby="gallery-title" className="mt-12">
-      <h2 id="gallery-title" className="text-xl font-semibold tracking-tight">
+    <section aria-labelledby="gallery-title" className="mt-10">
+      <h2 id="gallery-title" className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
-      <div className="mt-5 grid gap-6 md:grid-cols-2">
+      <div className="mt-3 grid gap-6 md:grid-cols-2">
         {items.map((item) => (
           <figure key={item.src} className="m-0">
             <button
@@ -67,7 +67,7 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="border-border hover:bg-card rounded-full border px-4 py-1.5 text-sm font-medium"
+                className="border-border hover:bg-card min-h-11 rounded-full border px-5 py-2 text-sm font-medium"
               >
                 Close
               </button>

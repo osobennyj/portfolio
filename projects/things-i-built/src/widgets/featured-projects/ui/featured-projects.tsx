@@ -16,7 +16,7 @@ export function FeaturedProjects({ projects }: { projects: readonly Project[] })
         </ButtonLink>
       }
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:mx-auto md:[&>*:last-child:nth-child(odd)]:w-[calc(50%-0.75rem)]">
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} priority={index < 2} />
         ))}

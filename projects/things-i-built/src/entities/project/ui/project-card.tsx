@@ -45,7 +45,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           </dl>
         )}
 
-        <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+        <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Tech stack">
           {project.stack.map((item) => (
             <li key={item} className="bg-fg/[0.06] text-fg/80 rounded-md px-2 py-1 font-mono text-xs">
               {item}
@@ -53,7 +53,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <ProjectLinks project={project} className="relative z-10 flex flex-wrap gap-2" />
           <span className="text-fg/80 group-hover:text-accent inline-flex items-center gap-1 text-sm font-medium transition-colors">
             Case study

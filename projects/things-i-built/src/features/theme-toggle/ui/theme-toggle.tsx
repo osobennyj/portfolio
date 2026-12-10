@@ -12,7 +12,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(nextTheme)}
       aria-label="Toggle color theme"
-      className="inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-card hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-card hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {/* Both icons are rendered and toggled with CSS to avoid a hydration mismatch before the theme is known. */}
       <Sun aria-hidden className="hidden size-[1.1rem] dark:block" />

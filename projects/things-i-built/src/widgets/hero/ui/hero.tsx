@@ -54,11 +54,11 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
           <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
           Open to research and analyst roles
         </p>
-        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
           <div>
             <h1 id="hero-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
               Here are some facts about me{" "}
-              <span className="bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-teal-700 via-sky-700 to-violet-700 bg-clip-text text-transparent dark:from-teal-300 dark:via-sky-300 dark:to-violet-400">
                 and things I have built.
               </span>
             </h1>
@@ -66,14 +66,14 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
               I&apos;m <strong className="text-fg font-medium">{siteConfig.name}</strong>. I am a community manager at
               Arkham and used to be a process engineer at P&amp;G before that.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/#projects">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ButtonLink href="/#projects" className="w-full sm:w-auto">
                 View projects <ArrowDown aria-hidden className="size-4" />
               </ButtonLink>
-              <ButtonLink href={siteConfig.cvPath} asset download variant="secondary">
+              <ButtonLink href={siteConfig.cvPath} asset download variant="secondary" className="w-full sm:w-auto">
                 <Download aria-hidden className="size-4" /> Download CV
               </ButtonLink>
-              <ButtonLink href="/#contact" variant="ghost">
+              <ButtonLink href="/#contact" variant="ghost" className="w-full sm:w-auto">
                 <Mail aria-hidden className="size-4" /> Contact
               </ButtonLink>
             </div>
@@ -81,12 +81,12 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
           <BuildLog projects={projects} />
         </div>
       </Container>
-      <Container className="mt-14 sm:mt-16">
-        <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
+      <Container className="mt-12 sm:mt-16">
+        <ul className="grid gap-4 sm:grid-cols-3">
           {credentials.map(({ value, label, Icon }) => (
             <li
               key={label}
-              className="border-border bg-card/70 relative overflow-hidden rounded-2xl border px-5 py-6 text-center shadow-lg shadow-black/10 backdrop-blur"
+              className="border-border bg-card/70 relative overflow-hidden rounded-2xl border px-6 py-6 text-center shadow-lg shadow-black/10 backdrop-blur"
             >
               <span
                 aria-hidden
@@ -99,7 +99,7 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
                 <Icon className="size-5" />
               </span>
               <p className="text-2xl font-semibold tracking-tight whitespace-nowrap sm:text-3xl">{value}</p>
-              <p className="text-muted mt-1.5 text-sm leading-snug">{label}</p>
+              <p className="text-muted mx-auto mt-2 max-w-[16rem] text-sm leading-snug text-balance">{label}</p>
             </li>
           ))}
         </ul>

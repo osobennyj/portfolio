@@ -28,10 +28,10 @@ export function ProjectsCatalog({ projects }: { projects: readonly Project[] }) 
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} of {projects.length} projects
       </p>
-      <ul className="grid gap-6 md:grid-cols-2" data-testid="projects-list">
-        {visible.map((project) => (
+      <ul className="grid gap-6 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:mx-auto md:[&>*:last-child:nth-child(odd)]:w-[calc(50%-0.75rem)]" data-testid="projects-list">
+        {visible.map((project, index) => (
           <li key={project.slug}>
-            <ProjectCard project={project} />
+            <ProjectCard project={project} priority={index < 2} />
           </li>
         ))}
       </ul>
