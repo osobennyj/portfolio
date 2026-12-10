@@ -1,13 +1,13 @@
-import { ArrowDown, Download, Mail } from "lucide-react";
+import { ArrowDown, Download, Mail, PiggyBank, Users, Wrench } from "lucide-react";
 
 import { type Project } from "@/entities/project";
 import { siteConfig } from "@/shared/config";
 import { ButtonLink, Container } from "@/shared/ui";
 
 const credentials = [
-  { value: "Arkham", label: "CIS community manager since 2023" },
-  { value: "$70k+/yr", label: "est. savings from P&G process projects" },
-  { value: "5 tools", label: "sample data, no sign‑in" },
+  { value: "Arkham", label: "CIS community manager since 2023", Icon: Users },
+  { value: "$70k+/yr", label: "est. savings from P&G process projects", Icon: PiggyBank },
+  { value: "5 tools", label: "sample data, no sign‑in", Icon: Wrench },
 ] as const;
 
 /** Terminal listing order (first site layout, no status column). */
@@ -78,19 +78,31 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
               </ButtonLink>
             </div>
           </div>
-          <div className="flex flex-col justify-between gap-8">
-            <BuildLog projects={projects} />
-            <dl className="border-border/70 grid grid-cols-3 gap-4 border-t pt-6">
-              {credentials.map((item) => (
-                <div key={item.label}>
-                  <dt className="sr-only">{item.label}</dt>
-                  <dd className="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">{item.value}</dd>
-                  <dd className="text-muted mt-1 text-sm">{item.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <BuildLog projects={projects} />
         </div>
+      </Container>
+      <Container className="mt-14 sm:mt-16">
+        <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
+          {credentials.map(({ value, label, Icon }) => (
+            <li
+              key={label}
+              className="border-border bg-card/70 relative overflow-hidden rounded-2xl border px-5 py-6 text-center shadow-lg shadow-black/10 backdrop-blur"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-teal-300 via-sky-300 to-violet-400"
+              />
+              <span
+                aria-hidden
+                className="bg-accent/10 text-accent mx-auto mb-3 grid size-10 place-items-center rounded-full"
+              >
+                <Icon className="size-5" />
+              </span>
+              <p className="text-2xl font-semibold tracking-tight whitespace-nowrap sm:text-3xl">{value}</p>
+              <p className="text-muted mt-1.5 text-sm leading-snug">{label}</p>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
