@@ -26,7 +26,7 @@ export function MarkdownContent({ html, className }: { html: string; className?:
         securityLevel: "strict",
         theme: resolvedTheme === "light" ? "neutral" : "dark",
         fontFamily: "inherit",
-        flowchart: { htmlLabels: true, wrappingWidth: 220, padding: 14, nodeSpacing: 36, rankSpacing: 48 },
+        flowchart: { htmlLabels: true, wrappingWidth: 220, padding: 12, nodeSpacing: 24, rankSpacing: 28 },
       });
       for (const [index, pre] of blocks.entries()) {
         if (cancelled) return;
