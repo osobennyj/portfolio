@@ -21,11 +21,15 @@ export function MarkdownContent({ html, className }: { html: string; className?:
     void import("mermaid").then(async ({ default: mermaid }) => {
       // Mermaid measures label text when it draws. If the web font is not loaded yet the boxes come out too small and the labels are cut off.
       await document.fonts.ready;
+      // Mermaid measures labels in a hidden box outside the page, where "inherit" resolves to the body font, but the
+      // diagram is shown inside a <pre> with a monospace font. Wider letters then overflow the box and get cut off.
+      // Giving Mermaid the exact font family used for display makes both sides agree.
+      const fontFamily = getComputedStyle(blocks[0]).fontFamily;
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: "strict",
         theme: resolvedTheme === "light" ? "neutral" : "dark",
-        fontFamily: "inherit",
+        fontFamily,
         flowchart: { htmlLabels: true, wrappingWidth: 220, padding: 12, nodeSpacing: 24, rankSpacing: 28 },
       });
       for (const [index, pre] of blocks.entries()) {

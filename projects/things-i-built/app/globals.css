@@ -252,6 +252,11 @@ body {
   height: auto;
 }
 
+/* Safety net: a label that is a little wider than its box is shown whole instead of cut. */
+.prose-content pre.mermaid-rendered foreignObject {
+  overflow: visible;
+}
+
 /* On a wide screen the diagram fits the column. Below that it keeps its size and scrolls sideways. */
 @media (min-width: 1100px) {
   .prose-content pre.mermaid-rendered svg {
