@@ -19,26 +19,25 @@ featured: true
 order: 2
 date: 2026-11-26
 ---
-
 ## Problem
 
-Most trading journals track profit and loss. They do not track the trader: which mistakes I repeat, which trades I take and which I skip, and what state I was in. A losing trade that followed the plan is fine. A winning trade that broke the plan is a warning sign. I wanted a calendar that records that difference.
+Trading journals track profit and loss, not the trader. A losing trade that followed the plan is fine. A winning trade that broke it is a warning. I wanted a calendar that records that difference.
 
 ## What it does
 
-Each day in a monthly calendar gets one color:
+Each day gets one color:
 
 - **Green:** every trade followed the plan, or it was a deliberate no-trade day.
 - **Red:** at least one off-plan trade, tagged FOMO, revenge, overtrade, impulse or other.
 - **Gray:** nothing logged.
 
-Open a day to log trades (result and RR), setups you skipped and what they would have done, mood, notes and screenshots. Monthly stats compare by-plan and off-plan trades: win rate, average RR, green streak, best and worst asset.
+A day holds trades (result and RR), skipped setups, mood, notes and screenshots. Monthly stats compare by-plan and off-plan trades.
 
 ## Decisions
 
-- **Color ignores profit and loss.** RR is recorded per trade, but the color only answers whether the plan was followed.
-- **Skipped trades are tracked.** "What would have happened" is the question that comes up after every skipped setup, so the journal stores the answer.
-- **Demo mode, not a read-only copy.** You can add and delete trades and watch the stats change.
+- **The color ignores profit and loss.** It answers one question: was the plan followed?
+- **Skipped trades are tracked,** with what they would have done.
+- **The demo is editable.** You can add and delete trades and watch the stats change.
 
 ## Architecture
 
@@ -51,4 +50,4 @@ flowchart LR
   M --> UI[Stats and calendar colors]
 ```
 
-The same screens run on two backends. The private version signs in and stores data in Supabase. The public demo uses browser storage, so no login is needed and nothing leaves your device.
+The same screens run on two backends. My private version signs in and stores data in Supabase. The public demo uses browser storage, so nothing leaves your device.

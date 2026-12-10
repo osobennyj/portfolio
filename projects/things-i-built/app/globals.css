@@ -112,13 +112,50 @@ body {
   font-weight: 600;
 }
 
-/* Body text stays at about 75 characters a line. Diagrams, code and tables use the full column. */
+/* Narrow screens: one column with body text at a comfortable line length. */
 .prose-content h2,
 .prose-content h3,
 .prose-content p,
 .prose-content ul,
 .prose-content ol {
-  max-width: 35rem;
+  max-width: 40rem;
+}
+
+/* Wide screens: section titles sit in a left column, the text next to them. Diagrams, code and tables use the full width. */
+@media (min-width: 1024px) {
+  .prose-content {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 44rem);
+    column-gap: 4rem;
+    justify-content: start;
+  }
+
+  .prose-content > * {
+    grid-column: 2;
+    max-width: none;
+  }
+
+  .prose-content > h2 {
+    grid-column: 1;
+    margin-top: 2.5rem;
+    margin-bottom: 0;
+    align-self: start;
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .prose-content > h2 + * {
+    margin-top: 2.5rem;
+  }
+
+  .prose-content > pre,
+  .prose-content > table {
+    grid-column: 1 / -1;
+  }
+
+  .prose-content > h2:first-child + * {
+    margin-top: 0;
+  }
 }
 
 .prose-content p,

@@ -27,30 +27,27 @@ featured: true
 order: 1
 date: 2026-11-26
 ---
-
 ## Problem
 
-A grid strategy looks simple on paper, but running it by hand means choosing every price level, leaving a limit order on each one and re-placing it after every fill. That is slow, repetitive work, and it is easy to miss a fill. I wanted a bot that does this and leaves me only the setup.
+Running a grid by hand means choosing every level, leaving an order on each one and re-placing it after every fill. It is slow, and it is easy to miss a fill.
 
 ## What it does
 
-The demo simulates what my own grid bot does. It places one resting limit order per level and replays a synthetic price path. The live bot is not part of this site:
+The demo replays a synthetic price path and shows what my own grid bot does. The live bot is not part of this site.
 
-- A buy fill places a sell one level up, a sell fill places a buy one level down. Each completed cycle books its gain.
-- Realized and unrealized PnL, maker and taker fees, and funding are shown side by side.
-- It estimates the liquidation price and the worst-case loss if price leaves the range and never returns.
-- Stop-loss levels close the position and halt the grid.
-- A replay slider steps through the run fill by fill.
+- Places one resting limit order per level. A fill places the opposite order one level away and books the cycle.
+- Shows realized and unrealized PnL, fees and funding side by side.
+- Estimates the liquidation price and the worst-case loss if price leaves the range and never returns.
+- Stop levels close the position and halt the grid. A slider replays the run fill by fill.
 
-**Monitoring dashboards.** The real bot comes with two dashboards. A live panel on my own computer shows the active grid: its state, net result, the distance from price to the stop and the liquidation level, every grid level with its resting order, and the latest events. A public results page shows the history: realised result in percent, completed cycles and a chart for each grid. The images below are illustrations with random numbers, not screenshots.
+The real bot also has two dashboards, shown below as illustrations with random numbers: a live panel on my computer for the active grid and a public page with the history in percent.
 
 ## Decisions
 
-- **Every fill is answered at once.** A buy fill immediately places the sell one level up and a sell fill places the buy one level down, so the grid never has a gap while price moves.
-- **Read-only, and public only in percent.** The live panel answers only read requests on my own computer and has no button that trades, pauses or stops. The public page is published a day late and shows only percent and counts, with no dollar amounts, positions or order levels.
-- **Worst case is shown by default.** Grid results look good while price stays in range. The one-way-move loss is what the setup can actually cost, so it sits next to the PnL.
-- **Synthetic prices from a seed.** The same seed gives the same run, so a result can be reproduced and checked.
-- **The engine has no UI or exchange code.** It can be tested on its own.
+- **Worst case next to PnL.** A grid looks good while price stays in range. The loss if it never returns is what the setup can cost.
+- **Read-only and delayed.** The live panel has no button that trades, pauses or stops. The public page is a day late and shows only percent and counts.
+- **Seeded prices.** The same seed gives the same run, so a result can be checked.
+- **No UI or exchange code in the engine,** so it can be tested on its own.
 
 ## Architecture
 
