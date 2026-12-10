@@ -144,8 +144,12 @@ body {
     top: 5.5rem;
   }
 
-  .prose-content > h2 + * {
+  .prose-content > h2 + :is(p, ul, ol) {
     margin-top: 2.5rem;
+  }
+
+  .prose-content > h2 + :is(pre, table) {
+    margin-top: 1rem;
   }
 
   .prose-content > pre,
@@ -153,7 +157,7 @@ body {
     grid-column: 1 / -1;
   }
 
-  .prose-content > h2:first-child + * {
+  .prose-content > h2:first-child + :is(p, ul, ol) {
     margin-top: 0;
   }
 }
