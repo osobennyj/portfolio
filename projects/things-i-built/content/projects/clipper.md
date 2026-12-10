@@ -46,14 +46,12 @@ A good clip from a long podcast or market video is worth posting on X, but makin
 
 ```mermaid
 flowchart LR
-  L[YouTube link] --> D[Download audio]
-  D --> T[Transcribe on the Mac]
-  D --> C[Comments and web brief]
+  L[YouTube link] --> T[Transcribe on the Mac]
+  L --> C[Comments and web brief]
   T --> F[Claude picks moments]
   C --> F
   F --> S[Download chosen pieces]
   F --> V[Check subtitles 3 times]
-  S --> R[Render 1080x1080 clips]
+  S --> R[Render clips and posts]
   V --> R
-  R --> P[Clips and post drafts]
 ```
