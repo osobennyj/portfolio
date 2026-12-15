@@ -6,7 +6,7 @@ import { ButtonLink, Container } from "@/shared/ui";
 
 const credentials = [
   { value: "Arkham", label: "CIS community manager since 2023", Icon: Users },
-  { value: "$70k+/yr", label: "est. savings from P&G process projects", Icon: PiggyBank },
+  { value: "$70k+/yr", label: "est. savings from P&G optimization projects", Icon: PiggyBank },
   { value: "5 tools", label: "sample data, no sign‑in", Icon: Wrench },
 ] as const;
 
