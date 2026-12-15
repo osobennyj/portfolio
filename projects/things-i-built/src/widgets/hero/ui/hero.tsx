@@ -86,7 +86,7 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
           {credentials.map(({ value, label, Icon }) => (
             <li
               key={label}
-              className="border-border bg-card/70 relative overflow-hidden rounded-2xl border px-6 py-6 text-center shadow-lg shadow-black/10 backdrop-blur"
+              className="border-border bg-card/70 relative overflow-hidden rounded-2xl border px-6 py-6 text-center lg:px-4 shadow-lg shadow-black/10 backdrop-blur"
             >
               <span
                 aria-hidden
@@ -99,7 +99,7 @@ export function Hero({ projects }: { projects: readonly Project[] }) {
                 <Icon className="size-5" />
               </span>
               <p className="text-2xl font-semibold tracking-tight whitespace-nowrap sm:text-3xl">{value}</p>
-              <p className="text-muted mx-auto mt-2 max-w-[16rem] text-sm leading-snug text-balance">{label}</p>
+              <p className="text-muted mx-auto mt-2 max-w-[16rem] text-sm leading-snug text-balance lg:max-w-none lg:text-[clamp(12px,1.25vw,14px)] lg:whitespace-nowrap">{label}</p>
             </li>
           ))}
         </ul>
