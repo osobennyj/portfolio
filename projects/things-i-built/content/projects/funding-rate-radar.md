@@ -12,7 +12,7 @@ links:
   live: https://osobennyj.github.io/portfolio/demos/funding-rate-radar/
   github: https://github.com/osobennyj/portfolio/tree/master/projects/funding-rate-radar
 cover:
-  src: /projects/funding-rate-radar/cover-v3.png
+  src: /projects/funding-rate-radar/cover-v4.png
   alt: Illustration of the Funding Rate Radar dashboard showing cross-exchange funding spreads and opportunities table
 accent: teal
 order: 5
