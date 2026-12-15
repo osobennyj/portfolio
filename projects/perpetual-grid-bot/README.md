@@ -1,42 +1,22 @@
-# Perpetual Grid Bot (simulator)
+# Perpetual Grid Bot: public results page
 
-An arithmetic grid strategy on a simulated $XYZ perpetual. It shows how the grid fills, how PnL builds up across cycles, how funding and fees eat into it, and where stops and liquidation sit.
+A static page with the results of grids I run with my own money. It reads `stats.json`, which the bot publishes: closed grids only, a day late, percent and counts only.
 
-**No API keys, no exchange connection, no live orders.** Prices are synthetic and generated from a seed.
+**Statistics only.** No API keys, no exchange connection, no orders, no open positions.
 
 ## What it shows
 
-- One resting limit order per level. A buy fill places a sell one level up, and a sell fill places a buy one level down.
-- Realized PnL per cycle, unrealized PnL, fees (maker and taker), and funding paid or received.
-- A liquidation price estimate for the current position.
-- Stop-loss levels that close the position and halt the grid.
-- A worst-case estimate for a one-way move out of the range.
-- A replay slider so you can step through the run.
+- Grids in profit and completed cycles.
+- Each grid's result on margin in use and on margin set aside.
+- How a grid's profit built up cycle by cycle, and what closing the position cost.
+- Every grid side by side.
 
-## Run it
+## Files
 
-```bash
-npm test          # engine tests (Node 22+, no dependencies)
-# open index.html in a browser, or serve the folder statically
-```
+- `index.html`: the page. No build step, no dependencies. It takes the colours and theme of the portfolio site.
+- `stats.json`: a snapshot of the data. The page loads the live copy from https://gridbot-stats.vercel.app/stats.json first and falls back to this file.
 
-## Layout
+## Limits
 
-- `src/engine.mjs`: grid logic (`GridSim`, `buildLevels`). Pure functions and state, no I/O.
-- `src/paths.mjs`: seeded price paths for the scenarios `range`, `trendUp` and `breakdown`.
-- `test/engine.test.mjs`: round-trip accounting, funding sign, stop, liquidation, worst-case loss, reconciliation on a random path.
-- `app.mjs` and `index.html`: the visual UI. No build step.
-
-## Assumptions and limits
-
-- Fees, funding interval and maintenance margin are fixed demo values. They are not taken from any exchange.
-- Money and quantities are JavaScript numbers. This is fine for a demo but not for real order sizing, where you would use integer or decimal math.
-- The position is netted. Longs and shorts offset each other, and there is no hedge mode.
-- The worst-case figure ignores fees, funding and grid replacement orders during the move.
-- The liquidation model is a simplified single-margin approximation. It is not a copy of any exchange's rules.
-
-## Next step (not built)
-
-The engine has no exchange code. It takes prices and returns fills. Connecting a real exchange would mean writing an adapter that places and cancels orders, and that is deliberately not included here.
-
-Not financial advice.
+- Results are net of trading fees and do not include exchange funding or the gain or loss on a position that is still open.
+- Not investment advice. Perpetual futures are leveraged and can lose the whole margin.

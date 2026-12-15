@@ -9,7 +9,7 @@ import { ProjectsCatalog } from "@/widgets/projects-catalog";
 export const projectsListMetadata: Metadata = buildPageMetadata({
   title: "Projects",
   description:
-    "Five tools built with AI coding assistants: a funding-rate scanner, a grid bot simulator, a trading discipline journal, Telegram alert bots and a clip maker for X.",
+    "Five tools built with AI coding assistants: a funding-rate scanner, grid bot results, a trading discipline journal, Telegram alert bots and a clip maker for X.",
   path: "/projects/",
 });
 

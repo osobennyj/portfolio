@@ -69,9 +69,8 @@ copy_vite_app "$ROOT/projects/defi-strategist-mcp/apps/playground/dist" "defi-st
 (
   dest="$SITE_OUT/demos/grid-bot"
   rm -rf "$dest"
-  mkdir -p "$dest/src"
-  cp -a "$ROOT/projects/perpetual-grid-bot/index.html" "$ROOT/projects/perpetual-grid-bot/app.mjs" "$dest/"
-  cp -a "$ROOT/projects/perpetual-grid-bot/src/." "$dest/src/"
+  mkdir -p "$dest"
+  cp -a "$ROOT/projects/perpetual-grid-bot/index.html" "$ROOT/projects/perpetual-grid-bot/stats.json" "$dest/"
 )
 
 (

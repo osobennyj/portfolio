@@ -10,7 +10,7 @@ const HONESTY: Partial<Record<string, string>> = {
   "discipline-calendar": "Sample data, stored only in your browser. No account, no server.",
   "telegram-alerts": "Sample messages with made-up numbers. Not connected to Telegram or any exchange.",
   clipper: "An illustration with an invented speaker. No real video is shown or downloaded.",
-  "grid-bot": "Simulated prices and fixed demo fees. No exchange connection, no orders.",
+  "grid-bot": "Real results of my own grids, shown a day late. Statistics only: no exchange connection, no orders.",
 };
 
 type ProjectLivePreviewProps = {
