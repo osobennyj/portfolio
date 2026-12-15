@@ -4,7 +4,7 @@ tagline: "My own grid bot and its results: every closed grid, cycle by cycle, wi
 description: "Results of a grid trading bot I run with my own money: closed grids, completed cycles and profit per grid. Statistics only, shown a day late."
 solves: "Placing and re-placing grid orders by hand is slow."
 decision: "The bot places and re-places every order. I only set the range."
-status: demo
+status: live
 tags: [Trading, DeFi]
 stack: [Python]
 role: Product, architecture, AI-assisted implementation
