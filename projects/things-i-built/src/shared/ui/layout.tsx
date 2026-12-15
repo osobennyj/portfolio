@@ -34,16 +34,18 @@ interface SectionProps {
   description?: ReactNode;
   action?: ReactNode;
   className?: string;
+  /** Let the title block use the full width, so a short description stays on one line. */
+  wide?: boolean;
   children: ReactNode;
 }
 
-export function Section({ id, eyebrow, title, description, action, className, children }: SectionProps) {
+export function Section({ id, eyebrow, title, description, action, className, wide, children }: SectionProps) {
   const headingId = id ? `${id}-title` : undefined;
   return (
     <section id={id} aria-labelledby={headingId} className={cn("scroll-mt-12 py-16 sm:py-20", className)}>
       <Container>
         <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
+          <div className={wide ? undefined : "max-w-2xl"}>
             <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">{eyebrow}</p>
             <h2 id={headingId} className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               {title}

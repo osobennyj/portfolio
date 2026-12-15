@@ -14,7 +14,7 @@ export const experience: readonly ExperienceItem[] = [
     organization: "Self-directed",
     period: "2023 to now",
     summary:
-      "Token valuation research, DeFi strategy analysis and trading tools built with AI coding assistants. The projects on this site are examples.",
+      "Token valuation research, DeFi strategy analysis and trading tools built with AI coding assistants.",
     highlights: [
       "Automation with AI assistance within projects for work and trading",
       "DeFi: Pendle PT/YT, looping, points farming, funding-rate arbitrage",
@@ -28,11 +28,12 @@ export const experience: readonly ExperienceItem[] = [
     role: "Community Manager",
     organization: "Arkham",
     period: "2023 to now",
-    summary: "CIS community manager for an on-chain intelligence platform. Passed user feedback to the product team.",
+    summary: "CIS community manager for an on-chain intelligence platform.",
     highlights: [
+      "Moderated two CIS communities, in Discord and in Telegram",
       "Planned partnerships with the largest CIS crypto KOLs",
-      "Relayed user feedback that shaped the CEX → DEX transition, VIP benefits and bug fixes",
-      "Organized online campaigns and community events",
+      "Passed user feedback to the product team; it shaped the CEX → DEX transition, VIP benefits and bug fixes",
+      "Ran online campaigns and community events for the CIS audience",
     ],
   },
   {
@@ -42,6 +43,7 @@ export const experience: readonly ExperienceItem[] = [
     period: "2021 to 2022",
     summary: "Data-driven process optimization on high-volume packaging lines.",
     highlights: [
+      "Studied and applied Lean methods, including Scrum",
       "Two cost-reduction projects: about 3 to 4% less packaging paper, roughly $10k to $30k saved per year",
       "About 12% less product weight variation via root cause analysis, roughly $60k saved per year",
     ],

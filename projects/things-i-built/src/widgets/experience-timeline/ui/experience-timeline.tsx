@@ -5,6 +5,7 @@ export function ExperienceTimeline() {
   return (
     <Section
       id="experience"
+      wide
       eyebrow="Experience"
       title="From process engineering to crypto"
       description="Process engineering at P&G, community management at Arkham, independent research since 2023."
