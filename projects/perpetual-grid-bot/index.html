@@ -347,6 +347,8 @@ let width=0;
 addEventListener("resize",()=>{if(grids.length&&$("svg").clientWidth!==width){width=$("svg").clientWidth;stop();draw();reveal(marks.length)}});
 
 // The live statistics page publishes the same numbers; the copy next to this file is the fallback.
+// Tickers I chose not to show here, even if the statistics file still contains them.
+const HIDDEN=["GOOGL"];
 const SOURCES=["https://gridbot-stats.vercel.app/stats.json","stats.json"];
 async function load(){
   for(const url of SOURCES){
@@ -355,7 +357,7 @@ async function load(){
   throw new Error("no data");
 }
 load().then(d=>{
-  grids=d.grids.slice().sort((a,b)=>String(b.ended||"9").localeCompare(String(a.ended||"9"))||String(b.started).localeCompare(String(a.started)));
+  grids=d.grids.filter(g=>!HIDDEN.includes(g.asset)).sort((a,b)=>String(b.ended||"9").localeCompare(String(a.ended||"9"))||String(b.started).localeCompare(String(a.started)));
   $("note").textContent=d.note;
   $("stamp").textContent="Updated "+new Date(d.generated_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   if(!grids.length){$("msg").textContent="No closed grids yet. A grid appears here after it stops.";return}
