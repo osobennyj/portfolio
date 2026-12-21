@@ -9,6 +9,8 @@ const valid = {
   status: "in-progress" as const,
   tags: ["Research" as const],
   stack: ["TypeScript", "Next.js"],
+  label: "sample data",
+  contains: "sample data, stored only in your browser",
   date: "2026-11-25",
 };
 

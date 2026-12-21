@@ -1,45 +1,41 @@
-import { Mail } from "lucide-react";
-
 import { siteConfig } from "@/shared/config";
-import { ButtonLink, Container, GitHubIcon, LinkedInIcon, TelegramIcon } from "@/shared/ui";
+import { ButtonLink, Container } from "@/shared/ui";
 
 const channels = [
-  { href: siteConfig.contacts.telegram, label: "Telegram", Icon: TelegramIcon },
-  { href: siteConfig.contacts.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-  { href: siteConfig.contacts.github, label: "GitHub", Icon: GitHubIcon },
+  { href: siteConfig.contacts.telegram, label: "Telegram" },
+  { href: siteConfig.contacts.linkedin, label: "LinkedIn" },
+  { href: siteConfig.contacts.github, label: "GitHub" },
 ] as const;
 
 export function ContactBlock() {
   const { email } = siteConfig.contacts;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-12 py-16 sm:py-20">
-      <Container>
-        <div className="border-border bg-card/50 relative overflow-hidden rounded-3xl border px-6 py-14 text-center sm:px-12 sm:py-20">
-          <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 opacity-70" />
-          <div className="relative">
-            <p className="text-accent mb-3 font-mono text-xs tracking-[0.2em] uppercase">Contact</p>
-            <h2
-              id="contact-title"
-              className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
-            >
-              Happy to connect.
-            </h2>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <ButtonLink href={`mailto:${email}`}>
-                <Mail aria-hidden className="size-4" /> {email}
-              </ButtonLink>
-            </div>
-            <ul className="mt-6 flex flex-wrap justify-center gap-2">
-              {channels.map(({ href, label, Icon }) => (
-                <li key={label}>
-                  <ButtonLink href={href} variant="ghost" size="md" aria-label={`${label} (opens in a new tab)`}>
-                    <Icon className="size-4" /> {label}
-                  </ButtonLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section id="contact" aria-labelledby="contact-title" className="bg-green text-white">
+      <Container className="pt-14 pb-12 lg:pt-26 lg:pb-22">
+        <h2
+          id="contact-title"
+          className="display text-pink text-[clamp(3.25rem,7.8vw,7rem)] leading-[.92] font-stretch-104%"
+        >
+          Happy to connect.
+        </h2>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-9">
+          <ButtonLink
+            href={`mailto:${email}`}
+            variant="lemon"
+            className="w-full sm:w-auto lg:min-h-14.5 lg:px-7.5 lg:text-[1.3125rem]"
+          >
+            {email}
+          </ButtonLink>
+          <ul className="-ml-1.5 flex gap-5 lg:ml-0">
+            {channels.map(({ href, label }) => (
+              <li key={label}>
+                <ButtonLink href={href} variant="text" aria-label={`${label} (opens in a new tab)`}>
+                  {label}
+                </ButtonLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

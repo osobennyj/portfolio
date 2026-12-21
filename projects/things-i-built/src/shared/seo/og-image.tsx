@@ -1,3 +1,6 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+
 import { ImageResponse } from "next/og";
 
 import { siteConfig } from "@/shared/config";
@@ -5,63 +8,54 @@ import { siteConfig } from "@/shared/config";
 export const ogImageSize = { width: 1200, height: 630 };
 export const ogImageContentType = "image/png";
 
-interface OgImageInput {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  tags?: readonly string[];
-}
+/** Heights and colours of the packs on the link preview, the same order as on the site. */
+const PACKS = [
+  { width: 180, height: 250, color: "#ffe04a" },
+  { width: 210, height: 200, color: "#ffffff" },
+  { width: 160, height: 235, color: "#ffb3d4" },
+  { width: 170, height: 210, color: "#9ad9ff" },
+  { width: 210, height: 225, color: "#ff5a3c" },
+];
 
-export function renderOgImage({ eyebrow, title, subtitle, tags = [] }: OgImageInput): ImageResponse {
+export async function renderOgImage({ title }: { title: string }): Promise<ImageResponse> {
+  const font = await fs.readFile(path.join(process.cwd(), "src/shared/seo/og-display.ttf"));
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px",
-          background: "#09090b",
-          backgroundImage:
-            "radial-gradient(circle at 85% 10%, rgba(45,212,191,0.28), transparent 45%), radial-gradient(circle at 10% 100%, rgba(139,92,246,0.25), transparent 50%)",
-          color: "#fafafa",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, color: "#5eead4", textTransform: "uppercase" }}>
-          {eyebrow}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>
-            {title}
-          </div>
-          <div style={{ display: "flex", fontSize: 32, color: "#a1a1aa", lineHeight: 1.35, maxWidth: 980 }}>
-            {subtitle}
-          </div>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24 }}>
-          <div style={{ display: "flex", gap: 12 }}>
-            {tags.slice(0, 4).map((tag) => (
-              <div
-                key={tag}
-                style={{
-                  display: "flex",
-                  padding: "6px 18px",
-                  borderRadius: 999,
-                  border: "1px solid #3f3f46",
-                  color: "#d4d4d8",
-                }}
-              >
-                {tag}
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", color: "#a1a1aa" }}>{siteConfig.name}</div>
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        background: "#0b5d3f",
+        fontFamily: "Display",
+      }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", padding: "48px 72px 0", flex: 1 }}>
+        <div style={{ display: "flex", fontSize: 34, color: "#ffffff" }}>{siteConfig.name}</div>
+        <div
+          style={{
+            display: "flex",
+            marginTop: 14,
+            fontSize: 74,
+            lineHeight: 0.98,
+            color: "#ffb3d4",
+            letterSpacing: -1,
+          }}
+        >
+          {title}
         </div>
       </div>
-    ),
-    ogImageSize,
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", padding: "0 72px" }}>
+        {PACKS.map((pack) => (
+          <div
+            key={pack.color}
+            style={{ display: "flex", width: pack.width, height: pack.height, background: pack.color }}
+          />
+        ))}
+      </div>
+      <div style={{ display: "flex", height: 44, background: "#ffb3d4" }} />
+      <div style={{ display: "flex", height: 16, background: "#074530" }} />
+    </div>,
+    { ...ogImageSize, fonts: [{ name: "Display", data: font, weight: 900, style: "normal" }] },
   );
 }

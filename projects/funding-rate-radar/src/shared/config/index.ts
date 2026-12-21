@@ -6,4 +6,6 @@ export {
   REQUEST_TIMEOUT_MS,
   SNAPSHOT_REFRESH_MS,
   STALE_AFTER_MS,
+  STATIC_ASSET_SLUGS,
 } from "./app";
+export * from "./portfolio";

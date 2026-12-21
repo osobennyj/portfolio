@@ -10,10 +10,9 @@ stack: [TypeScript, Next.js] # 2–6 items
 links:
   live: https://example.com # optional
   github: https://github.com/osobennyj/my-project # optional
-# cover: # optional; without it a generated cover is used
-#   src: /projects/my-project/cover.png # file in public/
-#   alt: Dashboard showing ...
-accent: teal # teal | violet | amber | sky | rose | lime (generated cover colour)
+pack: white # lemon | white | pink | sky | tomato (colour of the pack and the pages)
+label: sample data # shown under Live or Demo on the shelf (max 30 chars)
+contains: sample data, stored only in your browser # the honest line on the label (max 90 chars)
 featured: true # show on the home page
 order: 10 # lower = earlier
 date: 2026-11-25

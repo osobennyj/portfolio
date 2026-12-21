@@ -1,37 +1,16 @@
 import { siteConfig } from "@/shared/config";
-import { Container, GitHubIcon, LinkedInIcon, TelegramIcon } from "@/shared/ui";
-
-const socials = [
-  { href: siteConfig.contacts.github, label: "GitHub", Icon: GitHubIcon },
-  { href: siteConfig.contacts.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-  { href: siteConfig.contacts.telegram, label: "Telegram", Icon: TelegramIcon },
-] as const;
+import { Container } from "@/shared/ui";
 
 export function SiteFooter() {
   return (
-    <footer className="border-border/60 border-t py-10">
-      <Container className="text-muted flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
-        <div className="space-y-1 text-center sm:text-left">
+    <footer className="bg-green text-white">
+      <Container className="pt-6 pb-7 lg:pb-10">
+        <div className="border-moss flex flex-wrap justify-between gap-x-8 gap-y-1 border-t-2 pt-4.5 text-base">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. Code written with AI coding assistants.
           </p>
-          <p className="text-xs">Nothing on this site is investment advice.</p>
+          <p>Nothing on this site is investment advice.</p>
         </div>
-        <ul className="flex items-center gap-1">
-          {socials.map(({ href, label, Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${label} (opens in a new tab)`}
-                className="hover:bg-card hover:text-fg flex size-11 items-center justify-center rounded-full transition-colors"
-              >
-                <Icon />
-              </a>
-            </li>
-          ))}
-        </ul>
       </Container>
     </footer>
   );

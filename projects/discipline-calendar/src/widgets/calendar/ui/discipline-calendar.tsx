@@ -20,42 +20,63 @@ export const DisciplineCalendar = ({
   onNextMonth,
 }: DisciplineCalendarProps) => {
   const dates = getMonthGridDates(monthDate);
-  const weekdays = getWeekdayLabels();
+  // A sixth week that belongs entirely to the next month is left out.
+  const visible = dates.slice(35).some((date) => isSameMonth(date, monthDate)) ? dates : dates.slice(0, 35);
 
   return (
-    <section className="calendar">
+    <section className="calendar" aria-label="Calendar">
       <header className="calendar__header">
-        <button type="button" onClick={onPreviousMonth}>
-          {"<"}
-        </button>
-        <h2>{getMonthLabel(monthDate)}</h2>
-        <button type="button" onClick={onNextMonth}>
-          {">"}
-        </button>
+        <h2 aria-live="polite">{getMonthLabel(monthDate)}</h2>
+        <div>
+          <button type="button" className="sh-btn" aria-label="Previous month" onClick={onPreviousMonth}>
+            <svg viewBox="0 0 20 20" aria-hidden>
+              <path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="3" />
+            </svg>
+          </button>
+          <button type="button" className="sh-btn" aria-label="Next month" onClick={onNextMonth}>
+            <svg viewBox="0 0 20 20" aria-hidden>
+              <path d="M7.5 3.5L14 10l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="3" />
+            </svg>
+          </button>
+        </div>
       </header>
 
-      <div className="calendar__weekdays">
-        {weekdays.map((weekday) => (
-          <span key={weekday}>{weekday}</span>
-        ))}
-      </div>
-
       <div className="calendar__grid">
-        {dates.map((date) => {
+        {getWeekdayLabels().map((weekday) => (
+          <span key={weekday} className="calendar__weekday">
+            {weekday}
+          </span>
+        ))}
+        {visible.map((date) => {
           const dateKey = formatDateKey(date);
-          return (
+          return isSameMonth(date, monthDate) ? (
             <DayCell
               key={dateKey}
               date={date}
               dayRecord={journal[dateKey]}
-              isCurrentMonth={isSameMonth(date, monthDate)}
               isSelected={selectedDateKey === dateKey}
               onSelect={onSelectDate}
             />
+          ) : (
+            <span key={dateKey} />
           );
         })}
       </div>
-      <p className="calendar__legend">Format below each date: trades / skips</p>
+
+      <ul className="calendar__legend">
+        <li>
+          <i className="square green" /> On plan
+        </li>
+        <li>
+          <i className="square red" /> Off plan
+        </li>
+        <li>
+          <i className="dot filled" /> Trade
+        </li>
+        <li>
+          <i className="dot" /> Skipped trade
+        </li>
+      </ul>
     </section>
   );
 };

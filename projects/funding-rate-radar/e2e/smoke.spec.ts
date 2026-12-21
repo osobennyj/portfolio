@@ -8,6 +8,7 @@ test("dashboard loads and filters change the table", async ({ page }) => {
   await expect(rows.first()).toBeVisible({ timeout: 60_000 });
   const initial = await rows.count();
 
+  await page.getByText("Search and more filters").click();
   await page.getByLabel("Min spread APR").fill("50");
   const filtered = await rows.count();
   expect(filtered).toBeLessThanOrEqual(initial);

@@ -3,87 +3,103 @@
 import { EXCHANGE_CATALOG } from "@/entities/exchange";
 import type { OpportunityFilters } from "@/features/filter-opportunities";
 import { EXCHANGE_IDS, type ExchangeId } from "@/shared/api";
-import { Input } from "@/shared/ui";
 
-export function OpportunityFiltersPanel({
-  filters,
-  onChange,
-}: {
+export const LEG_SIZES = [1_000, 5_000, 10_000] as const;
+
+interface OpportunityFiltersPanelProps {
   filters: OpportunityFilters;
   onChange: (next: OpportunityFilters) => void;
-}) {
+  legUsd: number;
+  onLegChange: (next: number) => void;
+}
+
+export function OpportunityFiltersPanel({ filters, onChange, legUsd, onLegChange }: OpportunityFiltersPanelProps) {
   return (
-    <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
-      <label className="grid gap-1 text-xs text-slate-400" htmlFor="asset-search">
-        Search
-        <Input
-          id="asset-search"
-          className="w-32"
-          value={filters.query}
-          onChange={(e) => onChange({ ...filters, query: e.target.value })}
-          placeholder="BTC"
-        />
-      </label>
-      <label className="grid gap-1 text-xs text-slate-400" htmlFor="min-spread-apr">
-        Min spread, %
-        <Input
-          id="min-spread-apr"
-          className="w-28"
-          type="number"
-          step="0.01"
-          value={filters.minSpreadApr * 100}
-          onChange={(e) => onChange({ ...filters, minSpreadApr: Number(e.target.value) / 100 || 0 })}
-        />
-      </label>
-      <label className="grid gap-1 text-xs text-slate-400" htmlFor="min-volume-usd">
-        Min 24h volume, USD
-        <Input
-          id="min-volume-usd"
-          className="w-36"
-          type="number"
-          step="1000000"
-          value={filters.minVolumeUsd}
-          onChange={(e) => onChange({ ...filters, minVolumeUsd: Number(e.target.value) || 0 })}
-        />
-      </label>
-      <fieldset className="pb-1">
-        <legend className="sr-only">Exchanges (both legs must be selected)</legend>
-        <div className="flex flex-wrap gap-2">
-          {EXCHANGE_IDS.map((id) => (
-            <ToggleChip
-              key={id}
-              label={EXCHANGE_CATALOG[id].label}
-              active={filters.exchanges.includes(id)}
-              onClick={() => toggleExchange(filters, id, onChange)}
-            />
-          ))}
+    <section aria-label="Settings">
+      <div className="controls">
+        <div>
+          <p className="label" id="leg-size">
+            Size of each leg
+          </p>
+          <div className="sh-seg" role="group" aria-labelledby="leg-size">
+            {LEG_SIZES.map((size) => (
+              <button key={size} type="button" className="sh-btn" aria-pressed={legUsd === size} onClick={() => onLegChange(size)}>
+                ${size.toLocaleString("en-US")}
+              </button>
+            ))}
+          </div>
         </div>
-      </fieldset>
-    </div>
+        <div>
+          <p className="label" id="exchanges">
+            Exchanges for both legs
+          </p>
+          <div className="chips" role="group" aria-labelledby="exchanges">
+            {EXCHANGE_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="sh-btn"
+                aria-pressed={filters.exchanges.includes(id)}
+                onClick={() => toggleExchange(filters, id, onChange)}
+              >
+                <svg viewBox="0 0 12 12" aria-hidden>
+                  <path d="M1.5 6.5l3 3l6-7" stroke="currentColor" strokeWidth="2.4" fill="none" />
+                </svg>
+                {EXCHANGE_CATALOG[id].label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <details className="more">
+        <summary>Search and more filters</summary>
+        <div>
+          <label>
+            Asset
+            <input
+              className="field-input"
+              value={filters.query}
+              onChange={(event) => onChange({ ...filters, query: event.target.value })}
+              placeholder="BTC"
+              autoComplete="off"
+            />
+          </label>
+          <label>
+            Min spread APR, %
+            <input
+              className="field-input"
+              type="number"
+              min={0}
+              step="1"
+              value={Math.round(filters.minSpreadApr * 10_000) / 100}
+              onChange={(event) => onChange({ ...filters, minSpreadApr: Number(event.target.value) / 100 || 0 })}
+            />
+          </label>
+          <label>
+            Min 24h volume, USD
+            <input
+              className="field-input"
+              type="number"
+              min={0}
+              step="1000000"
+              value={filters.minVolumeUsd}
+              onChange={(event) => onChange({ ...filters, minVolumeUsd: Number(event.target.value) || 0 })}
+            />
+          </label>
+        </div>
+      </details>
+    </section>
   );
 }
 
+/** At least two exchanges stay on: a spread needs two legs. */
 function toggleExchange(filters: OpportunityFilters, id: ExchangeId, onChange: (next: OpportunityFilters) => void) {
   const set = new Set(filters.exchanges);
   if (set.has(id)) {
-    if (set.size === 1) return;
+    if (set.size <= 2) return;
     set.delete(id);
   } else {
     set.add(id);
   }
   onChange({ ...filters, exchanges: [...set] });
-}
-
-function ToggleChip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs ${
-        active ? "border-emerald-600 bg-emerald-950 text-emerald-200" : "border-slate-700 text-slate-400"
-      }`}
-    >
-      {label}
-    </button>
-  );
 }

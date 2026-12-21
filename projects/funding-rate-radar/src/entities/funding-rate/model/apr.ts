@@ -8,10 +8,11 @@ export function intervalRateToApr(fundingRate: number, intervalHours: number): n
 
 export function formatApr(apr: number, digits = 2): string {
   if (!Number.isFinite(apr)) return "—";
-  return `${(apr * 100).toFixed(digits)}%`;
+  const text = Math.abs(apr * 100).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return `${apr < 0 ? "\u2212" : ""}${text}%`;
 }
 
 export function formatFundingRate(rate: number, digits = 4): string {
   if (!Number.isFinite(rate)) return "—";
-  return `${(rate * 100).toFixed(digits)}%`;
+  return `${rate < 0 ? "\u2212" : ""}${Math.abs(rate * 100).toFixed(digits)}%`;
 }

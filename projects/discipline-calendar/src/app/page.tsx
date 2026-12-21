@@ -25,8 +25,8 @@ import type { DayRecord, MoodTag, SkippedTradeRecord, TradeRecord, TradingJourna
 import { AuthPanel } from "@/features/auth/ui/auth-panel";
 import { DisciplineCalendar } from "@/widgets/calendar/ui/discipline-calendar";
 import { DayDetails } from "@/widgets/day-details/ui/day-details";
-import { PortfolioTopBar } from "@/widgets/portfolio-chrome/ui/portfolio-top-bar";
-import { StatsDashboard } from "@/widgets/dashboard/ui/stats-dashboard";
+import { DemoIntro, NextOnShelf, PortfolioTopBar } from "@/widgets/portfolio-chrome/ui/portfolio-chrome";
+import { MonthNumbers, PlanComparison } from "@/widgets/dashboard/ui/month-stats";
 
 const createEmptyDayRecord = (dateKey: string): DayRecord => ({
   date: dateKey,
@@ -54,11 +54,11 @@ const getDay = (journal: TradingJournal, dateKey: string): DayRecord => {
 
 export default function HomePage() {
   const now = useMemo(() => new Date(), []);
-  // The demo only has sample entries for days that have already passed. In the first days of a month the
-  // current month is nearly empty, so it opens on the last weekday of the month before.
+  // The demo only has sample entries for weekdays that have already passed, so it opens on the latest of them.
+  // In the first days of a month that is still nearly empty, so it opens on the end of the month before.
   const startDate = useMemo(() => {
-    if (!isDemoMode || now.getDate() > 4) return now;
-    const last = new Date(now.getFullYear(), now.getMonth(), 0);
+    if (!isDemoMode) return now;
+    const last = new Date(now.getFullYear(), now.getMonth(), now.getDate() > 4 ? now.getDate() - 1 : 0);
     while (last.getDay() === 0 || last.getDay() === 6) last.setDate(last.getDate() - 1);
     return last;
   }, [now]);
@@ -120,8 +120,8 @@ export default function HomePage() {
 
   if (isBootLoading) {
     return (
-      <main className="page">
-        <p>Loading...</p>
+      <main className="sh-main">
+        <p>Loading…</p>
       </main>
     );
   }
@@ -320,89 +320,88 @@ export default function HomePage() {
   const goToNextMonth = () =>
     setMonthDate((previous) => new Date(previous.getFullYear(), previous.getMonth() + 1, 1));
 
+  const signOutUser = async () => {
+    try {
+      await signOut();
+      setUser(null);
+      setJournal({});
+    } catch (signOutError) {
+      const message = signOutError instanceof Error ? signOutError.message : "Failed to sign out.";
+      setError(message);
+    }
+  };
+
   return (
     <>
-    {isDemoMode && <PortfolioTopBar title="Discipline Calendar" />}
-    <main className={isDemoMode ? "page page--with-bar" : "page"}>
-      {isDemoMode && (
-        <section className="demo-intro">
-          <p className="demo-intro__eyebrow">Demo</p>
-          <h1>Discipline Calendar</h1>
-          <p>
-            Each day is green if every trade followed the plan and red if at least one did not. Click a day to log
-            trades, skipped setups, mood and notes.
-          </p>
-          <p className="demo-intro__note">
-            Sample data, generated in your browser. Anything you add stays on this device. Not investment advice.
-          </p>
-        </section>
-      )}
-      <header className="page__header">
-        <div>
-          {isMonthLoading && <p className="subtitle">Updating data…</p>}
-          {error && <p className="auth-error">{error}</p>}
-        </div>
-        <div className="page__actions">
-          {!isDemoMode && (
-          <button
-            type="button"
-            className="page__signout"
-            onClick={async () => {
-              try {
-                await signOut();
-                setUser(null);
-                setJournal({});
-              } catch (signOutError) {
-                const message = signOutError instanceof Error ? signOutError.message : "Failed to sign out.";
-                setError(message);
-              }
-            }}
-          >
-            Sign Out
-          </button>
+      {isDemoMode && <PortfolioTopBar />}
+      <main>
+        {isDemoMode && <DemoIntro />}
+        <div className="sh-main">
+          <div className="numbers">
+            <MonthNumbers metrics={monthlyMetrics} />
+            {!isDemoMode && (
+              <button type="button" className="sh-btn" onClick={signOutUser}>
+                Sign out
+              </button>
+            )}
+          </div>
+
+          <div role="status">
+            {isMonthLoading && !isDemoMode ? <p>Updating data…</p> : null}
+            {undoAction ? (
+              <div className="undo">
+                <span>Entry deleted.</span>
+                <button type="button" className="sh-btn" onClick={undoDelete}>
+                  Undo
+                </button>
+                <button type="button" className="link" onClick={() => setUndoAction(null)}>
+                  Close
+                </button>
+              </div>
+            ) : null}
+          </div>
+          {error ? (
+            <p className="problem" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          <div className="board">
+            <DisciplineCalendar
+              monthDate={monthDate}
+              selectedDateKey={selectedDateKey}
+              journal={journal}
+              onSelectDate={setSelectedDateKey}
+              onPreviousMonth={goToPreviousMonth}
+              onNextMonth={goToNextMonth}
+            />
+            <DayDetails
+              key={selectedDateKey}
+              dayRecord={selectedDay}
+              onAddTrade={addTradeHandler}
+              onUpdateTrade={updateTradeHandler}
+              onDeleteTrade={deleteTradeHandler}
+              onAddSkipped={addSkippedTradeHandler}
+              onUpdateSkipped={updateSkippedTradeHandler}
+              onDeleteSkipped={deleteSkippedTradeHandler}
+              onUpdateComment={updateComment}
+              onUpdateMood={updateMood}
+              onToggleNoTradeDay={toggleNoTradeDay}
+              onAddAttachments={addAttachments}
+              onClearDay={clearSelectedDay}
+            />
+          </div>
+
+          <PlanComparison metrics={monthlyMetrics} />
+
+          {isDemoMode && (
+            <p className="sh-note">
+              Sample data, generated in your browser. Anything you add stays on this device. Not investment advice.
+            </p>
           )}
         </div>
-      </header>
-
-      {undoAction && (
-        <div className="undo-bar">
-          <span>Entry deleted.</span>
-          <button type="button" className="undo-bar__action" onClick={undoDelete}>
-            Undo
-          </button>
-          <button type="button" className="undo-bar__dismiss" onClick={() => setUndoAction(null)}>
-            Close
-          </button>
-        </div>
-      )}
-
-      <StatsDashboard metrics={monthlyMetrics} />
-
-      <DisciplineCalendar
-        monthDate={monthDate}
-        selectedDateKey={selectedDateKey}
-        journal={journal}
-        onSelectDate={setSelectedDateKey}
-        onPreviousMonth={goToPreviousMonth}
-        onNextMonth={goToNextMonth}
-      />
-
-      <DayDetails
-        key={selectedDateKey}
-        dayRecord={selectedDay}
-        onAddTrade={addTradeHandler}
-        onUpdateTrade={updateTradeHandler}
-        onDeleteTrade={deleteTradeHandler}
-        onAddSkipped={addSkippedTradeHandler}
-        onUpdateSkipped={updateSkippedTradeHandler}
-        onDeleteSkipped={deleteSkippedTradeHandler}
-        onUpdateComment={updateComment}
-        onUpdateMood={updateMood}
-        onToggleNoTradeDay={toggleNoTradeDay}
-        onAddAttachments={addAttachments}
-        onClearDay={clearSelectedDay}
-      />
-    </main>
+      </main>
+      {isDemoMode && <NextOnShelf />}
     </>
   );
 }

@@ -11,14 +11,14 @@ role: Product, design, AI-assisted implementation
 links:
   live: https://osobennyj.github.io/portfolio/demos/discipline-calendar/
   github: https://github.com/osobennyj/portfolio/tree/master/projects/discipline-calendar
-cover:
-  src: /projects/discipline-calendar/cover-v3.png
-  alt: Illustration of a calendar of green and red trading days with a selected day
-accent: sky
+pack: white
+label: "sample data"
+contains: "sample data, stored only in your browser"
 featured: true
 order: 2
 date: 2026-11-26
 ---
+
 ## Problem
 
 Trading journals track profit and loss, not the trader. A losing trade that followed the plan is fine. A winning trade that broke it is a warning. I wanted a calendar that records that difference.

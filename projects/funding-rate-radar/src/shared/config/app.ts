@@ -1,3 +1,5 @@
+/** Pre-rendered asset pages of the static export. Other markets have no page of their own. */
+export const STATIC_ASSET_SLUGS = ["BTC", "ETH", "SOL", "DOGE", "PEPE"] as const;
 export const MARKETS_PER_EXCHANGE = 50;
 export const SNAPSHOT_REFRESH_MS = 5 * 60_000;
 export const HISTORY_WINDOW_DAYS = 7;

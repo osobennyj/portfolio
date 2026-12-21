@@ -1,12 +1,11 @@
 "use client";
 
-import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { navigation, siteConfig } from "@/shared/config";
-import { withBasePath } from "@/shared/lib";
+import { ButtonLink } from "@/shared/ui";
 
 /** Small-screen menu. It closes on a tap outside, on Escape, on a link and on a page change. */
 export function MobileMenu() {
@@ -34,39 +33,31 @@ export function MobileMenu() {
   }, []);
 
   return (
-    <details ref={ref} className="group relative md:hidden">
-      <summary
-        aria-label="Open menu"
-        className="text-muted hover:bg-card hover:text-fg focus-visible:outline-accent flex size-11 cursor-pointer list-none items-center justify-center rounded-full focus-visible:outline-2 [&::-webkit-details-marker]:hidden"
-      >
-        <Menu aria-hidden className="size-5" />
+    <details ref={ref} className="group lg:hidden">
+      <summary className="bg-pink text-ink flex min-h-12 min-w-21 cursor-pointer list-none items-center justify-center px-4 text-[1.0625rem] font-bold [&::-webkit-details-marker]:hidden">
+        <span className="group-open:hidden">Menu</span>
+        <span className="hidden group-open:inline">Close</span>
       </summary>
       <nav
-        aria-label="Mobile"
-        className="border-border bg-card absolute right-0 mt-2 w-56 rounded-2xl border p-2 shadow-2xl"
+        aria-label="Main"
+        className="bg-pink text-ink border-ink absolute inset-x-0 top-full border-b-[10px] px-5 pt-1.5 pb-5"
       >
         <ul>
           {navigation.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="border-ink not-first:border-t-[3px]">
               <Link
                 href={item.href}
                 onClick={() => ref.current?.removeAttribute("open")}
-                className="hover:bg-bg block rounded-xl px-3 py-3 text-sm"
+                className="display flex min-h-14 items-center text-[1.625rem]"
               >
                 {item.label}
               </Link>
             </li>
           ))}
-          <li>
-            <a
-              href={withBasePath(siteConfig.cvPath)}
-              download
-              className="text-accent hover:bg-bg block rounded-xl px-3 py-3 text-sm"
-            >
-              Download CV
-            </a>
-          </li>
         </ul>
+        <ButtonLink href={siteConfig.cvPath} asset download className="mt-2 w-full">
+          Download CV
+        </ButtonLink>
       </nav>
     </details>
   );

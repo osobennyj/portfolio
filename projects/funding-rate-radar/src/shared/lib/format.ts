@@ -22,6 +22,12 @@ export function formatUsd(value: number): string {
   return usdFull.format(value);
 }
 
+/** Net results: whole dollars from $100 up, cents below. No sign: the caller shows it. */
+export function formatAbsUsd(value: number): string {
+  const size = Math.abs(value);
+  return `$${size.toLocaleString("en-US", size >= 100 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
 export function formatRelativeTime(epochMs: number | null): string {
   if (!epochMs) return "—";
   const deltaMin = Math.round((epochMs - Date.now()) / 60_000);

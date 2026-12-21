@@ -11,13 +11,13 @@ role: Product, architecture, AI-assisted implementation
 links:
   live: https://osobennyj.github.io/portfolio/demos/funding-rate-radar/
   github: https://github.com/osobennyj/portfolio/tree/master/projects/funding-rate-radar
-cover:
-  src: /projects/funding-rate-radar/cover-v4.png
-  alt: Illustration of the Funding Rate Radar dashboard showing cross-exchange funding spreads and opportunities table
-accent: teal
+pack: tomato
+label: "public exchange data"
+contains: "live data from public exchange APIs, no keys, no orders"
 order: 5
 date: 2026-11-25
 ---
+
 ## Problem
 
 Funding arbitrage means going long on the exchange that pays less and short on the one that pays more. Symbols, funding intervals (1h, 4h, 8h) and fees differ between exchanges, and a large spread often disappears after fees. Existing screeners did not show the numbers I check before a trade.
@@ -25,7 +25,7 @@ Funding arbitrage means going long on the exchange that pays less and short on t
 ## What it does
 
 - Reads public APIs from Binance, Bybit, OKX and Hyperliquid (top 50 markets each) every 5 minutes. No API keys.
-- Converts every rate to APR and ranks assets by net USD for the next funding window, after taker fees on both legs, at the position size you enter.
+- Converts every rate to APR and ranks assets by net USD for the next funding window, after taker fees on both legs, at the position size you pick for each leg.
 - Shows 7 days of funding history per asset and a net yield calculator with the formulas visible.
 - A failed exchange is flagged and the others keep working.
 

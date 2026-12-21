@@ -1,5 +1,6 @@
 export interface NetYieldInput {
-  capitalUsd: number;
+  /** Size of ONE leg before leverage. The other leg is the same size, so the spread is earned on this amount, not on the sum. */
+  legUsd: number;
   leverage: number;
   holdingDays: number;
   spreadApr: number;
@@ -16,6 +17,7 @@ export interface NetYieldResult {
   grossPnlUsd: number;
   feesUsd: number;
   netPnlUsd: number;
+  /** Notional of one leg. */
   notionalUsd: number;
   /** Human-readable breakdown for the UI. */
   formula: string;
@@ -25,7 +27,7 @@ const round = (value: number, digits = 4) => Number(value.toFixed(digits));
 
 export function calculateNetYield(input: NetYieldInput): NetYieldResult {
   const {
-    capitalUsd,
+    legUsd,
     leverage,
     holdingDays,
     spreadApr,
@@ -34,10 +36,10 @@ export function calculateNetYield(input: NetYieldInput): NetYieldResult {
     useMakerFees,
   } = input;
 
-  const safeCapital = Math.max(0, capitalUsd);
+  const safeLeg = Math.max(0, legUsd);
   const safeLeverage = Math.max(1, leverage);
   const safeDays = Math.max(0, holdingDays);
-  const notionalUsd = safeCapital * safeLeverage;
+  const notionalUsd = safeLeg * safeLeverage;
 
   const grossApr = spreadApr;
   const grossPnlUsd = notionalUsd * grossApr * (safeDays / 365);
@@ -52,9 +54,9 @@ export function calculateNetYield(input: NetYieldInput): NetYieldResult {
   const netApr = grossApr - feeDragApr;
 
   const formula = [
-    `Gross ≈ notional × spreadAPR × (days/365)`,
-    `Fees ≈ notional × 2 × (longFee + shortFee) for entry + exit`,
-    `Net = Gross − Fees`,
+    `Funding ≈ one leg × spreadAPR × (days/365)`,
+    `Fees ≈ one leg × 2 × (longFee + shortFee) for entry + exit`,
+    `Net = Funding − Fees`,
   ].join(" · ");
 
   return {

@@ -8,10 +8,5 @@ export const size = ogImageSize;
 export const contentType = ogImageContentType;
 
 export default function Image() {
-  return renderOgImage({
-    eyebrow: siteConfig.shortName,
-    title: "On-chain research → working tools",
-    subtitle: siteConfig.description,
-    tags: ["Research", "DeFi", "AI"],
-  });
+  return renderOgImage({ title: "Here are some facts about me and things I have built." });
 }

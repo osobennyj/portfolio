@@ -1,4 +1,5 @@
-import { AssetDetailsView, STATIC_ASSET_SLUGS } from "@/views/asset-details";
+import { STATIC_ASSET_SLUGS } from "@/shared/config";
+import { AssetDetailsView } from "@/views/asset-details";
 
 export function generateStaticParams() {
   return STATIC_ASSET_SLUGS.map((asset) => ({ asset }));

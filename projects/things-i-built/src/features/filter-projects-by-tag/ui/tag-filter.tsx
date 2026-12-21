@@ -26,14 +26,12 @@ export function TagFilter({ tags, value, counts, onChange }: TagFilterProps) {
             aria-pressed={active}
             onClick={() => onChange(option)}
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-              active
-                ? "border-fg bg-fg text-bg"
-                : "border-border bg-card/50 text-muted hover:border-fg/30 hover:text-fg",
+              "border-pink inline-flex min-h-12 cursor-pointer items-center gap-2 border-3 px-4 text-lg font-bold",
+              active ? "bg-pink text-ink" : "text-pink hover:bg-deep",
             )}
           >
             {option === ALL_TAGS ? "All" : option}
-            <span className={cn("font-mono text-xs", active ? "text-bg/70" : "text-muted/80")}>{counts[option]}</span>
+            <span className="font-medium">{counts[option]}</span>
           </button>
         );
       })}

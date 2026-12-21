@@ -10,14 +10,14 @@ stack: [Python, Telegram Bot API]
 role: Product, design, AI-assisted implementation
 links:
   live: https://osobennyj.github.io/portfolio/demos/telegram-alerts/
-cover:
-  src: /projects/telegram-alerts/cover-v3.png
-  alt: Illustration of Telegram alert messages in a chat, one of them a warning
-accent: violet
+pack: sky
+label: "sample messages"
+contains: "sample messages with made-up numbers"
 featured: true
 order: 4
 date: 2026-12-01
 ---
+
 ## Problem
 
 An automation that runs for days has to reach me. A bot that messages on every event gets muted, and then the one message that matters is missed. I wanted few messages, each one worth reading.

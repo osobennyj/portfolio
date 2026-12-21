@@ -41,14 +41,15 @@ export const AuthPanel = ({ onAuthenticated }: AuthPanelProps) => {
   };
 
   return (
-    <section className="auth-panel">
+    <section className="auth-panel sh-card">
       <h1>Discipline Calendar</h1>
-      <p className="subtitle">Sign in to keep your personal discipline journal.</p>
+      <p>Sign in to keep your personal discipline journal.</p>
 
-      <div className="auth-tabs">
+      <div className="sh-seg">
         <button
           type="button"
-          className={mode === "login" ? "auth-tabs__active" : ""}
+          className="sh-btn"
+          aria-pressed={mode === "login"}
           onClick={() => setMode("login")}
           disabled={isSubmitting}
         >
@@ -56,7 +57,8 @@ export const AuthPanel = ({ onAuthenticated }: AuthPanelProps) => {
         </button>
         <button
           type="button"
-          className={mode === "register" ? "auth-tabs__active" : ""}
+          className="sh-btn"
+          aria-pressed={mode === "register"}
           onClick={() => setMode("register")}
           disabled={isSubmitting}
         >
@@ -80,7 +82,7 @@ export const AuthPanel = ({ onAuthenticated }: AuthPanelProps) => {
           />
         </label>
         {error && <p className="auth-error">{error}</p>}
-        <button type="submit" disabled={isSubmitting}>
+        <button type="submit" className="sh-btn ink" disabled={isSubmitting}>
           {isSubmitting ? "Please wait..." : mode === "login" ? "Sign In" : "Create Account"}
         </button>
       </form>

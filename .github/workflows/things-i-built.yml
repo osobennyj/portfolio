@@ -1,6 +1,5 @@
 name: Things I Built
 
-# Redeploy after GitHub Pages enablement
 on:
   push:
     branches: [master, cursor/things-i-built-portfolio-73a4]
@@ -16,6 +15,7 @@ on:
       - "projects/clipper/**"
       - ".github/workflows/things-i-built.yml"
       - ".github/scripts/assemble-pages.sh"
+      - "SITE_VERSION"
   pull_request:
     paths:
       - "projects/things-i-built/**"
@@ -29,6 +29,7 @@ on:
       - "projects/clipper/**"
       - ".github/workflows/things-i-built.yml"
       - ".github/scripts/assemble-pages.sh"
+      - "SITE_VERSION"
 
 permissions:
   contents: read
@@ -53,6 +54,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pick the design version (SITE_VERSION file)
+        working-directory: ${{ github.workspace }}
+        run: bash .github/scripts/pick-version.sh
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -93,6 +99,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pick the design version (SITE_VERSION file)
+        working-directory: ${{ github.workspace }}
+        run: bash .github/scripts/pick-version.sh
       - uses: pnpm/action-setup@v4
         with:
           version: 10

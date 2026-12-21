@@ -2,96 +2,76 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { buildOpportunity, groupSnapshotsByAsset, formatFundingRate, formatApr } from "@/entities/funding-rate";
 import { exchangeLabel } from "@/entities/exchange";
-import { useFundingSnapshots } from "@/widgets/funding-snapshots";
+import { buildOpportunity, formatApr, formatFundingRate, groupSnapshotsByAsset, type VenueLeg } from "@/entities/funding-rate";
 import { useAssetHistory } from "@/widgets/asset-history";
 import { FundingHistoryChart } from "@/widgets/funding-history-chart";
+import { useFundingSnapshots } from "@/widgets/funding-snapshots";
 import { NetYieldCalculator } from "@/widgets/net-yield-calculator";
 
 export function AssetDetailsView({ asset }: { asset: string }) {
   const normalized = asset.toUpperCase();
   const { data, isLoading } = useFundingSnapshots();
-  const snapshots = data?.snapshots ?? [];
+  const snapshots = useMemo(() => data?.snapshots ?? [], [data?.snapshots]);
 
-  const opportunity = useMemo(() => {
-    const grouped = groupSnapshotsByAsset(snapshots);
-    return buildOpportunity(normalized, grouped.get(normalized) ?? []);
-  }, [snapshots, normalized]);
-
+  const opportunity = useMemo(
+    () => buildOpportunity(normalized, groupSnapshotsByAsset(snapshots).get(normalized) ?? []),
+    [snapshots, normalized],
+  );
   const { series, isLoading: historyLoading } = useAssetHistory(normalized, snapshots);
 
   return (
-    <div className="grid gap-6 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <>
+      <section className="sh-head tomato">
+        <h1>{normalized}</h1>
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-500">
-            <Link href="/" className="hover:text-emerald-300">
-              Dashboard
-            </Link>{" "}
-            / Asset
+          <p className="sh-tag live">
+            <b>Live</b>
+            <span>public exchange data</span>
           </p>
-          <h1 className="text-3xl font-semibold text-white">{normalized}</h1>
+          <p>
+            {opportunity ? `Spread across exchanges: ${formatApr(opportunity.spreadApr)} APR. ` : null}
+            <Link href="/">Back to all markets</Link>
+          </p>
         </div>
-        {opportunity ? (
-          <div className="rounded-xl border border-emerald-900 bg-emerald-950/30 px-4 py-3 text-right">
-            <div className="text-xs text-emerald-200/80">Cross-venue spread APR</div>
-            <div className="font-mono text-2xl text-emerald-300">{formatApr(opportunity.spreadApr)}</div>
-          </div>
-        ) : null}
-      </div>
-
-      {isLoading ? <p className="text-sm text-slate-400">Loading live funding…</p> : null}
-
-      {opportunity ? (
-        <VenueGrid>
-          <VenueCard title="Long leg (lower funding)" leg={opportunity.longLeg} />
-          <VenueCard title="Short leg (higher funding)" leg={opportunity.shortLeg} />
-        </VenueGrid>
-      ) : (
-        <p className="text-sm text-amber-200">Need at least two exchanges online for this asset to compute a spread.</p>
-      )}
-
-      <section>
-        <h2 className="mb-2 text-sm font-semibold text-slate-200">{`7-day funding APR by exchange`}</h2>
-        {historyLoading ? <p className="text-sm text-slate-500">Loading history…</p> : null}
-        <FundingHistoryChart series={series} />
       </section>
 
-      <NetYieldCalculator opportunity={opportunity ?? undefined} />
-    </div>
+      <div className="sh-main">
+        {isLoading ? <p className="sh-card">Loading live funding…</p> : null}
+        {!isLoading && !opportunity ? (
+          <p className="sh-card">At least two exchanges must be online for this market to compute a spread.</p>
+        ) : null}
+        {opportunity ? (
+          <div className="two">
+            <VenueCard title="Long leg, lower funding" leg={opportunity.longLeg} />
+            <VenueCard title="Short leg, higher funding" leg={opportunity.shortLeg} />
+          </div>
+        ) : null}
+
+        <section>
+          <h2>Funding APR, last 7 days</h2>
+          {historyLoading ? <p className="sh-card">Loading history…</p> : <FundingHistoryChart series={series} />}
+        </section>
+
+        <NetYieldCalculator opportunity={opportunity ?? undefined} />
+        <p className="sh-note">Rates are indicative and change every funding window. Not investment advice.</p>
+      </div>
+    </>
   );
 }
 
-function VenueCard({
-  title,
-  leg,
-}: {
-  title: string;
-  leg: NonNullable<ReturnType<typeof buildOpportunity>>["longLeg"];
-}) {
+function VenueCard({ title, leg }: { title: string; leg: VenueLeg }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-      <div className="text-xs uppercase tracking-wide text-slate-500">{title}</div>
-      <div className="mt-2 text-lg font-semibold text-white">{exchangeLabel(leg.exchange)}</div>
-      <dl className="mt-3 grid gap-2 text-sm text-slate-300">
-        <Row label="Interval rate" value={formatFundingRate(leg.fundingRate)} />
-        <Row label="APR" value={formatApr(leg.fundingApr)} />
-        <Row label="Mark" value={`$${leg.markPrice.toLocaleString()}`} />
+    <section className="sh-card">
+      <h3>{exchangeLabel(leg.exchange)}</h3>
+      <dl className="pairs">
+        <dt>{title}</dt>
+        <dd>{formatApr(leg.fundingApr)} APR</dd>
+        <dt>Rate per interval</dt>
+        <dd>{formatFundingRate(leg.fundingRate)}</dd>
+        <dt>Mark price</dt>
+        <dd>${leg.markPrice.toLocaleString("en-US")}</dd>
       </dl>
-    </div>
+    </section>
   );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-3">
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="font-mono text-slate-200">{value}</dd>
-    </div>
-  );
-}
-
-function VenueGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid gap-3 md:grid-cols-2">{children}</div>;
 }

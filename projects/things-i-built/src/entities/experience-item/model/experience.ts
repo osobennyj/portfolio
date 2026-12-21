@@ -13,8 +13,7 @@ export const experience: readonly ExperienceItem[] = [
     role: "Independent Researcher & Builder",
     organization: "Self-directed",
     period: "2023 to now",
-    summary:
-      "Token valuation research, DeFi strategy analysis and trading tools built with AI coding assistants.",
+    summary: "Token valuation research, DeFi strategy analysis and trading tools built with AI coding assistants.",
     highlights: [
       "Automation with AI assistance within projects for work and trading",
       "DeFi: Pendle PT/YT, looping, points farming, funding-rate arbitrage",
@@ -51,7 +50,7 @@ export const experience: readonly ExperienceItem[] = [
   {
     id: "education",
     role: "Integrated Engineering, B.Sc.",
-    organization: "TalTech · Erasmus+ at TUHH · Huawei Seeds for the Future",
+    organization: "TalTech, Erasmus+ at TUHH, Huawei Seeds for the Future",
     period: "2018 to 2022",
     summary: "Engineering degree in Tallinn with an Erasmus+ year at Hamburg University of Technology.",
     highlights: ["Selected for Huawei Seeds for the Future (2021): ICT training and entrepreneurship"],

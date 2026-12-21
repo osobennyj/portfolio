@@ -2,13 +2,13 @@ import { z } from "zod";
 
 export const PROJECT_TAGS = ["Research", "Trading", "Bots", "AI", "DeFi"] as const;
 export const PROJECT_STATUSES = ["live", "demo", "beta", "in-progress"] as const;
-export const PROJECT_ACCENTS = ["teal", "violet", "amber", "sky", "rose", "lime"] as const;
+export const PROJECT_PACKS = ["lemon", "white", "pink", "sky", "tomato"] as const;
 
 const publicAssetPath = z
   .string()
   .regex(
     /^\/[\w\-./]+\.(png|jpe?g|webp|gif|avif|svg)$/,
-    "must be an image path inside /public, e.g. /projects/x/cover.png",
+    "must be an image path inside /public, e.g. /projects/x/screen.png",
   );
 
 export const projectFrontmatterSchema = z
@@ -23,16 +23,17 @@ export const projectFrontmatterSchema = z
     decision: z.string().min(10).max(160).optional(),
     role: z.string().min(3).default("Product, architecture, AI-assisted implementation"),
     links: z.object({ live: z.url().optional(), github: z.url().optional() }).strict().default({}),
-    cover: z
-      .object({ src: publicAssetPath, alt: z.string().min(5) })
-      .strict()
-      .optional(),
     gallery: z
       .array(z.object({ src: publicAssetPath, alt: z.string().min(5), caption: z.string().min(5) }).strict())
       .max(4)
       .optional(),
     galleryTitle: z.string().min(3).max(40).optional(),
-    accent: z.enum(PROJECT_ACCENTS).default("teal"),
+    /** Colour of the pack on the shelf, the project panel and the page header. */
+    pack: z.enum(PROJECT_PACKS).default("white"),
+    /** Short line under "Live" or "Demo": what the visitor is looking at. */
+    label: z.string().min(3).max(30),
+    /** The honest line on the project label: real, sample or invented data. */
+    contains: z.string().min(5).max(90),
     featured: z.boolean().default(true),
     order: z.number().int().default(100),
     date: z.coerce.date(),

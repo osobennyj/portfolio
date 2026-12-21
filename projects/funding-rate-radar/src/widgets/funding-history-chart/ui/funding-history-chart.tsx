@@ -15,16 +15,16 @@ import { intervalRateToApr } from "@/entities/funding-rate";
 import type { AssetHistorySeries } from "@/entities/funding-rate";
 
 const COLORS: Record<string, string> = {
-  binance: "#f59e0b",
-  bybit: "#f97316",
-  okx: "var(--chart-okx)",
-  hyperliquid: "#34d399",
+  binance: "#a35a00",
+  bybit: "#ff5a3c",
+  okx: "#1c6fa8",
+  hyperliquid: "#0b5d3f",
 };
 
 export function FundingHistoryChart({ series }: { series: AssetHistorySeries[] }) {
   if (!series.length) {
     return (
-      <p className="rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">
+      <p className="sh-card">
         History is loading or unavailable for this asset.
       </p>
     );
@@ -43,19 +43,19 @@ export function FundingHistoryChart({ series }: { series: AssetHistorySeries[] }
   const data = [...byTime.values()].sort((a, b) => a.time - b.time);
 
   return (
-    <div className="h-80 w-full rounded-xl border border-slate-800 bg-slate-950/50 p-2">
+    <div className="chart">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 3" />
+          <CartesianGrid stroke="#c9d8d0" />
           <XAxis
             dataKey="time"
             tickFormatter={(value) => new Date(value).toLocaleDateString()}
-            stroke="var(--chart-axis)"
-            fontSize={11}
+            stroke="#06291d"
+            fontSize={13}
           />
-          <YAxis tickFormatter={(value) => `${value.toFixed(2)}%`} stroke="var(--chart-axis)" fontSize={11} width={48} />
+          <YAxis tickFormatter={(value) => `${value.toFixed(2)}%`} stroke="#06291d" fontSize={13} width={58} />
           <Tooltip
-            contentStyle={{ background: "var(--chart-tooltip)", border: "1px solid var(--chart-grid)", borderRadius: 8 }}
+            contentStyle={{ background: "#fff", border: "3px solid #06291d", borderRadius: 0 }}
             labelFormatter={(value) => new Date(Number(value)).toLocaleString()}
             formatter={(value, name) => {
               const num = typeof value === "number" ? value : Number(value);
@@ -73,7 +73,7 @@ export function FundingHistoryChart({ series }: { series: AssetHistorySeries[] }
               name={EXCHANGE_CATALOG[exchange].label}
               stroke={COLORS[exchange]}
               dot={false}
-              strokeWidth={2}
+              strokeWidth={3}
               connectNulls
             />
           ))}

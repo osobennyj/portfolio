@@ -1,42 +1,36 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import { QueryProvider } from "@/app/query-provider";
-import { PortfolioTopBar } from "@/widgets/portfolio-chrome/ui/portfolio-top-bar";
+import { NextOnShelf, PortfolioTopBar } from "@/widgets/portfolio-chrome";
+import { PORTFOLIO_HOME } from "@/shared/config";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Funding Rate Radar",
   description: "Compares perpetual funding rates across Binance, Bybit, OKX and Hyperliquid and ranks spreads by net profit after fees.",
+  icons: { icon: `${PORTFOLIO_HOME}favicon.svg` },
   openGraph: {
     title: "Funding Rate Radar",
-    description: "Funding spreads across four exchanges, ranked by net yield after fees.",
+    description: "Funding spreads across four exchanges, ranked by net profit after fees.",
     type: "website",
   },
 };
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");var l=t==="light"||((t===null||t==="system")&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){}})()`;
+export const viewport: Viewport = { themeColor: "#0b5d3f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <link rel="preload" href={`${PORTFOLIO_HOME}demo-kit/fonts/anybody.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* One stylesheet shared by all five demos. */}
+        <link rel="stylesheet" href={`${PORTFOLIO_HOME}demo-kit/shelf.css`} />
       </head>
-      <body className="min-h-full bg-background pt-16 font-sans text-foreground">
-        <PortfolioTopBar title="Funding Rate Radar" />
+      <body className="sh">
+        <PortfolioTopBar />
         <QueryProvider>
-          <main className="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-6xl px-4 pb-12 sm:px-6">{children}</main>
+          <main>{children}</main>
         </QueryProvider>
+        <NextOnShelf />
       </body>
     </html>
   );

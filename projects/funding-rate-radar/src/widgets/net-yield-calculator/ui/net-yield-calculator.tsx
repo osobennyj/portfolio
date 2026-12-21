@@ -1,84 +1,70 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { calculateNetYield } from "@/features/calculate-net-yield";
 import { EXCHANGE_CATALOG } from "@/entities/exchange";
-import type { FundingOpportunity } from "@/entities/funding-rate";
-import { formatApr } from "@/entities/funding-rate";
-import { formatUsd } from "@/shared/lib/format";
-import { Card, CardDescription, CardTitle, Input } from "@/shared/ui";
+import { formatApr, type FundingOpportunity } from "@/entities/funding-rate";
+import { calculateNetYield } from "@/features/calculate-net-yield";
+import { formatAbsUsd } from "@/shared/lib/format";
 
 export function NetYieldCalculator({ opportunity }: { opportunity?: FundingOpportunity }) {
-  const [capitalUsd, setCapitalUsd] = useState("10000");
-  const [leverage, setLeverage] = useState("2");
+  const [legUsd, setLegUsd] = useState("5000");
+  const [leverage, setLeverage] = useState("1");
   const [holdingDays, setHoldingDays] = useState("7");
   const [useMakerFees, setUseMakerFees] = useState(false);
 
   const result = useMemo(() => {
     if (!opportunity) return null;
-    const longFee = EXCHANGE_CATALOG[opportunity.longLeg.exchange].defaultTakerFee;
-    const shortFee = EXCHANGE_CATALOG[opportunity.shortLeg.exchange].defaultTakerFee;
     return calculateNetYield({
-      capitalUsd: Number(capitalUsd) || 0,
+      legUsd: Number(legUsd) || 0,
       leverage: Number(leverage) || 1,
       holdingDays: Number(holdingDays) || 0,
       spreadApr: opportunity.spreadApr,
-      longTakerFee: longFee,
-      shortTakerFee: shortFee,
+      longTakerFee: EXCHANGE_CATALOG[opportunity.longLeg.exchange].defaultTakerFee,
+      shortTakerFee: EXCHANGE_CATALOG[opportunity.shortLeg.exchange].defaultTakerFee,
       useMakerFees,
     });
-  }, [capitalUsd, leverage, holdingDays, opportunity, useMakerFees]);
+  }, [legUsd, leverage, holdingDays, opportunity, useMakerFees]);
+
+  if (!result) return null;
 
   return (
-    <Card>
-      <CardTitle>Net yield calculator</CardTitle>
-      <CardDescription className="mt-1">
-        Delta-neutral funding arb after entry/exit taker fees on both legs. Not investment advice.
-      </CardDescription>
-
-      {!opportunity ? (
-        <p className="mt-4 text-sm text-slate-400">Select an asset or wait for opportunities to load.</p>
-      ) : (
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <label className="grid gap-1 text-xs text-slate-400">
-            Capital (USD)
-            <Input value={capitalUsd} onChange={(e) => setCapitalUsd(e.target.value)} inputMode="decimal" />
+    <section>
+      <h2>Net yield calculator</h2>
+      <div className="sh-card">
+        <div className="calc">
+          <label className="field">
+            Size of each leg, USD
+            <input className="field-input" value={legUsd} onChange={(event) => setLegUsd(event.target.value)} inputMode="decimal" />
           </label>
-          <label className="grid gap-1 text-xs text-slate-400">
+          <label className="field">
             Leverage
-            <Input value={leverage} onChange={(e) => setLeverage(e.target.value)} inputMode="decimal" />
+            <input className="field-input" value={leverage} onChange={(event) => setLeverage(event.target.value)} inputMode="decimal" />
           </label>
-          <label className="grid gap-1 text-xs text-slate-400">
-            Holding days
-            <Input value={holdingDays} onChange={(e) => setHoldingDays(e.target.value)} inputMode="numeric" />
-          </label>
-          <label className="col-span-full flex items-center gap-2 text-sm text-slate-300 sm:col-span-3">
-            <input type="checkbox" checked={useMakerFees} onChange={(e) => setUseMakerFees(e.target.checked)} />
-            Assume maker fees (½ taker)
+          <label className="field">
+            Days held
+            <input className="field-input" value={holdingDays} onChange={(event) => setHoldingDays(event.target.value)} inputMode="numeric" />
           </label>
         </div>
-      )}
-
-      {result ? (
-        <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-          <Metric label="Gross APR" value={formatApr(result.grossApr)} />
-          <Metric label="Fee drag APR" value={formatApr(result.feeDragApr)} />
-          <Metric label="Net APR" value={formatApr(result.netApr)} highlight />
-          <Metric label="Net PnL" value={formatUsd(result.netPnlUsd)} highlight />
-          <Metric label="Fees" value={formatUsd(result.feesUsd)} />
-          <Metric label="Notional" value={formatUsd(result.notionalUsd)} />
+        <label className="check" style={{ marginTop: 8 }}>
+          <input type="checkbox" checked={useMakerFees} onChange={(event) => setUseMakerFees(event.target.checked)} />
+          Maker fees, assumed half of taker
+        </label>
+        <p style={{ margin: "14px 0", lineHeight: 1.25 }}>
+          <span className={`d ${result.netPnlUsd < 0 ? "neg" : "pos"}`} style={{ display: "block", fontSize: 56 }}>
+            <span className="s">{result.netPnlUsd < 0 ? "−" : "+"}</span>
+            {formatAbsUsd(result.netPnlUsd)}
+          </span>
+          net, if today&apos;s spread holds
+        </p>
+        <dl className="pairs extra">
+          <dt>Funding</dt>
+          <dd>{formatAbsUsd(result.grossPnlUsd)}</dd>
+          <dt>Fees, in and out</dt>
+          <dd>{formatAbsUsd(result.feesUsd)}</dd>
+          <dt>Net APR on one leg</dt>
+          <dd>{formatApr(result.netApr)}</dd>
         </dl>
-      ) : null}
-      {result ? <p className="mt-3 text-xs text-slate-500">{result.formula}</p> : null}
-    </Card>
-  );
-}
-
-function Metric({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
-  return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2">
-      <dt className="text-xs text-slate-500">{label}</dt>
-      <dd className={highlight ? "font-mono text-emerald-300" : "font-mono text-slate-200"}>{value}</dd>
-    </div>
+      </div>
+    </section>
   );
 }

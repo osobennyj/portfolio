@@ -2,7 +2,9 @@ import { TradeForm } from "@/features/trade-entry/ui/trade-form";
 import { SkipForm } from "@/features/skip-entry/ui/skip-form";
 import { useEffect, useRef, useState } from "react";
 
-import { getDayTitleLabel, getDayWeekdayLabel } from "@/shared/lib/date";
+import { isDayFilled } from "@/entities/day/model/day-status";
+import { parseDateKey } from "@/shared/lib/date";
+import { Modal } from "@/shared/ui/modal";
 import type { DayRecord, MoodTag, PositionType, SkippedTradeRecord, TradeRecord, TradeResult, ViolationTag } from "@/shared/types/trading";
 
 interface DayDetailsProps {
@@ -45,11 +47,7 @@ const toAssetTicker = (asset: string): string => {
   return rawTicker;
 };
 
-const toAssetDisplayLabel = (asset: string): string => {
-  const ticker = toAssetTicker(asset);
-  if (!ticker) return "";
-  return ticker;
-};
+const signed = (value: number): string => `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(2)}`;
 
 const KEY_MISTAKE_MARKER = "[[KEY_MISTAKE]]";
 
@@ -101,41 +99,20 @@ export const DayDetails = ({
   const commentDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moodDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const commentTextareaRef = useRef<HTMLTextAreaElement | null>(null);
-  const dayTitle = getDayTitleLabel(dayRecord.date);
-  const dayWeekday = getDayWeekdayLabel(dayRecord.date);
-  const dayFocusText = `${dayTitle} • ${dayWeekday}`;
-  const dayTradeCount = dayRecord.trades.length;
-  const dayWins = dayRecord.trades.filter((trade) => trade.result === "win").length;
-  const dayLosses = dayTradeCount - dayWins;
-  const dayByPlan = dayRecord.trades.filter((trade) => trade.byPlan).length;
-  const dayOffPlan = dayTradeCount - dayByPlan;
-  const dayTotalRrValue = dayRecord.trades.reduce((sum, trade) => {
-    const tradeRr = Math.abs(trade.rr);
-    return sum + (trade.result === "win" ? tradeRr : -tradeRr);
-  }, 0);
-  const dayTotalRr = `${dayTotalRrValue > 0 ? "+" : ""}${dayTotalRrValue.toFixed(2)}`;
-  const skippedCount = dayRecord.skippedTrades.length;
-  const skippedTotalRrValue = dayRecord.skippedTrades.reduce((sum, item) => sum + item.hypotheticalRr, 0);
-  const skippedTotalRr = `${skippedTotalRrValue > 0 ? "+" : ""}${skippedTotalRrValue.toFixed(2)}`;
-  const dayTone =
-    dayTradeCount === 0
-      ? "neutral"
-      : dayOffPlan > 0 || dayLosses > dayWins || dayTotalRrValue < 0
-        ? "bad"
-        : dayTotalRrValue > 0 && dayWins >= dayLosses
-          ? "good"
-          : "neutral";
-  const wlTone = dayTradeCount === 0 ? "neutral" : dayWins > dayLosses ? "good" : dayWins < dayLosses ? "bad" : "neutral";
-  const planTone = dayOffPlan === 0 && dayByPlan > 0 ? "good" : dayOffPlan > dayByPlan ? "bad" : "neutral";
-  const rrTone = dayTotalRrValue > 0 ? "good" : dayTotalRrValue < 0 ? "bad" : "neutral";
-  const skippedTone = skippedCount === 0 ? "neutral" : skippedTotalRrValue <= 0 ? "good" : "bad";
-  const tradedAssets = Array.from(
-    new Set(
-      dayRecord.trades
-        .map((trade) => toAssetDisplayLabel(trade.asset))
-        .filter((asset) => asset.length > 0),
-    ),
-  );
+  const dayTitle = parseDateKey(dayRecord.date).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const trades = dayRecord.trades;
+  const wins = trades.filter((trade) => trade.result === "win").length;
+  const offPlan = trades.filter((trade) => !trade.byPlan).length;
+  const totalRr = trades.reduce((sum, trade) => sum + (trade.result === "win" ? 1 : -1) * Math.abs(trade.rr), 0);
+  const summary = !isDayFilled(dayRecord)
+    ? "Nothing logged yet."
+    : dayRecord.noTradeDay && trades.length === 0
+      ? "On plan: a day without trades, on purpose."
+      : offPlan > 0
+        ? `Off plan: ${offPlan} of ${trades.length} ${trades.length === 1 ? "trade" : "trades"} broke the rules.`
+        : trades.length > 0
+          ? "On plan: every trade followed the rules."
+          : "On plan: no trades taken.";
 
   useEffect(
     () => () => {
@@ -168,52 +145,62 @@ export const DayDetails = ({
   };
 
   return (
-    <section className="details">
-      <div className="details__header">
-        <div className="details__date-focus">
-          <h2>{dayFocusText}</h2>
-        </div>
-        <div className="details__header-actions">
-          <label className="details__no-trade details__no-trade--header">
-            <input
-              type="checkbox"
-              checked={Boolean(dayRecord.noTradeDay)}
-              onChange={(event) => onToggleNoTradeDay(event.target.checked)}
-            />
-            <span>No-trade day</span>
-          </label>
-          <button
-            type="button"
-            className="details__clear-day"
-            onClick={() => {
-              if (window.confirm("Clear this day? This will remove trades, skips, screenshots, and notes.")) {
-                onClearDay();
-              }
-            }}
-          >
-            Clear day
-          </button>
-        </div>
-      </div>
-      <div className="details__top">
-        <div className="details__meta">
-          <label className="details__comment">
-            Daily comment
-            <textarea
-              ref={commentTextareaRef}
-              value={commentDraft}
-              onChange={(event) => {
-                const nextComment = event.target.value;
-                setCommentDraft(nextComment);
-                scheduleDayNoteSave(nextComment, keyMistakeDraft);
-              }}
-              rows={2}
-            />
-          </label>
-        </div>
+    <section className="details sh-card" aria-label="Selected day">
+      <h2 aria-live="polite">{dayTitle}</h2>
+      <p>{summary}</p>
+      {trades.length > 0 ? (
+        <p>
+          Won {wins} of {trades.length}, total <strong>{signed(totalRr)} RR</strong>.
+        </p>
+      ) : null}
+
+      <div className="details__add">
+        <button type="button" className="sh-btn ink" onClick={() => setIsTradeModalOpen(true)}>
+          Add trade
+        </button>
+        <button type="button" className="sh-btn" onClick={() => setIsSkippedModalOpen(true)}>
+          Add skipped
+        </button>
       </div>
 
-      <div className="details__controls">
+      {trades.length + dayRecord.skippedTrades.length > 0 ? (
+        <ul className="entries">
+          {trades.map((trade) => (
+            <li key={trade.id}>
+              <span>
+                <strong>{toAssetTicker(trade.asset) || trade.asset}</strong> {trade.positionType}, {trade.result === "win" ? "won" : "lost"}
+                <span className={trade.byPlan ? "mark green" : "mark red"}>{trade.byPlan ? "on plan" : "off plan"}</span>
+              </span>
+              <span className="entries__actions">
+                <button type="button" aria-label={`Edit trade ${trade.asset}`} onClick={() => setTradeDraft(trade)}>
+                  Edit
+                </button>
+                <button type="button" aria-label={`Delete trade ${trade.asset}`} onClick={() => onDeleteTrade(trade.id)}>
+                  Delete
+                </button>
+              </span>
+            </li>
+          ))}
+          {dayRecord.skippedTrades.map((record) => (
+            <li key={record.id}>
+              <span>
+                <strong>{toAssetTicker(record.asset) || record.asset}</strong> would have {record.hypotheticalResult === "win" ? "won" : "lost"}
+                <span className="mark">skipped</span>
+              </span>
+              <span className="entries__actions">
+                <button type="button" aria-label={`Edit skipped trade ${record.asset}`} onClick={() => setSkippedDraft(record)}>
+                  Edit
+                </button>
+                <button type="button" aria-label={`Delete skipped trade ${record.asset}`} onClick={() => onDeleteSkipped(record.id)}>
+                  Delete
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <div className="form">
         <label>
           Emotional state
           <select
@@ -237,8 +224,21 @@ export const DayDetails = ({
             ))}
           </select>
         </label>
-        <label className="details__key-mistake">
-          Key mistake today
+        <label>
+          Daily comment
+          <textarea
+            ref={commentTextareaRef}
+            value={commentDraft}
+            onChange={(event) => {
+              const nextComment = event.target.value;
+              setCommentDraft(nextComment);
+              scheduleDayNoteSave(nextComment, keyMistakeDraft);
+            }}
+            rows={2}
+          />
+        </label>
+        <label>
+          Key mistake
           <input
             type="text"
             value={keyMistakeDraft}
@@ -249,113 +249,27 @@ export const DayDetails = ({
             }}
           />
         </label>
-      </div>
-
-      <div className="details__divider" />
-
-      <div className="details__actions">
-        <button type="button" onClick={() => setIsTradeModalOpen(true)}>
-          Add trade
-        </button>
-        <button type="button" onClick={() => setIsSkippedModalOpen(true)}>
-          Add skipped trade
-        </button>
-      </div>
-
-      <div className="details__divider" />
-
-      <div className="details__bottom">
-        <article className={`day-info day-info--${dayTone}`}>
-          <h3>Trades for the day</h3>
-          <div className="day-info__stats">
-            <div className="day-info__stat">
-              <span className="day-info__stat-label">Trades</span>
-              <strong className="day-info__stat-value">{dayTradeCount}</strong>
-            </div>
-            <div className={`day-info__stat day-info__stat--${wlTone}`}>
-              <span className="day-info__stat-label">Win / loss</span>
-              <strong className="day-info__stat-value">
-                {dayWins} • {dayLosses}
-              </strong>
-            </div>
-            <div className={`day-info__stat day-info__stat--${planTone}`}>
-              <span className="day-info__stat-label">By plan / off plan</span>
-              <strong className="day-info__stat-value">
-                {dayByPlan} • {dayOffPlan}
-              </strong>
-            </div>
-            <div className={`day-info__stat day-info__stat--${rrTone}`}>
-              <span className="day-info__stat-label">Total RR</span>
-              <strong className="day-info__stat-value">{dayTotalRr}</strong>
-            </div>
-            <div className={`day-info__stat day-info__stat--${skippedTone}`}>
-              <span className="day-info__stat-label">Skipped / RR</span>
-              <strong className="day-info__stat-value">
-                {skippedCount} • {skippedTotalRr}
-              </strong>
-            </div>
-            <div className="day-info__stat day-info__stat--neutral day-info__stat--assets">
-              <span className="day-info__stat-label">Traded assets</span>
-              <strong className="day-info__stat-value">
-                {tradedAssets.length > 0 ? tradedAssets.join(", ") : "No trades"}
-              </strong>
-            </div>
-          </div>
-
-          <div className="day-info__list">
-            {dayRecord.trades.slice(-4).map((trade) => (
-              <div key={trade.id} className="day-info__item">
-                <div className="day-info__item-meta">
-                  <p className="day-info__item-text">{toAssetDisplayLabel(trade.asset) || trade.asset}</p>
-                  <div className="day-info__item-tags">
-                    <span className="day-info__tag day-info__tag--neutral">{trade.positionType === "long" ? "Long" : "Short"}</span>
-                    <span className={`day-info__tag day-info__tag--${trade.result === "win" ? "good" : "bad"}`}>
-                      {trade.result === "win" ? "Win" : "Loss"}
-                    </span>
-                    <span className={`day-info__tag day-info__tag--${trade.byPlan ? "good" : "bad"}`}>
-                      {trade.byPlan ? "By plan" : "Off plan"}
-                    </span>
-                  </div>
-                </div>
-                <div className="day-info__item-actions">
-                  <button type="button" onClick={() => setTradeDraft(trade)}>
-                    Details
-                  </button>
-                  <button type="button" onClick={() => onDeleteTrade(trade.id)}>
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))}
-            {dayRecord.skippedTrades.slice(-4).map((record) => (
-              <div key={record.id} className="day-info__item">
-                <div className="day-info__item-meta">
-                  <p className="day-info__item-text">{toAssetDisplayLabel(record.asset) || record.asset}</p>
-                  <div className="day-info__item-tags">
-                    <span className={`day-info__tag day-info__tag--${record.hypotheticalResult === "win" ? "good" : "bad"}`}>
-                      {record.hypotheticalResult === "win" ? "Win" : "Loss"}
-                    </span>
-                    <span className="day-info__tag day-info__tag--skip">Skipped</span>
-                  </div>
-                </div>
-                <div className="day-info__item-actions">
-                  <button type="button" onClick={() => setSkippedDraft(record)}>
-                    Details
-                  </button>
-                  <button type="button" onClick={() => onDeleteSkipped(record.id)}>
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </article>
+        <div className="details__foot">
+          <label className="checkbox">
+            <input type="checkbox" checked={Boolean(dayRecord.noTradeDay)} onChange={(event) => onToggleNoTradeDay(event.target.checked)} />
+            No-trade day
+          </label>
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              if (window.confirm("Clear this day? This will remove trades, skips, screenshots, and notes.")) {
+                onClearDay();
+              }
+            }}
+          >
+            Clear day
+          </button>
+        </div>
       </div>
 
       {isTradeModalOpen && (
-        <div className="entry-modal" role="dialog" aria-modal="true" aria-label="Add trade">
-          <button type="button" className="entry-modal__backdrop" aria-label="Close dialog" onClick={() => setIsTradeModalOpen(false)} />
-          <div className="entry-modal__content">
+        <Modal label="Add trade" onClose={() => setIsTradeModalOpen(false)}>
             <TradeForm
               onAddTrade={(trade) => {
                 onAddTrade(trade);
@@ -363,19 +277,11 @@ export const DayDetails = ({
               }}
               onAddAttachments={onAddAttachments}
             />
-          </div>
-        </div>
+        </Modal>
       )}
 
       {isSkippedModalOpen && (
-        <div className="entry-modal" role="dialog" aria-modal="true" aria-label="Add skipped trade">
-          <button
-            type="button"
-            className="entry-modal__backdrop"
-            aria-label="Close dialog"
-            onClick={() => setIsSkippedModalOpen(false)}
-          />
-          <div className="entry-modal__content">
+        <Modal label="Add skipped trade" onClose={() => setIsSkippedModalOpen(false)}>
             <SkipForm
               onAddSkipped={(record) => {
                 onAddSkipped(record);
@@ -383,17 +289,14 @@ export const DayDetails = ({
               }}
               onAddAttachments={onAddAttachments}
             />
-          </div>
-        </div>
+        </Modal>
       )}
 
       {tradeDraft && (
-        <div className="entry-modal" role="dialog" aria-modal="true" aria-label="Edit trade">
-          <button type="button" className="entry-modal__backdrop" aria-label="Close dialog" onClick={() => setTradeDraft(null)} />
-          <div className="entry-modal__content">
-            <article className="edit-panel">
+        <Modal label="Edit trade" onClose={() => setTradeDraft(null)}>
+            <article className="form">
               <h3>Edit trade</h3>
-              <div className="edit-panel__grid">
+              <div className="form__grid">
                 <input
                   value={tradeDraft.asset}
                   onChange={(event) =>
@@ -402,9 +305,10 @@ export const DayDetails = ({
                       asset: event.target.value,
                     })
                   }
-                  placeholder="Asset"
+                  aria-label="Asset" placeholder="Asset"
                 />
                 <select
+                  aria-label="Type"
                   value={tradeDraft.positionType}
                   onChange={(event) =>
                     setTradeDraft({
@@ -417,6 +321,7 @@ export const DayDetails = ({
                   <option value="short">Short</option>
                 </select>
                 <select
+                  aria-label="Result"
                   value={tradeDraft.result}
                   onChange={(event) =>
                     setTradeDraft({
@@ -431,6 +336,7 @@ export const DayDetails = ({
                 <input
                   type="number"
                   step="0.1"
+                  aria-label="Risk to reward"
                   value={tradeDraft.rr}
                   onChange={(event) =>
                     setTradeDraft({
@@ -440,6 +346,7 @@ export const DayDetails = ({
                   }
                 />
                 <select
+                  aria-label="By plan"
                   value={tradeDraft.byPlan ? "by-plan" : "off-plan"}
                   onChange={(event) =>
                     setTradeDraft({
@@ -454,6 +361,7 @@ export const DayDetails = ({
                 </select>
                 {!tradeDraft.byPlan && (
                   <select
+                    aria-label="What went wrong"
                     value={tradeDraft.violationTag ?? "fomo"}
                     onChange={(event) =>
                       setTradeDraft({
@@ -470,9 +378,10 @@ export const DayDetails = ({
                   </select>
                 )}
               </div>
-              <div className="edit-panel__actions">
+              <div className="details__add">
                 <button
                   type="button"
+                  className="sh-btn ink"
                   onClick={() => {
                     onUpdateTrade(tradeDraft);
                     setTradeDraft(null);
@@ -480,22 +389,19 @@ export const DayDetails = ({
                 >
                   Save
                 </button>
-                <button type="button" onClick={() => setTradeDraft(null)}>
+                <button type="button" className="sh-btn" onClick={() => setTradeDraft(null)}>
                   Cancel
                 </button>
               </div>
             </article>
-          </div>
-        </div>
+        </Modal>
       )}
 
       {skippedDraft && (
-        <div className="entry-modal" role="dialog" aria-modal="true" aria-label="Edit skipped trade">
-          <button type="button" className="entry-modal__backdrop" aria-label="Close dialog" onClick={() => setSkippedDraft(null)} />
-          <div className="entry-modal__content">
-            <article className="edit-panel">
+        <Modal label="Edit skipped trade" onClose={() => setSkippedDraft(null)}>
+            <article className="form">
               <h3>Edit skipped trade</h3>
-              <div className="edit-panel__grid">
+              <div className="form__grid">
                 <input
                   value={skippedDraft.asset}
                   onChange={(event) =>
@@ -504,7 +410,7 @@ export const DayDetails = ({
                       asset: event.target.value,
                     })
                   }
-                  placeholder="Asset"
+                  aria-label="Asset" placeholder="Asset"
                 />
                 <input
                   value={skippedDraft.reason}
@@ -514,9 +420,10 @@ export const DayDetails = ({
                       reason: event.target.value,
                     })
                   }
-                  placeholder="Reason"
+                  aria-label="Reason" placeholder="Reason"
                 />
                 <select
+                  aria-label="Result"
                   value={skippedDraft.hypotheticalResult}
                   onChange={(event) =>
                     setSkippedDraft({
@@ -531,6 +438,7 @@ export const DayDetails = ({
                 <input
                   type="number"
                   step="0.1"
+                  aria-label="Risk to reward"
                   value={skippedDraft.hypotheticalRr}
                   onChange={(event) =>
                     setSkippedDraft({
@@ -540,9 +448,10 @@ export const DayDetails = ({
                   }
                 />
               </div>
-              <div className="edit-panel__actions">
+              <div className="details__add">
                 <button
                   type="button"
+                  className="sh-btn ink"
                   onClick={() => {
                     onUpdateSkipped(skippedDraft);
                     setSkippedDraft(null);
@@ -550,13 +459,12 @@ export const DayDetails = ({
                 >
                   Save
                 </button>
-                <button type="button" onClick={() => setSkippedDraft(null)}>
+                <button type="button" className="sh-btn" onClick={() => setSkippedDraft(null)}>
                   Cancel
                 </button>
               </div>
             </article>
-          </div>
-        </div>
+        </Modal>
       )}
     </section>
   );

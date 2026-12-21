@@ -1,222 +1,250 @@
 @import "tailwindcss";
 
-/* `dark:` follows the theme class (set by the toggle or the system), not only the OS setting. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-:root {
-  --bg: #fafafa;
-  --fg: #0a0a0b;
-  --muted: #52525b;
-  --border: #e4e4e7;
-  --card: #ffffff;
-  --accent: #0f766e;
-  --accent-rgb: 15 118 110;
-}
-
-.dark {
-  --bg: #09090b;
-  --fg: #fafafa;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --card: #111113;
-  --accent: #2dd4bf;
-  --accent-rgb: 45 212 191;
+/* Design v2, "On the shelf". One colourful theme; the previous dark design is kept as v1 (see SITE_VERSION in the repo root). */
+@theme {
+  --color-green: #0b5d3f;
+  --color-deep: #074530;
+  --color-moss: #3f8064;
+  --color-pink: #ffb3d4;
+  --color-lemon: #ffe04a;
+  --color-tomato: #ff5a3c;
+  --color-sky: #9ad9ff;
+  --color-ink: #06291d;
+  --color-mint: #e9f5ee;
+  --color-line: #c9d8d0;
+  --color-loss: #b3260e;
+  --color-blue: #1c6fa8;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-card: var(--card);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-text), Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background: var(--color-green);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.42;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-}
-
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.dark .bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-}
-
-.hero-glow {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(var(--accent-rgb) / 0.18), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(139 92 246 / 0.12), transparent);
-}
-
-.mask-fade {
-  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-}
-
-@keyframes caret-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
 
-.animate-caret {
-  animation: caret-blink 1.1s step-end infinite;
+/* Two rings, so the focus is visible on every pack colour. */
+:is(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 
-.prose-content {
-  font-size: 1.05rem;
-  line-height: 1.75;
-  color: var(--fg);
+@layer components {
+  /* Titles, figures and names. Width is set per use with font-stretch-*. */
+  .display {
+    font-family: var(--font-display), "Arial Black", sans-serif;
+    font-weight: 900;
+    font-stretch: 92%;
+  }
+
+  .shelf-row {
+    scrollbar-width: none;
+    background: linear-gradient(to top, var(--color-pink) 5.125rem, transparent 5.125rem);
+  }
+
+  .shelf-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A pack takes its phone size from --w/--h/--fs and its shelf size on large screens from --lw/--lh/--lfs. */
+  .pack {
+    display: flex;
+    transition: transform 0.2s;
+  }
+
+  .pack-face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: var(--w);
+    height: var(--h);
+    text-align: left;
+  }
+
+  .pack-name {
+    font-size: var(--fs);
+    line-height: 1;
+  }
+
+  .pack-side {
+    width: 24px;
+    flex: none;
+    clip-path: polygon(0 0, 100% 13px, 100% 100%, 0 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .pack-face {
+      width: var(--lw);
+      height: var(--lh);
+    }
+
+    .pack-name {
+      font-size: var(--lfs);
+    }
+  }
+
+  @media (hover: hover) {
+    .pack:hover {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Case study text ---------- */
+.prose-content h2 {
+  font-family: var(--font-display), "Arial Black", sans-serif;
+  font-weight: 900;
+  font-stretch: 92%;
+  font-size: 1.875rem;
+  line-height: 1.05;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 1.5rem;
 }
 
 .prose-content > :first-child {
   margin-top: 0;
 }
 
-.prose-content h2 {
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
 .prose-content h3 {
   margin-top: 1.75rem;
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-/* Narrow screens: one column with body text at a comfortable line length. */
-.prose-content h2,
-.prose-content h3,
-.prose-content p,
-.prose-content ul,
+.prose-content :is(p, ul, ol) {
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
+.prose-content h2 + :is(p, ul, ol) {
+  margin-top: 0;
+}
+
+.prose-content ul {
+  list-style: none;
+}
+
+.prose-content li {
+  border-top: 2px solid var(--color-ink);
+  padding: 0.7rem 0 0.8rem;
+}
+
 .prose-content ol {
-  max-width: 40rem;
+  list-style: decimal;
+  padding-left: 1.5rem;
 }
 
-/* Wide screens: section titles sit in a left column, the text next to them. Diagrams, code and tables use the full width. */
+.prose-content strong {
+  font-weight: 700;
+}
+
+.prose-content a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+
+.prose-content :not(pre) > code {
+  background: #fff;
+  padding: 0.1em 0.35em;
+}
+
+.prose-content pre {
+  margin-top: 1rem;
+  overflow-x: auto;
+  background: #fff;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.prose-content table {
+  margin-top: 1rem;
+  width: 100%;
+  background: #fff;
+  border-collapse: collapse;
+}
+
+.prose-content :is(th, td) {
+  border-bottom: 2px solid var(--color-line);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+/* Wide screens: section titles sit in a left column, the text next to them. Diagrams and tables use the full width. */
 @media (min-width: 1024px) {
   .prose-content {
     display: grid;
-    grid-template-columns: 13rem minmax(0, 44rem);
+    grid-template-columns: 17rem minmax(0, 44rem);
     column-gap: 4rem;
     justify-content: start;
   }
 
   .prose-content > * {
     grid-column: 2;
-    max-width: none;
   }
 
   .prose-content > h2 {
     grid-column: 1;
-    margin-top: 2.5rem;
+    margin-top: 4rem;
     margin-bottom: 0;
     align-self: start;
-    position: sticky;
-    top: 5.5rem;
+    font-size: 2.125rem;
   }
 
   .prose-content > h2 + :is(p, ul, ol) {
-    margin-top: 2.5rem;
+    margin-top: 4rem;
   }
 
-  .prose-content > h2 + :is(pre, table) {
-    margin-top: 1rem;
-  }
-
-  .prose-content > pre,
-  .prose-content > table {
-    grid-column: 1 / -1;
-  }
-
+  .prose-content > h2:first-child,
   .prose-content > h2:first-child + :is(p, ul, ol) {
     margin-top: 0;
   }
-}
 
-.prose-content p,
-.prose-content ul,
-.prose-content ol {
-  margin-top: 1rem;
-  color: var(--muted);
-}
+  .prose-content > :is(pre, table) {
+    grid-column: 1 / -1;
+  }
 
-.prose-content strong {
-  color: var(--fg);
-  font-weight: 600;
-}
-
-.prose-content a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.prose-content ul,
-.prose-content ol {
-  padding-left: 1.25rem;
-}
-
-.prose-content ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-/* Dash markers, the same as in the experience timeline. */
-.prose-content ul > li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.prose-content ul > li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-}
-
-.prose-content li {
-  margin-top: 0.75rem;
-}
-
-.prose-content pre {
-  margin-top: 1.25rem;
-  overflow-x: auto;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border);
-  background: var(--card);
-  padding: 1rem 1.25rem;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  .prose-content > h2 + pre {
+    margin-top: 1.25rem;
+  }
 }
 
 /* Hide the raw Mermaid source until the diagram is drawn. */
@@ -236,20 +264,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 
 .prose-content pre.mermaid-rendered {
-  padding: 0.5rem;
-  background: transparent;
-  border: none;
-  overflow-x: auto;
+  font-family: var(--font-text), Arial, sans-serif;
+  font-size: 1rem;
 }
 
 .prose-content pre.mermaid-rendered svg {
+  display: block;
   min-width: var(--diagram-min, 0);
   height: auto;
+  margin-inline: auto;
 }
 
 /* Safety net: a label that is a little wider than its box is shown whole instead of cut. */
@@ -262,40 +288,4 @@ body {
   .prose-content pre.mermaid-rendered svg {
     min-width: 0;
   }
-}
-
-.prose-content pre.mermaid-rendered:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.prose-content code {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.9em;
-}
-
-.prose-content :not(pre) > code {
-  border-radius: 0.35rem;
-  background: rgb(var(--accent-rgb) / 0.1);
-  padding: 0.15em 0.4em;
-}
-
-.prose-content table {
-  margin-top: 1.25rem;
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.prose-content th,
-.prose-content td {
-  border: 1px solid var(--border);
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-}
-
-.prose-content th {
-  background: var(--card);
-  color: var(--fg);
-  font-weight: 600;
 }

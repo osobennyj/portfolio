@@ -78,16 +78,16 @@ export const TradeForm = ({ onAddTrade, onAddAttachments }: TradeFormProps) => {
         </select>
       </label>
       <label>
-        RR
+        Risk to reward (RR)
         <input type="number" step="0.1" value={rr} onChange={(event) => setRr(event.target.value)} required />
       </label>
       <label className="checkbox">
         <input type="checkbox" checked={byPlan} onChange={(event) => setByPlan(event.target.checked)} />
-        By-Plan Trade
+        This trade followed my plan
       </label>
       {!byPlan && (
         <label>
-          Violation Tag
+          What went wrong
           <select value={violationTag} onChange={(event) => setViolationTag(event.target.value as ViolationTag)}>
             {violationOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -98,7 +98,7 @@ export const TradeForm = ({ onAddTrade, onAddAttachments }: TradeFormProps) => {
         </label>
       )}
       <label>
-        Trade Screenshots (optional)
+        Screenshots (optional)
         <input
           ref={attachmentsInputRef}
           type="file"
@@ -107,7 +107,7 @@ export const TradeForm = ({ onAddTrade, onAddAttachments }: TradeFormProps) => {
           onChange={(event) => setAttachments(Array.from(event.target.files ?? []))}
         />
       </label>
-      <button type="submit">Save trade</button>
+      <button type="submit" className="sh-btn ink">Save trade</button>
     </form>
   );
 };

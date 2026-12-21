@@ -10,14 +10,14 @@ stack: [Python, yt-dlp, mlx-whisper, ffmpeg, Claude]
 role: Product, design, AI-assisted implementation
 links:
   live: https://osobennyj.github.io/portfolio/demos/clipper/
-cover:
-  src: /projects/clipper/cover-v3.png
-  alt: Illustration of a long video timeline with five highlighted moments and a square clip frame
-accent: amber
+pack: pink
+label: "invented speaker"
+contains: "an invented speaker, no real video"
 featured: true
 order: 3
 date: 2026-12-04
 ---
+
 ## Problem
 
 A good clip from a long video takes about an hour by hand: find the moment, cut it, add subtitles, write a headline and a post. Most videos never get that hour.

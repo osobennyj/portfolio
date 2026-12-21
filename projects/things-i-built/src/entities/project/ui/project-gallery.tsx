@@ -17,11 +17,11 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
   }
 
   return (
-    <section aria-labelledby="gallery-title" className="mt-10">
-      <h2 id="gallery-title" className="text-2xl font-semibold tracking-tight">
+    <section aria-labelledby="gallery-title" className="mt-12 lg:mt-16">
+      <h2 id="gallery-title" className="display text-[1.875rem] leading-[1.05] lg:text-[2.125rem]">
         {title}
       </h2>
-      <div className="mt-3 grid gap-6 md:grid-cols-2">
+      <div className="mt-3 grid gap-6 lg:grid-cols-2">
         {items.map((item) => (
           <figure key={item.src} className="m-0">
             <button
@@ -29,7 +29,7 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
               onClick={() => open(item)}
               aria-haspopup="dialog"
               aria-label={`Enlarge image: ${item.alt}`}
-              className="border-border bg-card block aspect-[8/5] w-full cursor-zoom-in overflow-hidden rounded-2xl border"
+              className="border-ink block aspect-[8/5] w-full cursor-zoom-in overflow-hidden border-5 bg-white"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
               <img
@@ -42,9 +42,7 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
                 className="size-full object-cover object-top"
               />
             </button>
-            <figcaption className="text-muted mt-3 text-sm leading-relaxed">
-              {item.caption} <span className="text-muted/80">Click to enlarge.</span>
-            </figcaption>
+            <figcaption className="mt-3 leading-snug">{item.caption} Click to enlarge.</figcaption>
           </figure>
         ))}
       </div>
@@ -56,18 +54,18 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
         }}
-        className="bg-card text-fg border-border m-auto max-h-[94vh] max-w-[96vw] overflow-auto rounded-2xl border p-3 backdrop:bg-black/75"
+        className="text-ink border-ink m-auto max-h-[94vh] max-w-[96vw] overflow-auto border-5 bg-white p-3 backdrop:bg-[#06291d]/85"
       >
         {active ? (
           <div className="grid gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is */}
-            <img src={withBasePath(active.src)} alt={active.alt} className="h-auto max-h-[78vh] w-auto max-w-full rounded-lg" />
-            <p className="text-muted max-w-3xl text-sm leading-relaxed">{active.caption}</p>
+            <img src={withBasePath(active.src)} alt={active.alt} className="h-auto max-h-[78vh] w-auto max-w-full" />
+            <p className="max-w-3xl leading-snug">{active.caption}</p>
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="border-border hover:bg-card min-h-11 rounded-full border px-5 py-2 text-sm font-medium"
+                className="bg-ink min-h-12 cursor-pointer px-5 font-bold text-white"
               >
                 Close
               </button>
@@ -75,7 +73,7 @@ export function ProjectGallery({ title, items }: { title: string; items: readonl
                 href={withBasePath(active.src)}
                 target="_blank"
                 rel="noopener"
-                className="text-muted hover:text-fg self-center text-sm underline underline-offset-4"
+                className="self-center font-bold underline underline-offset-4"
               >
                 Open full size in a new tab
               </a>

@@ -55,7 +55,7 @@ export const SkipForm = ({ onAddSkipped, onAddAttachments }: SkipFormProps) => {
         <input value={asset} onChange={(event) => setAsset(event.target.value)} placeholder="BTC" required />
       </label>
       <label>
-        Skip Reason
+        Why I skipped it
         <input
           value={reason}
           onChange={(event) => setReason(event.target.value)}
@@ -64,14 +64,14 @@ export const SkipForm = ({ onAddSkipped, onAddAttachments }: SkipFormProps) => {
         />
       </label>
       <label>
-        Hypothetical Result
+        How it would have ended
         <select value={result} onChange={(event) => setResult(event.target.value as TradeResult)}>
           <option value="win">Win</option>
           <option value="lose">Loss</option>
         </select>
       </label>
       <label>
-        Hypothetical RR
+        Risk to reward it would have made
         <input type="number" step="0.1" value={rr} onChange={(event) => setRr(event.target.value)} required />
       </label>
       <label>
@@ -79,7 +79,7 @@ export const SkipForm = ({ onAddSkipped, onAddAttachments }: SkipFormProps) => {
         <textarea value={comment} onChange={(event) => setComment(event.target.value)} rows={2} />
       </label>
       <label>
-        Trade Screenshots (optional)
+        Screenshots (optional)
         <input
           ref={attachmentsInputRef}
           type="file"
@@ -88,7 +88,7 @@ export const SkipForm = ({ onAddSkipped, onAddAttachments }: SkipFormProps) => {
           onChange={(event) => setAttachments(Array.from(event.target.files ?? []))}
         />
       </label>
-      <button type="submit">Save skip</button>
+      <button type="submit" className="sh-btn ink">Save skip</button>
     </form>
   );
 };
