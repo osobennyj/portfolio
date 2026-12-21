@@ -10,19 +10,19 @@ const facts = [
 /** The three milestones as a nutrition label. */
 function FactsLabel() {
   return (
-    <div className="border-ink border-5 bg-white px-4.5 pt-3.5 pb-2 lg:flex lg:gap-6 lg:border-6 lg:px-7 lg:pt-6 lg:pb-6.5">
-      <div className="lg:shrink-0 lg:pr-3">
+    <div className="border-ink border-5 bg-white px-4.5 pt-3.5 pb-2 lg:border-6 lg:px-7 lg:pt-6 lg:pb-6.5 xl:flex xl:gap-6">
+      <div className="lg:flex lg:items-end lg:justify-between lg:pb-5 xl:block xl:shrink-0 xl:pr-3 xl:pb-0">
         <h2 className="display text-[3.625rem] leading-[.95] font-stretch-104% lg:text-[clamp(3.5rem,5.3vw,4.75rem)]">
           Facts
         </h2>
         <p className="mt-1 mb-3 font-semibold lg:mt-1.5 lg:mb-0">About Bohdan Maistrenko</p>
         <div aria-hidden className="bg-ink mb-[5px] h-3.5 lg:hidden" />
       </div>
-      <dl className="lg:flex lg:flex-1 lg:gap-6">
+      <dl className="lg:flex lg:gap-6 xl:flex-1">
         {facts.map((fact) => (
           <div
             key={fact.value}
-            className="border-ink border-t-3 pt-3 pb-3.5 lg:flex-1 lg:border-t-0 lg:border-l-3 lg:py-1 lg:pl-6"
+            className="border-ink border-t-3 pt-3 pb-3.5 lg:flex-1 lg:border-t-0 lg:border-l-3 lg:py-1 lg:pl-6 lg:max-xl:first:border-l-0 lg:max-xl:first:pl-0"
           >
             <dt
               className={`display ${fact.stretch} text-[2.875rem] leading-[.95] whitespace-nowrap lg:text-[clamp(2.5rem,4.1vw,3.75rem)]`}
