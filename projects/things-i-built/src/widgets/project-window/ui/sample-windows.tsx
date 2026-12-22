@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ClipperArt } from "@/entities/project";
 import { cn } from "@/shared/lib";
 import { FigureText } from "@/shared/ui";
 
@@ -47,19 +48,11 @@ export function CalendarWindow() {
 
 export function ClipperWindow() {
   return (
-    <div className="flex flex-wrap items-end gap-x-4.5 gap-y-3">
-      <div
-        role="img"
-        aria-label="Square clip with the headline: Nobody reads the fine print"
-        className="bg-ink @container flex aspect-square flex-[0_1_15.625rem] items-center p-[5%] text-white"
-      >
-        <span className="display text-[19cqw] leading-[.94] uppercase font-stretch-78%">
-          Nobody reads the <span className="text-lemon">fine</span> print
-        </span>
+    <div className="max-w-115">
+      <div role="img" aria-label="A long film strip cut into five square clips">
+        <ClipperArt />
       </div>
-      <p className="max-w-50 flex-[1_1_9rem] leading-snug">
-        The first 3 seconds of a clip. The video and its subtitles follow.
-      </p>
+      <p className="mt-4 leading-snug">One long video in, the five best moments out as square clips.</p>
     </div>
   );
 }

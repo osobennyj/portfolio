@@ -6,3 +6,4 @@ export { PACK_BG, PACK_SIDE, packTitle } from "./lib/pack";
 export { ProjectGallery } from "./ui/project-gallery";
 export { ProjectLabel } from "./ui/project-label";
 export { StatusTag } from "./ui/status-tag";
+export { ClipperArt } from "./ui/clipper-art";
