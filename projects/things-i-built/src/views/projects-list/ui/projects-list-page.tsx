@@ -16,7 +16,7 @@ export const projectsListMetadata: Metadata = buildPageMetadata({
 
 export function ProjectsListPage() {
   const projects = getProjects();
-  const windows = Object.fromEntries(projects.map(({ slug }) => [slug, <ProjectWindow key={slug} slug={slug} />]));
+  const windows = Object.fromEntries(projects.map(({ slug }) => [slug, <ProjectWindow key={slug} slug={slug} wide />]));
 
   return (
     <div className="bg-green">

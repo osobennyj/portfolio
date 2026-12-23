@@ -2,10 +2,20 @@
 
 import { useEffect, useState } from "react";
 
+import { cn } from "@/shared/lib";
+
 import { type ClosedGrid, gridColor, LIVE_STATS_URL, parseGrids } from "../model/grids";
 
 const GAP = 0.22;
 const SIDE = 1 - GAP;
+
+interface CyclesProps {
+  grids: readonly ClosedGrid[];
+  cycles: number;
+  /** Columns to rows. */
+  ratio: number;
+  className?: string;
+}
 
 /** One path per grid: a square for every completed cycle. */
 function squares(grids: readonly ClosedGrid[], columns: number) {
@@ -19,7 +29,30 @@ function squares(grids: readonly ClosedGrid[], columns: number) {
   });
 }
 
-export function GridWindow({ initial }: { initial: ClosedGrid[] }) {
+function Cycles({ grids, cycles, ratio, className }: CyclesProps) {
+  const columns = Math.max(18, Math.ceil(Math.sqrt(cycles * ratio)));
+  const rows = Math.max(1, Math.ceil(cycles / columns));
+  return (
+    <svg
+      viewBox={`0 0 ${columns - GAP} ${rows - GAP}`}
+      role="img"
+      aria-label={`${cycles} squares, one for each completed cycle, coloured by market`}
+      className={cn("h-auto w-full", className)}
+    >
+      {squares(grids, columns).map((path, index) => (
+        <path key={index} d={path.d} fill={path.color} />
+      ))}
+    </svg>
+  );
+}
+
+interface GridWindowProps {
+  initial: ClosedGrid[];
+  /** On large screens the squares form a low, wide strip. */
+  wide?: boolean;
+}
+
+export function GridWindow({ initial, wide = false }: GridWindowProps) {
   const [grids, setGrids] = useState(initial);
 
   useEffect(() => {
@@ -38,8 +71,6 @@ export function GridWindow({ initial }: { initial: ClosedGrid[] }) {
 
   const cycles = grids.reduce((total, grid) => total + grid.cycles, 0);
   const wins = grids.filter((grid) => grid.resultPct > 0).length;
-  const columns = Math.max(18, Math.ceil(Math.sqrt(cycles * 1.6)));
-  const rows = Math.max(1, Math.ceil(cycles / columns));
   const assets = [...new Set(grids.map((grid) => grid.asset))];
   const stopped = (asset: string) =>
     grids.filter((grid) => grid.asset === asset).every((grid) => grid.endedBy === "stop loss");
@@ -58,16 +89,8 @@ export function GridWindow({ initial }: { initial: ClosedGrid[] }) {
           completed cycles
         </p>
       </div>
-      <svg
-        viewBox={`0 0 ${columns - GAP} ${rows - GAP}`}
-        role="img"
-        aria-label={`${cycles} squares, one for each completed cycle, coloured by market`}
-        className="block h-auto w-full"
-      >
-        {squares(grids, columns).map((path, index) => (
-          <path key={index} d={path.d} fill={path.color} />
-        ))}
-      </svg>
+      <Cycles grids={grids} cycles={cycles} ratio={1.6} className={wide ? "block lg:hidden" : "block"} />
+      {wide ? <Cycles grids={grids} cycles={cycles} ratio={5} className="hidden lg:block" /> : null}
       <ul className="mt-3.5 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
         {assets.map((asset) => (
           <li key={asset} className="flex items-center gap-2">

@@ -50,7 +50,7 @@ export function ProjectPanel({ project, window, wide = false, defaultOpen = fals
         className={cn(
           "mx-auto h-full px-5",
           wide
-            ? "max-w-[90rem] lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:px-20 lg:py-15"
+            ? "max-w-[90rem] lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:px-20 lg:py-15"
             : "lg:flex lg:flex-col lg:px-[clamp(2rem,4vw,3.5rem)] lg:pt-13 lg:pb-10",
         )}
         summary={<Title title={project.title} stretch="86%" className="py-5 text-[2.125rem]" />}

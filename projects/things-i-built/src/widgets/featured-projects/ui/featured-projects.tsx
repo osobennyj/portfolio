@@ -21,7 +21,7 @@ export function FeaturedProjects({ projects }: { projects: readonly Project[] })
           <li key={project.slug} className={cn(index === 0 && "lg:col-span-2", PACK_BG[project.pack])}>
             <ProjectPanel
               project={project}
-              window={<ProjectWindow slug={project.slug} />}
+              window={<ProjectWindow slug={project.slug} wide />}
               wide={index === 0}
               defaultOpen={index === 0}
             />
