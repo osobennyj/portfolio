@@ -3,7 +3,6 @@ export interface ClosedGrid {
   asset: string;
   cycles: number;
   resultPct: number;
-  endedBy: string;
 }
 
 export const LIVE_STATS_URL = "https://gridbot-stats.vercel.app/stats.json";
@@ -23,11 +22,10 @@ export function parseGrids(raw: unknown): ClosedGrid[] {
       asset: String(grid.asset),
       cycles: Number(grid.completed_cycles) || 0,
       resultPct: Number(grid.realised_pct_of_margin) || 0,
-      endedBy: String(grid.ended_by ?? ""),
       ended: String(grid.ended ?? ""),
     }))
     .sort((a, b) => b.ended.localeCompare(a.ended))
-    .map(({ asset, cycles, resultPct, endedBy }) => ({ asset, cycles, resultPct, endedBy }));
+    .map(({ asset, cycles, resultPct }) => ({ asset, cycles, resultPct }));
 }
 
 const KNOWN: Record<string, string> = { MU: "#1c6fa8", HYPE: "#0b5d3f", BTC: "#ff5a3c" };

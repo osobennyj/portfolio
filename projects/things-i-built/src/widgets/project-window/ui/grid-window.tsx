@@ -72,8 +72,6 @@ export function GridWindow({ initial, wide = false }: GridWindowProps) {
   const cycles = grids.reduce((total, grid) => total + grid.cycles, 0);
   const wins = grids.filter((grid) => grid.resultPct > 0).length;
   const assets = [...new Set(grids.map((grid) => grid.asset))];
-  const stopped = (asset: string) =>
-    grids.filter((grid) => grid.asset === asset).every((grid) => grid.endedBy === "stop loss");
 
   return (
     <div className="text-ink bg-white p-5 lg:p-8">
@@ -96,7 +94,6 @@ export function GridWindow({ initial, wide = false }: GridWindowProps) {
           <li key={asset} className="flex items-center gap-2">
             <span aria-hidden className="size-3.5" style={{ background: gridColor(asset) }} />
             {asset}
-            {stopped(asset) ? ", hit the stop" : ""}
           </li>
         ))}
       </ul>
