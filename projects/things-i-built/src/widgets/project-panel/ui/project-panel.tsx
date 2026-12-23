@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { PACK_BG, packTitle, type Project, ProjectLabel, resolveProjectLiveHref, StatusTag } from "@/entities/project";
+import { PACK_BG, packTitle, type Project, resolveProjectLiveHref, StatusTag } from "@/entities/project";
 import { cn } from "@/shared/lib";
 import { ButtonLink, MobileDisclosure } from "@/shared/ui";
 
@@ -86,10 +86,7 @@ export function ProjectPanel({ project, window, wide = false, defaultOpen = fals
         >
           {window}
         </div>
-        <div className={cn("grid content-start gap-5", wide ? "lg:col-start-1 lg:row-start-2 lg:gap-8" : "lg:gap-8")}>
-          <ProjectLabel project={project} />
-          {actions}
-        </div>
+        <div className={cn(wide && "lg:col-start-1 lg:row-start-2 lg:self-end")}>{actions}</div>
       </MobileDisclosure>
     </article>
   );
